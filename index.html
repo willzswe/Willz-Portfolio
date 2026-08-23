@@ -13,14 +13,14 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="icon" href="assets/profile-image.webp" type="image/x-icon" />
+    <link rel="icon" href="assets/profile.png" type="image/png" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
     <header>
       <div class="logo">
-        <img src="assets/profile-image.webp" alt="profile" />
+        <img src="assets/profile.png" alt="profile" />
         <div class="logo-text">
           <h3>Atabisa Williams</h3>
           <span>Software Engineer</span>
@@ -34,6 +34,7 @@
       <nav>
         <ul>
           <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
@@ -45,6 +46,11 @@
 
     <main>
       <section class="hero">
+        <div class="hero-lines" aria-hidden="true">
+          <div class="line line-1"></div>
+          <div class="line line-2"></div>
+          <div class="line line-3"></div>
+        </div>
         <div class="status">
           <div class="status-dot"></div>
           <span>Available for Work</span>
@@ -65,54 +71,13 @@
         </div>
       </section>
 
-      <section class="skills">
-        <div class="wrapper">
-          <div class="item item1">
-            <img src="assets/html icon.png" alt="icon" />
-            <span> HTML</span>
-          </div>
-          <div class="item item2">
-            <img src="assets/css icon.png" alt="icon" />
-            <span>CSS</span>
-          </div>
-          <div class="item item3">
-            <img src="assets/javascript icon.png" alt="icon" />
-            <span>JavaScript</span>
-          </div>
-          <div class="item item4">
-            <img src="assets/mysql icon.png" alt="icon" />
-            <span>MySQL</span>
-          </div>
-          <div class="item item5">
-            <img src="assets/java icon.png" alt="icon" />
-            <span>Java</span>
-          </div>
-          <div class="item item6">
-            <img src="assets/python.png" alt="icon" />
-            <span>Python</span>
-          </div>
-          <div class="item item7">
-            <img src="assets/git icon.png" alt="icon" />
-            <span>Git</span>
-          </div>
-          <div class="item item8">
-            <img src="assets/github.png" alt="icon" />
-            <span>GitHub</span>
-          </div>
-          <div class="item item8">
-            <img src="assets/photoshop icon.png" alt="icon" />
-            <span>Photoshop</span>
-          </div>
-        </div>
-      </section>
-
       <section class="about" id="about">
-        <div class="section-title">
-          <span>About Me</span>
-          <h2>The Developer behind the Code</h2>
-        </div>
         <div class="about-container">
           <div class="about-text">
+            <div class="about-title">
+              <span>About Me</span>
+              <h2>The Developer behind the Code</h2>
+            </div>
             <p>
               I’m Atabisa Williams, a Software Engineer specializing in Frontend
               Development with 2 years of professional experience and currently
@@ -135,7 +100,116 @@
             </p>
           </div>
           <div class="about-image">
-            <img src="assets/profile-image.webp" alt="my profile" />
+            <img src="assets/profile.png" alt="my profile" />
+          </div>
+        </div>
+      </section>
+
+      <section class="skills-section" id="skills">
+        <div class="section-title">
+          <span>My Skills</span>
+          <h2>Technologies & Technical Stack</h2>
+          <p>
+            A curated stack of programming languages, frameworks, databases, and
+            design tools I leverage to build modern and scalable applications.
+          </p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <div class="category-header">
+              <i class="fa fa-code"></i>
+              <h3>Frontend Development</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-box">
+                <img src="assets/html icon.png" alt="HTML5" />
+                <div class="skill-info">
+                  <h4>HTML5</h4>
+                  <span>Semantic Structure & Accessibility</span>
+                </div>
+              </div>
+              <div class="skill-box">
+                <img src="assets/css icon.png" alt="CSS3" />
+                <div class="skill-info">
+                  <h4>CSS3</h4>
+                  <span>Modern Layouts, Flexbox & Grid</span>
+                </div>
+              </div>
+              <div class="skill-box">
+                <img src="assets/javascript icon.png" alt="JavaScript" />
+                <div class="skill-info">
+                  <h4>JavaScript (ES6+)</h4>
+                  <span>Dynamic Interactivity & Modern APIs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="category-header">
+              <i class="fa fa-server"></i>
+              <h3>Programming & Database</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-box">
+                <img src="assets/python.png" alt="Python" />
+                <div class="skill-info">
+                  <h4>Python</h4>
+                  <span>Scripting & Algorithms</span>
+                </div>
+              </div>
+              <div class="skill-box">
+                <img src="assets/java icon.png" alt="Java" />
+                <div class="skill-info">
+                  <h4>Java</h4>
+                  <span>Object-Oriented Programming</span>
+                </div>
+              </div>
+              <div class="skill-box">
+                <img src="assets/mysql icon.png" alt="MySQL" />
+                <div class="skill-info">
+                  <h4>MySQL</h4>
+                  <span>Relational Database Design & SQL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="category-header">
+              <i class="fa fa-cog"></i>
+              <h3>Tools & Design</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-box">
+                <img src="assets/git icon.png" alt="Git" />
+                <div class="skill-info">
+                  <h4>Git</h4>
+                  <span>Version Control & Branching</span>
+                </div>
+              </div>
+              <div class="skill-box">
+                <img src="assets/github.png" alt="GitHub" />
+                <div class="skill-info">
+                  <h4>GitHub</h4>
+                  <span>Collaboration, Repos & CI/CD</span>
+                </div>
+              </div>
+              <div class="skill-box">
+                <img src="assets/figma icon.png" alt="Figma" />
+                <div class="skill-info">
+                  <h4>Figma</h4>
+                  <span>UI/UX Design & Prototyping</span>
+                </div>
+              </div>
+              <div class="skill-box">
+                <img src="assets/photoshop icon.png" alt="Photoshop" />
+                <div class="skill-info">
+                  <h4>Photoshop</h4>
+                  <span>Graphic Design & Visual Assets</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -200,62 +274,67 @@
         <div class="projects-container">
           <div class="project-card">
             <div class="project-text">
-              <h3>CyberNova</h3>
+              <h3>True Worshippers A/G</h3>
               <p>
-                CyberNova is an internet service provider based in Ghana that
-                delivers reliable, high-speed connectivity tailored to home,
-                school, and business needs. They offer unlimited data, 24/7
-                customer support, and affordable monthly plans with varying
-                speeds.
+                The official website for True Worshippers Assemblies of God
+                (TWAG) in Old Tafo-Abono, Ghana. It serves as a modern,
+                welcoming digital home featuring live streaming, service
+                schedules, sermon archives, digital giving, a media gallery, and
+                a directory of 17+ ministries to keep the community connected.
               </p>
               <div class="project-tags">
                 <span>HTML</span>
-                <span>CSS</span>
                 <span>JavaScript</span>
+                <span>Tailwind CSS</span>
               </div>
               <div class="project-btn">
-                <a href="https://github.com/heyywillz/CyberNova" target="_blank"
+                <a
+                  href="https://github.com/heyywillz/TWAG-Website"
+                  target="_blank"
                   >GitHub Repo</a
                 >
-                <a href="https://cyber-nova.vercel.app/" target="_blank"
+                <a href="https://twag.vercel.app/" target="_blank"
                   >Live Demo</a
                 >
               </div>
             </div>
             <div class="project-image">
-              <img src="assets/project-1.jpg" alt="project image" />
+              <img src="assets/new-project-1.jpg" alt="True Worshippers A/G" />
             </div>
           </div>
           <div class="project-card">
             <div class="project-text">
-              <h3>Integrity Montessori</h3>
+              <h3>Thrive Ghana Foundation</h3>
               <p>
-                Integrity Montessori is an educational institution in Ghana
-                dedicated to providing Montessori-based learning that nurtures
-                curiosity, independence, and growth. It emphasizes academic
-                excellence, holistic development, and strong parent engagement
-                to support every child’s potential.
+                A multi-page concept website developed for Thrive Ghana
+                Foundation, a non-profit organization. Built with a cohesive
+                design system across 6 pages, it features responsive mobile
+                navigation, an interactive homepage slider, and a category-based
+                filterable gallery with a full-screen lightbox image viewer.
               </p>
               <div class="project-tags">
                 <span>HTML</span>
-                <span>CSS</span>
                 <span>JavaScript</span>
+                <span>Tailwind CSS</span>
               </div>
               <div class="project-btn">
                 <a
-                  href="https://github.com/heyywillz/Integrity-Montessori"
+                  href="https://github.com/heyywillz/Thrive-Ghana-Foundation"
                   target="_blank"
                   >GitHub Repo</a
                 >
                 <a
-                  href="https://integrity-montessori.vercel.app/"
+                  href="https://thrive-ghana-foundation.vercel.app/"
                   target="_blank"
                   >Live Demo</a
                 >
               </div>
             </div>
             <div class="project-image">
-              <img src="assets/project-2.jpg" alt="project image" />
+              <img
+                src="assets/new-project-2.jpg"
+                alt="Thrive Ghana Foundation"
+              />
             </div>
           </div>
           <div class="project-card">
@@ -449,7 +528,7 @@
       <div class="footer-content">
         <div class="footer-left">
           <div class="footer-logo">
-            <img src="assets/profile-image.webp" alt="profile" />
+            <img src="assets/profile.png" alt="profile" />
             <h3>Atabisa Williams</h3>
           </div>
           <p>
@@ -499,6 +578,7 @@
             <h4>Quick Links</h4>
             <ul>
               <li><a href="#about">About</a></li>
+              <li><a href="#skills">Skills</a></li>
               <li><a href="#services">Services</a></li>
               <li><a href="#projects">Projects</a></li>
               <li><a href="#testimonials">Testimonials</a></li>
@@ -526,8 +606,7 @@
       </div>
       <div class="footer-bottom">
         <p>
-          &copy; 2025 Atabisa Williams. All rights reserved. | Built with
-          passion and code ❤️
+          &copy; 2026 Atabisa Williams. All rights reserved.
         </p>
       </div>
     </footer>
