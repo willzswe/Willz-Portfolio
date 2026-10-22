@@ -14,371 +14,495 @@
       referrerpolicy="no-referrer"
     />
     <link rel="icon" href="assets/profile.png" type="image/png" />
-    <link rel="stylesheet" href="style.css" />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="dist/output.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
-    <header>
-      <div class="logo">
-        <img src="assets/profile.png" alt="profile" />
-        <div class="logo-text">
-          <h3>Atabisa Williams</h3>
-          <span>Software Engineer</span>
+    <header class="header-nav">
+      <div class="nav-container">
+        <!-- Logo / Name with Status Indicator -->
+        <a href="#" class="logo">
+          <span class="logo-badge" aria-hidden="true">W.</span>
+          <div class="logo-name">
+            <h3>Atabisa Williams</h3>
+            <span class="live-dot" title="Available for work"></span>
+          </div>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <i class="fa fa-bars"></i>
+        </button>
+
+        <!-- Centered Navigation Links -->
+        <nav>
+          <ul>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li>
+              <a href="assets/Williams%20Atabisa%20CV.pdf" target="_blank" class="nav-resume">
+                Resume <span class="arrow-icon">↗</span>
+              </a>
+            </li>
+            <li class="mobile-cta">
+              <a href="#contact" class="btn-work">Work with me</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Right Pill Button: "Work with me" -->
+        <div class="header-cta">
+          <a href="#contact" class="btn-work">Work with me</a>
         </div>
       </div>
-
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <i class="fa fa-bars"></i>
-      </button>
-
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li class="resume-btn">
-            <a href="assets/Williams%20Atabisa%20CV.pdf" target="_blank"
-              >View Resume</a
-            >
-          </li>
-        </ul>
-      </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-lines" aria-hidden="true">
-          <div class="line line-1"></div>
-          <div class="line line-2"></div>
-          <div class="line line-3"></div>
+      <section class="hero-section" id="hero">
+        <div class="hero-content-wrapper">
+          <!-- Identity Meta & Status Badge -->
+          <div class="hero-meta">
+            <span class="meta-identity">Atabisa Williams · Software Engineer</span>
+            <span class="meta-badge">
+              <span class="meta-dot"></span>
+              Available for work
+            </span>
+          </div>
+
+          <!-- Concise H1 with Rotating Text aligned to Atabisa's specialization -->
+          <h1 class="hero-concise-title">
+            I build modern, scalable<br />
+            web interfaces that<br />
+            <span class="rotating-text-container"><span class="rotating-text" id="rotatingText">enhance usability.</span></span>
+          </h1>
+
+          <!-- Description Preserving Core Messaging -->
+          <p class="hero-concise-desc">
+            I'm Atabisa, a Software Engineer dedicated to crafting clean, responsive, and scalable interfaces. Focused on clean code and modern design, I craft intuitive digital experiences that engage users, enhance usability, and maximize conversions.
+          </p>
+
+          <!-- Action Buttons: Gradient CTA & Email -->
+          <div class="hero-concise-actions">
+            <a href="#projects" class="btn-gradient hero-cta-btn">
+              <span>See my work</span>
+              <span class="btn-arrow-down">↓</span>
+            </a>
+            <a href="mailto:atabisa.swe@gmail.com" class="hero-email-link">atabisa.swe@gmail.com</a>
+          </div>
         </div>
-        <div class="status">
-          <div class="status-dot"></div>
-          <span>Available for Work</span>
+
+        <!-- Hero Right Column: Profile Image Card -->
+        <div class="hero-image-wrapper">
+          <div class="hero-avatar-card">
+            <img src="assets/profile.png" alt="Atabisa Williams" />
+          </div>
         </div>
-        <h1>
-          I Build Modern, Accessible and Scalable IUs That Enhance Usability and
-          Maximize Conversions.
-        </h1>
-        <p>
-          Focused on clean code and responsive design, I craft intuitive
-          interfaces that engage users and drive business impact.
-        </p>
-        <div class="hero-btn">
-          <a href="#projects" class="btn-1">See My Works</a>
-          <a href="https://wa.me/+233547793444" target="_blank" class="btn-2"
-            >Let's Talk</a
-          >
+      </section>
+
+      <!-- Featured Projects Section (Immediate Next Section After Hero) -->
+      <section class="projects" id="projects">
+        <div class="section-title">
+          <span class="section-tag">Featured Work</span>
+          <h2>Turning Concepts Into Functional Code.</h2>
+          <p>
+            A curated showcase of scalable web applications and digital interfaces I’ve built, blending clean engineering with intuitive user experiences.
+          </p>
+        </div>
+
+        <div class="projects-container">
+          <!-- Project 01: True Worshippers A/G -->
+          <article class="project-card">
+            <div class="project-text">
+              <span class="project-meta">01 · Lead Frontend Engineer</span>
+              <h3 class="project-title">True Worshippers A/G</h3>
+              <p class="project-lead">
+                The official digital home and community platform for True Worshippers Assemblies of God in Old Tafo-Abono, Ghana.
+              </p>
+              <p class="project-description">
+                Designed to keep the church community connected through real-time live streaming, interactive sermon archives, digital giving portals, a high-resolution media gallery, and an active directory of 17+ ministries.
+              </p>
+              <div class="project-tags">
+                <span class="tech-pill"><i class="fa-brands fa-html5" style="color: #e34f26;"></i> HTML5</span>
+                <span class="tech-pill"><i class="fa-brands fa-js" style="color: #eab308;"></i> JavaScript</span>
+                <span class="tech-pill"><i class="fa-solid fa-wind" style="color: #0284c7;"></i> Tailwind CSS</span>
+                <span class="tech-pill"><i class="fa-solid fa-bolt" style="color: #6366f1;"></i> Vercel</span>
+              </div>
+              <div class="project-btn">
+                <a href="https://twag.vercel.app/" target="_blank" class="btn-live">
+                  Live site <span class="arrow-icon">↗</span>
+                </a>
+                <a href="https://github.com/heyywillz/TWAG-Website" target="_blank" class="btn-github">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+
+            <div class="project-image-column">
+              <div class="browser-mockup">
+                <div class="browser-header">
+                  <div class="browser-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <div class="browser-url-bar">
+                    <i class="fa fa-lock browser-lock-icon"></i>
+                    <span>twag.vercel.app</span>
+                  </div>
+                </div>
+                <div class="browser-body">
+                  <img src="assets/new-project-1.jpg" alt="True Worshippers A/G Web Application" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Thrive Ghana Foundation -->
+          <article class="project-card">
+            <div class="project-text">
+              <span class="project-meta">02 · Frontend Developer</span>
+              <h3 class="project-title">Thrive Ghana Foundation</h3>
+              <p class="project-lead">
+                A multi-page concept website engineered for a non-profit organization driving educational and social impact.
+              </p>
+              <p class="project-description">
+                Engineered with a cohesive design system across 6 distinct pages. Features responsive mobile drawer navigation, an interactive homepage slider, and a category-based filterable gallery with full-screen lightbox viewing.
+              </p>
+              <div class="project-tags">
+                <span class="tech-pill"><i class="fa-brands fa-html5" style="color: #e34f26;"></i> HTML5</span>
+                <span class="tech-pill"><i class="fa-brands fa-js" style="color: #eab308;"></i> JavaScript</span>
+                <span class="tech-pill"><i class="fa-solid fa-wind" style="color: #0284c7;"></i> Tailwind CSS</span>
+                <span class="tech-pill"><i class="fa-solid fa-bolt" style="color: #6366f1;"></i> Vercel</span>
+              </div>
+              <div class="project-btn">
+                <a href="https://thrive-ghana-foundation.vercel.app/" target="_blank" class="btn-live">
+                  Live site <span class="arrow-icon">↗</span>
+                </a>
+                <a href="https://github.com/heyywillz/Thrive-Ghana-Foundation" target="_blank" class="btn-github">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+
+            <div class="project-image-column">
+              <div class="browser-mockup">
+                <div class="browser-header">
+                  <div class="browser-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <div class="browser-url-bar">
+                    <i class="fa fa-lock browser-lock-icon"></i>
+                    <span>thrive-ghana-foundation.vercel.app</span>
+                  </div>
+                </div>
+                <div class="browser-body">
+                  <img src="assets/new-project-2.jpg" alt="Thrive Ghana Foundation Preview" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: Skopirok Migration Services -->
+          <article class="project-card">
+            <div class="project-text">
+              <span class="project-meta">03 · Frontend Developer</span>
+              <h3 class="project-title">Skopirok Migration Services</h3>
+              <p class="project-lead">
+                A conversion-focused consultancy platform facilitating immigration and relocation to Australia, the UK, and Canada.
+              </p>
+              <p class="project-description">
+                Provides comprehensive support workflows including interactive visa eligibility assessments, application guidance, resume and interview preparation modules, and exam training resource hubs.
+              </p>
+              <div class="project-tags">
+                <span class="tech-pill"><i class="fa-brands fa-html5" style="color: #e34f26;"></i> HTML5</span>
+                <span class="tech-pill"><i class="fa-brands fa-css3-alt" style="color: #2563eb;"></i> CSS3</span>
+                <span class="tech-pill"><i class="fa-brands fa-js" style="color: #eab308;"></i> JavaScript</span>
+                <span class="tech-pill"><i class="fa-solid fa-bolt" style="color: #6366f1;"></i> Vercel</span>
+              </div>
+              <div class="project-btn">
+                <a href="https://skopirok-migration-services.vercel.app/" target="_blank" class="btn-live">
+                  Live site <span class="arrow-icon">↗</span>
+                </a>
+                <a href="https://github.com/heyywillz/skopirok-migration-services" target="_blank" class="btn-github">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+
+            <div class="project-image-column">
+              <div class="browser-mockup">
+                <div class="browser-header">
+                  <div class="browser-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <div class="browser-url-bar">
+                    <i class="fa fa-lock browser-lock-icon"></i>
+                    <span>skopirok-migration-services.vercel.app</span>
+                  </div>
+                </div>
+                <div class="browser-body">
+                  <img src="assets/project-3.jpg" alt="Skopirok Migration Services Preview" />
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
       <section class="about" id="about">
-        <div class="about-container">
-          <div class="about-text">
-            <div class="about-title">
-              <span>About Me</span>
-              <h2>The Developer behind the Code</h2>
-            </div>
+        <div class="section-title">
+          <span class="section-tag">About Me</span>
+          <h2>The Engineer behind the Code</h2>
+          <p>
+            Combining technical engineering precision with creative design to build responsive, conversion-focused web interfaces.
+          </p>
+        </div>
+
+        <!-- Inspo Showcase Banner: Cutout Portrait Layered with 3D Headline -->
+        <div class="about-hero-banner">
+          <!-- Layer 1 (Back): SOFTWARE behind head -->
+          <div class="banner-layer-back">
+            <span class="banner-word word-software">SOFTWARE</span>
+          </div>
+
+          <!-- Layer 2 (Middle): Portrait Cutout -->
+          <div class="about-banner-image-wrapper">
+            <img
+              src="assets/profile-without-background.png"
+              alt="Atabisa Williams - Software Engineer"
+              class="about-portrait-cutout"
+            />
+          </div>
+
+          <!-- Layer 3 (Front): ENGINEER in front of image -->
+          <div class="banner-layer-front">
+            <span class="banner-word word-engineer">ENGINEER</span>
+          </div>
+        </div>
+
+        <!-- About Narrative & Pillars Grid -->
+        <div class="about-details-grid">
+          <div class="about-story-card">
+            <span class="about-badge">My Journey</span>
+            <h3>Bridging Engineering Logic & Visual Excellence</h3>
             <p>
-              I’m Atabisa Williams, a Software Engineer specializing in Frontend
-              Development with 2 years of professional experience and currently
-              a 3rd-year Computer Engineering student. I have a passion for
-              crafting clean, responsive, and user-focused web applications,
-              turning complex problems into intuitive interfaces that balance
-              functionality with aesthetics. My strength lies in combining
-              technical expertise with creativity to deliver solutions that are
-              both efficient and visually compelling.
+              I’m Atabisa Williams, a Software Engineer specializing in Frontend Development with 2+ years of hands-on professional experience. As a Computer Engineering graduate, I have a passion for crafting clean, responsive, and user-focused web applications—turning complex logic into intuitive digital experiences that balance performance with aesthetics.
             </p>
             <p>
-              I’ve built and contributed to projects that showcase my ability to
-              transform design concepts into scalable, high-quality code using
-              modern web technologies. While my primary focus is frontend
-              development, I’m also expanding my skills across the full stack to
-              enhance end-to-end application development. I’m eager to bring
-              value to innovative teams, contribute to impactful projects, and
-              continue growing as a developer dedicated to excellence in user
-              experience.
+              I’ve engineered and contributed to high-impact projects that transform ambitious concepts into scalable, accessible production code. While my primary mastery is frontend architecture, I am continually expanding my expertise across the full stack to deliver robust end-to-end solutions.
             </p>
           </div>
-          <div class="about-image">
-            <img src="assets/profile.png" alt="my profile" />
+
+          <div class="about-highlights-card">
+            <div class="highlight-item">
+              <div class="highlight-num">2+</div>
+              <div class="highlight-info">
+                <h4>Years of Experience</h4>
+                <p>Building production web applications and responsive user interfaces.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">Grad</div>
+              <div class="highlight-info">
+                <h4>Computer Engineering Graduate</h4>
+                <p>Grounding frontend craftsmanship in solid computer science and engineering fundamentals.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">100%</div>
+              <div class="highlight-info">
+                <h4>User-Centric Architecture</h4>
+                <p>Committed to clean code, semantic accessibility, and high performance.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="skills-section" id="skills">
-        <div class="section-title">
-          <span>My Skills</span>
-          <h2>Technologies & Technical Stack</h2>
+        <!-- Skills Section Header -->
+        <div class="skills-header">
+          <div class="skills-badge section-tag">My Skills</div>
+          <h2>Technologies &amp; Technical Stack</h2>
           <p>
-            A curated stack of programming languages, frameworks, databases, and
-            design tools I leverage to build modern and scalable applications.
+            A curated stack of programming languages, frameworks, databases, and design tools I leverage to build modern and scalable applications.
           </p>
         </div>
-        <div class="skills-grid">
-          <div class="skill-category">
-            <div class="category-header">
-              <i class="fa fa-code"></i>
-              <h3>Frontend Development</h3>
+
+        <!-- Floating Interactive Tech Dock -->
+        <div class="dock-wrapper">
+          <div class="tech-dock" role="toolbar" aria-label="Technology Stack Dock">
+            <!-- HTML5 -->
+            <div class="dock-item" data-tech="HTML5" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">HTML5</span>
+                <span class="dock-tip-sub">Semantic Structure & Accessibility</span>
+              </div>
+              <div class="dock-icon-box">
+                <svg viewBox="0 0 512 512" width="28" height="28">
+                  <path fill="#E34F26" d="M71 460L30 0h452l-41 460-185 52z"/>
+                  <path fill="#EF652A" d="M256 472l149-41 35-391H256v432z"/>
+                  <path fill="#EBEBEB" d="M256 208H179l-5-59h82V91H114l16 175h126zm0 150l-63-17-4-45h-59l7 89 119 33z"/>
+                  <path fill="#FFF" d="M256 208v58h72l-7 77-65 17v40l119-33 16-177h-135zm0-117v58h137l5-58H256z"/>
+                </svg>
+              </div>
             </div>
-            <div class="skill-items">
-              <div class="skill-box">
-                <img src="assets/html icon.png" alt="HTML5" />
-                <div class="skill-info">
-                  <h4>HTML5</h4>
-                  <span>Semantic Structure & Accessibility</span>
-                </div>
+
+            <!-- CSS3 -->
+            <div class="dock-item" data-tech="CSS3" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">CSS3</span>
+                <span class="dock-tip-sub">Modern Layouts, Flexbox & Grid</span>
               </div>
-              <div class="skill-box">
-                <img src="assets/css icon.png" alt="CSS3" />
-                <div class="skill-info">
-                  <h4>CSS3</h4>
-                  <span>Modern Layouts, Flexbox & Grid</span>
-                </div>
+              <div class="dock-icon-box">
+                <svg viewBox="0 0 512 512" width="28" height="28">
+                  <path fill="#1572B6" d="M71 460L30 0h452l-41 460-185 52z"/>
+                  <path fill="#33A9DC" d="M256 472l149-41 35-391H256v432z"/>
+                  <path fill="#EBEBEB" d="M256 208H179l-5-59h82V91H114l16 175h126zm0 150l-63-17-4-45h-59l7 89 119 33z"/>
+                  <path fill="#FFF" d="M256 208v58h72l-7 77-65 17v40l119-33 16-177h-135zm0-117v58h137l5-58H256z"/>
+                </svg>
               </div>
-              <div class="skill-box">
-                <img src="assets/javascript icon.png" alt="JavaScript" />
-                <div class="skill-info">
-                  <h4>JavaScript (ES6+)</h4>
-                  <span>Dynamic Interactivity & Modern APIs</span>
-                </div>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="dock-item" data-tech="JavaScript" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">JavaScript (ES6+)</span>
+                <span class="dock-tip-sub">Dynamic Interactivity & Modern APIs</span>
+              </div>
+              <div class="dock-icon-box">
+                <svg viewBox="0 0 256 256" width="28" height="28">
+                  <rect width="256" height="256" rx="40" fill="#F7DF1E"/>
+                  <path d="M67.3 213.7c11.9 7.2 24.5 11.2 38.6 11.2 23.3 0 38.6-11.4 38.6-32.6v-73.4H116v72.9c0 10.4-5.9 15.4-15.7 15.4-6.4 0-12.4-2.2-17.6-5.8l-15.4 12.3zm89.5-2.8c12.7 7.7 27.9 12.1 43.6 12.1 27.6 0 44.4-14.1 44.4-36.8 0-20.6-12.6-30.5-35.9-40.4-16.2-7.1-22.6-12.2-22.6-20.1 0-7.3 5.7-13.2 16.4-13.2 10.1 0 19.3 3.8 26.6 9.4l11.6-17.7c-9.9-7-22.8-10.9-38.1-10.9-25.8 0-42.2 14.6-42.2 35.7 0 20.6 13.1 31.2 36.4 40.9 16.8 7.3 22.8 12.8 22.8 21.3 0 8.9-7.3 14.9-19.1 14.9-12.7 0-23.7-5-32.3-11.6l-11.6 16.3z" fill="#000000"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- React -->
+            <div class="dock-item" data-tech="React" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">React.js</span>
+                <span class="dock-tip-sub">Component Architecture & UI</span>
+              </div>
+              <div class="dock-icon-box">
+                <img src="assets/React JS.png" alt="React" width="28" height="28" loading="lazy">
+              </div>
+            </div>
+
+            <div class="dock-divider"></div>
+
+            <!-- Python -->
+            <div class="dock-item" data-tech="Python" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">Python</span>
+                <span class="dock-tip-sub">Scripting & Algorithms</span>
+              </div>
+              <div class="dock-icon-box">
+                <svg viewBox="0 0 256 255" width="28" height="28">
+                  <path d="M126.9 0C60 0 64.2 29 64.2 29l.1 30.1h64v9.1H38.5S0 63.8 0 130.6c0 66.9 33.6 64.5 33.6 64.5h20.1v-28.2s-1.1-33.6 33-33.6h63.5s31.9.5 31.9-30.8V30.8S187.6 0 126.9 0zm-35.3 18.6c6.2 0 11.2 5 11.2 11.2s-5 11.2-11.2 11.2-11.2-5-11.2-11.2 5-11.2 11.2-11.2z" fill="#387EB8"/>
+                  <path d="M129.1 254.9c66.9 0 62.7-29 62.7-29l-.1-30.1h-64v-9.1h89.8s38.5 4.4 38.5-62.4c0-66.9-33.6-64.5-33.6-64.5h-20.1v28.2s-1.1 33.6-33 33.6h-63.5s-31.9-.5-31.9 30.8v71.7s-5.5 30.8 55.2 30.8zm35.3-18.6c-6.2 0-11.2-5-11.2-11.2s5-11.2 11.2-11.2 11.2 5 11.2 11.2-5 11.2-11.2 11.2z" fill="#FFE052"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Java -->
+            <div class="dock-item" data-tech="Java" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">Java</span>
+                <span class="dock-tip-sub">Object-Oriented Programming</span>
+              </div>
+              <div class="dock-icon-box">
+                <img src="assets/Java.png" alt="Java" width="28" height="28" loading="lazy">
+              </div>
+            </div>
+
+            <!-- PostgreSQL / SQL -->
+            <div class="dock-item" data-tech="PostgreSQL" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">PostgreSQL / SQL</span>
+                <span class="dock-tip-sub">Relational Database & SQL</span>
+              </div>
+              <div class="dock-icon-box">
+                <img src="assets/Postgresql.png" alt="PostgreSQL" width="28" height="28" loading="lazy">
+              </div>
+            </div>
+
+            <div class="dock-divider"></div>
+
+            <!-- Git -->
+            <div class="dock-item" data-tech="Git" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">Git</span>
+                <span class="dock-tip-sub">Version Control & Branching</span>
+              </div>
+              <div class="dock-icon-box">
+                <svg viewBox="0 0 256 256" width="28" height="28">
+                  <path d="M250.9 116.5l-111.4-111.4a16.2 16.2 0 0 0-22.9 0L92.7 29l32.2 32.2a19.2 19.2 0 0 1 24.3 24.5l31 31a19.2 19.2 0 1 1-13.6 13.6l-28.9-28.9v57.6a19.2 19.2 0 1 1-19.2 0V98.1a19.2 19.2 0 0 1-10.4-16.8 19.2 19.2 0 0 1 3.5-11.1L78.6 37.2 5.1 110.7a16.2 16.2 0 0 0 0 22.9l111.4 111.4a16.2 16.2 0 0 0 22.9 0l111.5-111.5a16.2 16.2 0 0 0 0-22.9v-.1z" fill="#F05032"/>
+                  <circle cx="178.6" cy="77.4" r="11.5" fill="#FFF"/>
+                  <circle cx="107.5" cy="178.6" r="11.5" fill="#FFF"/>
+                  <circle cx="178.6" cy="148.5" r="11.5" fill="#FFF"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- GitHub -->
+            <div class="dock-item" data-tech="GitHub" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">GitHub</span>
+                <span class="dock-tip-sub">Collaboration, Repos & CI/CD</span>
+              </div>
+              <div class="dock-icon-box">
+                <svg viewBox="0 0 98 96" width="28" height="28">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" fill="#24292F"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Figma -->
+            <div class="dock-item" data-tech="Figma" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">Figma</span>
+                <span class="dock-tip-sub">UI/UX Design & Prototyping</span>
+              </div>
+              <div class="dock-icon-box">
+                <svg viewBox="0 0 38 57" width="22" height="28">
+                  <path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE"/>
+                  <path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83"/>
+                  <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262"/>
+                  <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/>
+                  <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Photoshop -->
+            <div class="dock-item" data-tech="Photoshop" tabindex="0">
+              <div class="dock-tooltip">
+                <span class="dock-tip-title">Photoshop</span>
+                <span class="dock-tip-sub">Graphic Design & Visual Assets</span>
+              </div>
+              <div class="dock-icon-box">
+                <img src="assets/Photoshop.png" alt="Photoshop" width="28" height="28" class="photoshop-icon" loading="lazy">
               </div>
             </div>
           </div>
 
-          <div class="skill-category">
-            <div class="category-header">
-              <i class="fa fa-server"></i>
-              <h3>Programming & Database</h3>
-            </div>
-            <div class="skill-items">
-              <div class="skill-box">
-                <img src="assets/python.png" alt="Python" />
-                <div class="skill-info">
-                  <h4>Python</h4>
-                  <span>Scripting & Algorithms</span>
-                </div>
-              </div>
-              <div class="skill-box">
-                <img src="assets/java icon.png" alt="Java" />
-                <div class="skill-info">
-                  <h4>Java</h4>
-                  <span>Object-Oriented Programming</span>
-                </div>
-              </div>
-              <div class="skill-box">
-                <img src="assets/mysql icon.png" alt="MySQL" />
-                <div class="skill-info">
-                  <h4>MySQL</h4>
-                  <span>Relational Database Design & SQL</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skill-category">
-            <div class="category-header">
-              <i class="fa fa-cog"></i>
-              <h3>Tools & Design</h3>
-            </div>
-            <div class="skill-items">
-              <div class="skill-box">
-                <img src="assets/git icon.png" alt="Git" />
-                <div class="skill-info">
-                  <h4>Git</h4>
-                  <span>Version Control & Branching</span>
-                </div>
-              </div>
-              <div class="skill-box">
-                <img src="assets/github.png" alt="GitHub" />
-                <div class="skill-info">
-                  <h4>GitHub</h4>
-                  <span>Collaboration, Repos & CI/CD</span>
-                </div>
-              </div>
-              <div class="skill-box">
-                <img src="assets/figma icon.png" alt="Figma" />
-                <div class="skill-info">
-                  <h4>Figma</h4>
-                  <span>UI/UX Design & Prototyping</span>
-                </div>
-              </div>
-              <div class="skill-box">
-                <img src="assets/photoshop icon.png" alt="Photoshop" />
-                <div class="skill-info">
-                  <h4>Photoshop</h4>
-                  <span>Graphic Design & Visual Assets</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="services" id="services">
-        <div class="section-title">
-          <span>My Services</span>
-          <h2>What I can do for you.</h2>
-        </div>
-        <div class="services-container">
-          <div class="service-card">
-            <div class="service-image">
-              <img src="assets/web.webp" alt="web development" />
-            </div>
-            <div class="sub-service">
-              <h3>Websites and Web Apps</h3>
-              <p>
-                I design and develop all kinds of websites, purposefully crafted
-                to drive conversions and achieve success.
-              </p>
-              <div class="tags">
-                <span>Personal Websites</span>
-                <span>Business Websites</span>
-                <span>Landing Pages</span>
-                <span>Content Platforms</span>
-                <span>E-commerce Stores</span>
-              </div>
-            </div>
-          </div>
-          <div class="service-card">
-            <div class="service-image">
-              <img src="assets/graphic-design.webp" alt="graphic design" />
-            </div>
-            <div class="sub-service">
-              <h3>Graphic Designs</h3>
-              <p>
-                I design a wide range of graphics, purposefully crafted to
-                elevate brands, engage audiences, and deliver lasting impact.
-              </p>
-              <div class="tags">
-                <span>Business Flyers</span>
-                <span>Social Media Flyers</span>
-                <span>Birthday Flyers</span>
-                <span>Logo Designs</span>
-                <span>Letterheads</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="projects" id="projects">
-        <div class="section-title">
-          <span>My Projects</span>
-          <h2>Turning Concepts Into Functional Code.</h2>
-          <p>
-            Each project reflects my dedication to excellence, blending
-            creativity and functionality to address real-world challenges and
-            bring ideas to life.
-          </p>
-        </div>
-        <div class="projects-container">
-          <div class="project-card">
-            <div class="project-text">
-              <h3>True Worshippers A/G</h3>
-              <p>
-                The official website for True Worshippers Assemblies of God
-                (TWAG) in Old Tafo-Abono, Ghana. It serves as a modern,
-                welcoming digital home featuring live streaming, service
-                schedules, sermon archives, digital giving, a media gallery, and
-                a directory of 17+ ministries to keep the community connected.
-              </p>
-              <div class="project-tags">
-                <span>HTML</span>
-                <span>JavaScript</span>
-                <span>Tailwind CSS</span>
-              </div>
-              <div class="project-btn">
-                <a
-                  href="https://github.com/heyywillz/TWAG-Website"
-                  target="_blank"
-                  >GitHub Repo</a
-                >
-                <a href="https://twag.vercel.app/" target="_blank"
-                  >Live Demo</a
-                >
-              </div>
-            </div>
-            <div class="project-image">
-              <img src="assets/new-project-1.jpg" alt="True Worshippers A/G" />
-            </div>
-          </div>
-          <div class="project-card">
-            <div class="project-text">
-              <h3>Thrive Ghana Foundation</h3>
-              <p>
-                A multi-page concept website developed for Thrive Ghana
-                Foundation, a non-profit organization. Built with a cohesive
-                design system across 6 pages, it features responsive mobile
-                navigation, an interactive homepage slider, and a category-based
-                filterable gallery with a full-screen lightbox image viewer.
-              </p>
-              <div class="project-tags">
-                <span>HTML</span>
-                <span>JavaScript</span>
-                <span>Tailwind CSS</span>
-              </div>
-              <div class="project-btn">
-                <a
-                  href="https://github.com/heyywillz/Thrive-Ghana-Foundation"
-                  target="_blank"
-                  >GitHub Repo</a
-                >
-                <a
-                  href="https://thrive-ghana-foundation.vercel.app/"
-                  target="_blank"
-                  >Live Demo</a
-                >
-              </div>
-            </div>
-            <div class="project-image">
-              <img
-                src="assets/new-project-2.jpg"
-                alt="Thrive Ghana Foundation"
-              />
-            </div>
-          </div>
-          <div class="project-card">
-            <div class="project-text">
-              <h3>Skopirok Migration Services</h3>
-              <p>
-                Skopirok Migration Services is a migration consultancy firm
-                facilitating immigration to Australia, the UK, and Canada. It
-                provides expert support with visa eligibility assessments,
-                application guidance, resume and interview preparation, and
-                training for professional exams.
-              </p>
-              <div class="project-tags">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-              </div>
-              <div class="project-btn">
-                <a
-                  href="https://github.com/heyywillz/skopirok-migration-services"
-                  target="_blank"
-                  >GitHub Repo</a
-                >
-                <a
-                  href="https://skopirok-migration-services.vercel.app/"
-                  target="_blank"
-                  >Live Demo</a
-                >
-              </div>
-            </div>
-            <div class="project-image">
-              <img src="assets/project-3.jpg" alt="project image" />
-            </div>
-          </div>
+          <p class="dock-hint">Hover an icon to see where I’ve used it.</p>
         </div>
       </section>
 
       <section class="testimonial" id="testimonials">
         <div class="section-title">
-          <span>Testimonials</span>
+          <span class="section-tag">Testimonials</span>
           <h2>Don't just take my words for it.</h2>
           <p>
             Here are authentic testimonials from individuals who have
@@ -442,9 +566,79 @@
         </div>
       </section>
 
+      <!-- FAQ Section (Before you ask) -->
+      <section class="faq-section" id="faq">
+        <div class="section-title">
+          <span class="section-tag">FAQ</span>
+          <h2>Before you ask</h2>
+        </div>
+
+        <div class="faq-container">
+          <!-- FAQ Item 1 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>How do we start a project together?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  We start with an initial discovery conversation to understand your goals, target audience, timeline, and feature requirements. From there, I formulate a clear project roadmap, architectural plan, and design direction. Once we agree on the milestones, development kicks off with regular interactive updates.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>What type of work do you do?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  I specialize in building responsive, high-performance web applications and digital interfaces. This includes full frontend architecture, conversion-focused landing pages, corporate platforms, web apps, and modern design systems tailored to maximize usability and engagement.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Are you open to freelance or full-time roles?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  Yes, I am currently available for both selective freelance/contract engagements and full-time software engineering roles. Whether you need a dedicated engineer to architect a product from scratch or strengthen your team, I'd be excited to connect.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>What’s your design approach?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  My approach bridges design aesthetics with engineering precision. I prioritize clean typographic hierarchy, seamless responsiveness across all screen sizes, accessible semantic code, and micro-interactions that elevate user delight while maintaining fast loading speeds.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="contact" id="contact">
         <div class="section-title">
-          <span>Contact</span>
+          <span class="section-tag">Contact</span>
           <h2>Let's work together</h2>
         </div>
         <div class="contact-container">
@@ -528,90 +722,60 @@
       </section>
     </main>
 
-    <footer>
-      <div class="footer-content">
-        <div class="footer-left">
-          <div class="footer-logo">
-            <img src="assets/profile.png" alt="profile" />
-            <h3>Atabisa Williams</h3>
+    <footer class="footer-wrapper">
+      <div class="footer-card">
+        <!-- Top Row: Brand & Columns -->
+        <div class="footer-grid">
+          <!-- Brand Column -->
+          <div class="footer-brand-col">
+            <div class="footer-brand-header">
+              <span class="footer-badge" aria-hidden="true">W.</span>
+              <h2 class="footer-brand-title">Atabisa Williams</h2>
+            </div>
+            <p class="footer-brand-desc">
+              Atabisa Williams is a Software Engineer specializing in crafting clean, responsive, and scalable web interfaces that enhance usability and maximize conversions.
+            </p>
+            <div class="footer-brand-contact">
+              <a href="mailto:atabisa.swe@gmail.com" class="footer-email-chip">
+                <i class="fa-regular fa-envelope"></i>
+                <span>atabisa.swe@gmail.com</span>
+              </a>
+            </div>
           </div>
-          <p>
-            Software Engineer passionate about creating exceptional digital
-            experiences. Let's build something amazing together.
-          </p>
-          <div class="footer-socials">
-            <a
-              href="https://www.linkedin.com/heyywillz"
-              target="_blank"
-              aria-label="LinkedIn"
-            >
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a
-              href="https://www.github.com/heyywillz"
-              target="_blank"
-              aria-label="GitHub"
-            >
-              <i class="fab fa-github"></i>
-            </a>
-            <a
-              href="https://www.x.com/heyywillz"
-              target="_blank"
-              aria-label="Twitter"
-            >
-              <i class="fab fa-twitter"></i>
-            </a>
-            <a
-              href="https://www.instagram.com/heyywillz"
-              target="_blank"
-              aria-label="Instagram"
-            >
-              <i class="fab fa-instagram"></i>
-            </a>
-            <a
-              href="mailto:atabisa.swe@gmail.com"
-              target="_blank"
-              aria-label="Email"
-            >
-              <i class="fa fa-envelope"></i>
-            </a>
-          </div>
-        </div>
-        <div class="footer-right">
-          <div class="footer-section">
-            <h4>Quick Links</h4>
-            <ul>
-              <li><a href="#about">About</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#testimonials">Testimonials</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </div>
-          <div class="footer-section">
-            <h4>Services</h4>
-            <ul>
-              <li><a href="#services">Web Development</a></li>
-              <li><a href="#services">Graphic Design</a></li>
-            </ul>
-          </div>
-          <div class="footer-section">
-            <h4>Contact Info</h4>
-            <ul>
-              <li><a href="tel:+233547793444">+233-547-793-444</a></li>
-              <li>
-                <a href="mailto:atabisa.swe@gmail.com">atabisa.swe@gmail.com</a>
-              </li>
-              <li>Kumasi, Ghana</li>
-            </ul>
+
+          <!-- Nav Columns Group -->
+          <div class="footer-nav-group">
+            <!-- Quick link -->
+            <div class="footer-nav-col">
+              <h4 class="footer-col-title">Quick link</h4>
+              <ul class="footer-col-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About us</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#contact">Contact us</a></li>
+                <li><a href="assets/Williams%20Atabisa%20CV.pdf" target="_blank">Resume ↗</a></li>
+              </ul>
+            </div>
+
+            <!-- Social -->
+            <div class="footer-nav-col">
+              <h4 class="footer-col-title">Social</h4>
+              <ul class="footer-col-links">
+                <li><a href="https://www.linkedin.com/heyywillz" target="_blank">LinkedIn</a></li>
+                <li><a href="https://www.github.com/heyywillz" target="_blank">GitHub</a></li>
+                <li><a href="https://www.x.com/heyywillz" target="_blank">Twitter / X</a></li>
+                <li><a href="https://www.instagram.com/heyywillz" target="_blank">Instagram</a></li>
+                <li><a href="mailto:atabisa.swe@gmail.com">Email</a></li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="footer-bottom">
-        <p>
-          &copy; 2026 Atabisa Williams. All rights reserved.
-        </p>
+
+        <!-- Middle Meta Row -->
+        <div class="footer-meta-row">
+          <p class="footer-copyright">&copy; 2026 Atabisa Williams. All rights reserved.</p>
+          <p class="footer-credit">Engineered by Atabisa Williams</p>
+        </div>
       </div>
     </footer>
   </body>
