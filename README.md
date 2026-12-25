@@ -1,1 +1,62 @@
-# willz.dev
+# Atabisa Williams · Portfolio
+
+A static portfolio built with Tailwind CSS 4 and vanilla JavaScript. The homepage features three web projects. Web projects live at `/projects/` and graphic design case studies at `/design/`.
+
+## Development
+
+Use Node.js 20 or newer. From the repository root, run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [the local preview](http://127.0.0.1:5173/). The development server watches the templates, JavaScript and styles. Refresh your browser after the rebuild completes. Set the `PORT` environment variable to change the port.
+
+## Editing
+
+| File | Content |
+| --- | --- |
+| `src/home.html` | Main navigation, introduction, about section and featured work layout |
+| `src/projects.mjs` | Case study text, dates, tools and links. The first three entries appear on the homepage. |
+| `src/build.mjs` | Skills, education, certification, work and leadership records, testimonials and shared page rendering |
+| `src/experience.html`, `src/contact.html`, `src/footer.html` | Social links, contact information, FAQs and email draft form |
+| `src/layout.html`, `src/icons.mjs` | Document metadata, fonts, theme initialization and SVG icons |
+| `src/input.css`, `style.css` | Tailwind configuration, component styles, cover crops and motion |
+| `script.js` | Theme persistence, navigation, dialogs, reviews and image zoom |
+| `assets/images/` | Optimized WebP photos and project images |
+| `src/github.html`, `src/github.css`, `github.js` | GitHub profile, recent repositories and interactive contribution calendar |
+| `src/explore.html` | Graphic Designer, Hire Me and Blog cards between GitHub and contact |
+| `src/designs.json` | Graphic design case studies, gallery order, artwork titles and dimensions |
+| `src/design.mjs`, `src/design.css`, `design.js` | Design gallery and case study templates, styles, filters and artwork viewer |
+| `src/posts.mjs`, `src/blog.mjs` | Blog entries, article pages and blog index |
+| `src/page-header.mjs` | Shared author link, back button and theme switch on design and blog pages |
+| `assets/fonts/` | Poppins and its SIL Open Font License |
+
+Use lowercase hyphenated project slugs. Each project uses an 800px and a 2200px WebP named after the slug. The cover styles in `style.css` frame the first panel of each project screenshot. Omit a project's `demo` or `repo` field to hide that link.
+
+The current CV is `assets/Williams Atabisa CV.pdf`. The LinkedIn profile is the one printed on that CV. Project dates use the month the public repository was created or the last month of the engagement for Skopirok.
+
+## GitHub activity
+
+The section at `#github` sits above the shared Explore cards. The development server and Vercel serve `/api/github` with an hourly cache. The endpoint uses the public GitHub API for profile and repository statistics and reads daily counts from the public contribution calendar. No token is required. Stars and the five most recently pushed repositories exclude forks.
+
+Pages with the GitHub section embed a snapshot from `src/github.json` for offline use or when GitHub is unavailable. Run `npm run github:refresh` to update the snapshot and rebuild, especially before deploying to a static-only host. To enable the live updates on Vercel, deploy the repository with its `api/` folder.
+
+## Explore cards
+
+The cards at `#explore` link to the [design gallery](design/index.html), the message form in `src/footer.html` and the [blog](blog/index.html).
+
+To add a blog post, prepend an entry to `src/posts.mjs` with a unique lowercase hyphenated slug and the blog publication date. Paste plain text into `content`. The page preserves line breaks, separates paragraphs at blank lines and uses the first paragraph for the preview. Store the cover and any additional photos in `assets/images/` and include each filename, width, height and alt text in the entry. The optional `original` field links to a LinkedIn post. The build calculates the reading time and generates the blog index and a page at `/blog/<slug>/`.
+
+Each entry in `src/designs.json` generates a page at `/design/<slug>/`. Store each group in `assets/images/design/<slug>/` with a full-size WebP and its preview, for example `01.webp` and `01-sm.webp`. Set `cover` to the full-size filename of the first design to show. The build checks that every image and preview exists. The viewer supports arrow keys, click to zoom and Escape to close.
+
+The card images are local WebP copies of three Unsplash photos of [colour swatches](https://images.unsplash.com/photo-1561070791-2526d30994b5), [a team at work](https://images.unsplash.com/photo-1521737711867-e3b97375f902) and [a writing desk](https://images.unsplash.com/photo-1499750310107-5fef28a66643).
+
+## Build and deployment
+
+Run `npm run build` to generate HTML pages and minified CSS. The root `index.html`, pages in `projects/`, `design/` and `blog/`, and `dist/output.css` are generated files. Edit the sources above and rebuild to keep changes.
+
+The `public/` folder contains the complete static site for hosting. Vercel uses this folder through `vercel.json`. The pages use relative links and require no server-side runtime. The generated root `index.html` can also be opened directly for a local preview.
+
+The hero’s Hire Me button and Let's Discuss open the visitor’s email app. The Hire Me card and the footer’s Send a message link open a form that validates the fields and prepares an email draft for the visitor to review and send. The site does not collect submissions. The WhatsApp link opens a conversation with the portfolio’s contact number.

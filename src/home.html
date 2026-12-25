@@ -1,0 +1,102 @@
+<header class="fixed inset-x-0 top-0 z-40 pointer-events-none">
+  <nav aria-label="Main" class="hidden md:flex justify-center py-4">
+    <div class="nav-pill pointer-events-auto flex items-center gap-1 rounded-full bg-accent px-6 py-3 text-white">
+      {{nav}}
+    </div>
+    <div class="pointer-events-auto absolute top-7 right-[5%]">{{switch}}</div>
+  </nav>
+  <div class="flex justify-between mx-3 pt-8 md:hidden">
+    <a href="#hero" aria-label="Atabisa Williams, home" class="pointer-events-auto">{{mobileAvatar}}</a>
+    <button type="button" id="menu-open" class="pointer-events-auto rounded-xl bg-accent p-2 text-white" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      {{icon:menu}}
+    </button>
+  </div>
+</header>
+
+<dialog id="menu" aria-label="Mobile menu" class="w-full max-w-none m-0 bg-mist text-gray-900 dark:bg-panel dark:text-white shadow-xl">
+  <div class="flex items-center justify-between px-4 py-4 pt-8 border-b border-gray-200 dark:border-gray-600">
+    {{mobileAvatar}}
+    <button type="button" autofocus data-close class="rounded-full p-2" aria-label="Close menu">{{icon:close}}</button>
+  </div>
+  <nav class="flex flex-col gap-3 px-3 py-6" aria-label="Mobile">{{nav}}</nav>
+  <div class="flex items-center gap-2 p-6 tracking-tight">Switch Themes {{switch}}</div>
+</dialog>
+
+<main>
+  <section id="hero" class="relative isolate flex min-h-[95svh] items-center justify-center overflow-hidden bg-mist sm:min-h-[80svh] lg:min-h-screen dark:bg-night">
+    <span class="hero-corner hero-corner-top hidden lg:block" aria-hidden="true"></span>
+    <span class="hero-corner hero-corner-bottom hidden xl:block" aria-hidden="true"></span>
+    <div class="mx-auto mt-18 grid w-[95%] place-items-center gap-y-2 pb-4 text-center">
+      <a href="#about" class="avatar hero-avatar hidden md:block" aria-label="About Atabisa">
+        <span class="block size-full overflow-hidden rounded-[13%]">
+          <img class="origin-[50%_18%] scale-[1.6]" src="assets/images/avatar.webp" width="96" height="96" alt="Atabisa Williams" fetchpriority="high">
+        </span>
+      </a>
+      <p class="hero-greeting text-lg font-medium tracking-tight md:text-2xl md:leading-9">Hi, I'm Atabisa 👋</p>
+      <h1 class="hero-title text-balance font-semibold tracking-tighter text-[clamp(1rem,5.3vw,1.875rem)] sm:text-[clamp(1.875rem,4.2vw,3rem)] leading-[1.2] md:leading-[1.25]">
+        <span>Building</span> <span>scalable</span> <span>web</span><br>
+        <span>apps</span> <span>that</span> <span>optimize</span> <span>user</span> <span>experience</span><br>
+        <span>and</span> <span>conversions</span>
+      </h1>
+      <p class="hero-summary mt-2 max-w-[90%] text-xs leading-normal text-gray-700 sm:max-w-2xl sm:text-base md:text-lg md:leading-7 dark:text-gray-300">
+        I’m a Software Engineer and Graphic Designer in Kumasi, Ghana, building fast, responsive websites.
+      </p>
+      <a class="hero-action pill mt-4 px-8 py-2 tracking-tighter" href="mailto:atabisa.swe@gmail.com">Hire Me</a>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title" class="bg-white dark:bg-panel md:dark:bg-night">
+    <div class="mx-auto grid w-[90%] max-w-[1311px] items-center gap-8 py-10 md:grid-cols-2 md:gap-10 md:py-20 2xl:grid-cols-[671px_1fr]">
+      <article class="rounded-2xl md:p-6 xl:bg-stone dark:bg-panel" data-reveal>
+        <h2 class="section-heading ml-2 mb-6" id="about-title">About Me</h2>
+        <div class="about-copy leading-[1.3] tracking-tight text-gray-800 dark:text-white">
+          <div class="about-photo"><img src="assets/images/portrait.webp" width="230" height="230" alt="Atabisa Williams" loading="lazy"></div>
+          <p>I’m Atabisa Williams, a Frontend Software Engineer with a degree in Computer Engineering. I’m passionate about turning complex problems into intuitive interfaces that balance functionality and aesthetics.</p>
+          <p>I translate UI/UX concepts into clean, efficient, maintainable code to build responsive, user-focused web applications.</p>
+        </div>
+        <p class="mt-8 text-gray-700 dark:text-white">Fun Fact: I speak JavaScript more fluently than French 😂.</p>
+      </article>
+      <div class="space-y-6 xl:space-y-4">
+        <article id="skills" class="rounded-2xl bg-white dark:bg-panel p-4 shadow-md" data-reveal>
+          <h2 class="mb-4 text-2xl font-semibold tracking-tight">Skills &amp; Tools</h2>
+          <ul class="flex flex-wrap gap-3">{{skills}}</ul>
+        </article>
+        <article class="rounded-2xl bg-accent p-4 text-white" data-reveal>
+          <h2 class="mb-4 text-2xl font-semibold tracking-tighter">My Approach</h2>
+          <p class="font-medium">I begin by understanding user needs and project objectives. I then combine thoughtful design, accessible code and responsive layouts to deliver seamless and consistent user experiences across devices.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="work-title" class="bg-mist py-8 dark:bg-night">
+    <div class="mx-auto w-[90%] max-w-[1600px] rounded-2xl lg:bg-white lg:p-8 lg:dark:bg-charcoal" id="portfolio">
+      <h2 id="work-title" class="pb-2 pt-4 text-2xl font-medium tracking-tighter md:text-center md:text-3xl md:font-semibold">Projects / Case Studies</h2>
+      {{featured}}
+      <div class="mt-6 flex items-center justify-between gap-3 font-medium">
+        <p class="tracking-tighter">See more projects?</p>
+        <a class="pill group gap-2 px-4 py-2" href="projects/">View All {{icon:arrow}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonial" aria-labelledby="review-title" class="bg-night text-white pt-10 pb-6">
+    <h2 id="review-title" class="py-4 text-center text-2xl md:text-4xl leading-[1.1] tracking-tighter" data-reveal>
+      Read the feedback,<br><strong class="font-semibold tracking-tight">Hire with confidence</strong>
+    </h2>
+    <div class="flex items-center py-8">
+      <div class="hidden lg:block lg:w-[31%] xl:w-[28.6%] shrink-0 pl-[5%]">
+        <svg class="my-2 h-30 fill-blue-400 opacity-35" viewBox="0 0 100 78" aria-hidden="true">
+          <path id="quote" d="M32 0q-32 15-32 47C0 66 10 78 23 78a21 21 0 1 0-10-39Q14 18 35 7Z"/>
+          <use href="#quote" x="55"/>
+        </svg>
+        <p class="text-[38px] font-semibold leading-[1.1] tracking-tighter">What My<br>Clients<br>Say About Me</p>
+      </div>
+      <div class="reviews min-w-0 overflow-x-auto" tabindex="0" role="region" aria-label="Testimonials, focus or hover to pause">
+        <div class="review-track w-max">{{reviews}}</div>
+      </div>
+    </div>
+  </section>
+  {{experience}}
+  {{contact}}
+</main>

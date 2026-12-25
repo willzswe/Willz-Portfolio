@@ -1,0 +1,43 @@
+<footer class="flex flex-wrap justify-center items-center gap-x-3 gap-y-2 px-4 py-10 text-center tracking-tight">
+  <p class="text-balance">© <span id="year">2026</span> Atabisa Williams. All rights reserved.</p>
+  <a href="#faq" data-panel class="underline-offset-4 hover:underline">FAQ</a>
+  <a href="#message" data-panel class="underline-offset-4 hover:underline">Send a message</a>
+</footer>
+
+<dialog class="panel" id="faq" aria-labelledby="faq-title">
+  <div class="flex items-center justify-between gap-4 mb-6">
+    <h2 class="section-heading" id="faq-title">Before you ask</h2>
+    <button data-close aria-label="Close questions">{{icon:close}}</button>
+  </div>
+  <details name="faq">
+    <summary>How do we start a project together?</summary>
+    <p>We start with a conversation about your goals, audience, timeline and the features you need. I’ll outline the design direction and development plan, agree on milestones with you and share progress along the way.</p>
+  </details>
+  <details name="faq">
+    <summary>What type of work do you do?</summary>
+    <p>I build responsive websites and web applications, including landing pages, company websites and design systems. I also design graphics for print and social media.</p>
+  </details>
+  <details name="faq">
+    <summary>Are you open to freelance or full-time roles?</summary>
+    <p>Yes. I’m available for freelance and contract projects as well as full-time software engineering roles.</p>
+  </details>
+  <details name="faq">
+    <summary>What’s your design approach?</summary>
+    <p>I focus on readable typography, intuitive navigation and layouts that work on any screen. I use semantic HTML for accessibility and keep interactions lightweight so pages load quickly.</p>
+  </details>
+</dialog>
+
+<dialog class="panel" id="message" aria-labelledby="message-title">
+  <div class="flex items-center justify-between gap-4 mb-4">
+    <h2 class="section-heading" id="message-title">Send a message</h2>
+    <button data-close aria-label="Close message form">{{icon:close}}</button>
+  </div>
+  <form id="contactForm" class="grid gap-4">
+    <label>Full name<input required name="name" autocomplete="name" maxlength="80"></label>
+    <label>Email address<input required type="email" name="email" autocomplete="email" maxlength="150"></label>
+    <label>Subject<input name="subject" maxlength="100"></label>
+    <label>Your message<textarea required name="message" rows="4" maxlength="1200"></textarea></label>
+    <p class="text-sm">Review and send your message in your email app, or email me directly at <a class="underline" href="mailto:atabisa.swe@gmail.com">atabisa.swe@gmail.com</a>.</p>
+    <button type="submit" class="pill justify-self-start px-6 py-3">Open email draft</button>
+  </form>
+</dialog>

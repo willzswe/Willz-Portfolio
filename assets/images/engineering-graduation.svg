@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="1080" height="640">
+  <title>Computer Engineering graduation</title>
+  <defs>
+    <radialGradient id="sky" cx="48%" cy="22%" r="90%">
+      <stop stop-color="#2983fc"/>
+      <stop offset=".52" stop-color="#064cbe"/>
+      <stop offset="1" stop-color="#042061"/>
+    </radialGradient>
+    <linearGradient id="chip" x2=".3" y2="1">
+      <stop stop-color="#2e95ff"/>
+      <stop offset="1" stop-color="#073991"/>
+    </linearGradient>
+    <linearGradient id="cap">
+      <stop stop-color="#0f4ec1"/>
+      <stop offset=".2" stop-color="#1268e4"/>
+      <stop offset=".6" stop-color="#013484"/>
+      <stop offset="1" stop-color="#011c59"/>
+    </linearGradient>
+    <linearGradient id="lid" x1=".3" x2=".7" y2="1">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#d3f1ff"/>
+    </linearGradient>
+    <pattern id="dots" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0h2v2H0zM24 12h2v2h-2z" fill="#acd9ff" opacity=".35"/>
+    </pattern>
+    <g id="trace" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="none" stroke="#71bbff" stroke-width="2" opacity=".6"
+        d="M127 -112H295l53 -53h192M127 -84H374l56 -56h120M127 -56H239l46 46h77M127 -28H211l48 48h99l57 -57h120M127 0H193l48 48h179l38 38h111M127 28H175l52 52h99l65 65h100M127 56H157l54 54h90l66 66h200M127 84H144l54 54h61M127 112H131l56 56h54l60 60h192"/>
+      <g fill="#c1faff" stroke="#2482f9" stroke-width="4">
+        <circle cx="295" cy="-112" r="6"/><circle cx="362" cy="-10" r="6"/>
+        <circle cx="358" cy="20" r="6"/><circle cx="326" cy="80" r="6"/>
+        <circle cx="259" cy="138" r="6"/><circle cx="301" cy="228" r="6"/>
+      </g>
+    </g>
+    <path id="pins" d="M120 -112h42M120 -84h42M120 -56h42M120 -28h42M120 0h42M120 28h42M120 56h42M120 84h42M120 112h42" fill="none" stroke="#aee9ff" stroke-width="12" stroke-linecap="round"/>
+    <path id="spark" d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16" fill="#c2fbff"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1080v640H0z"/>
+  <path fill="url(#dots)" d="M0 0h1080v640H0z"/>
+  <g transform="matrix(1 .5 -1 .5 540 401)">
+    <use href="#trace"/><use href="#trace" transform="rotate(90)"/>
+    <use href="#trace" transform="rotate(180)"/><use href="#trace" transform="rotate(270)"/>
+    <rect x="-144" y="-144" width="288" height="288" rx="20" fill="#021958" opacity=".5"/>
+    <use href="#pins"/><use href="#pins" transform="rotate(90)"/>
+    <use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+  </g>
+  <path d="M286 365v28q0 10 12 16l219 110q23 11 46 0l219 -110q12 -6 12 -16v-28z" fill="#031c5b" stroke="#56adfd" stroke-width="2"/>
+  <path d="M286 365v28q0 10 12 16l219 110q11 5 23 5v-45z" fill="#033384"/>
+  <g transform="matrix(1 .5 -1 .5 540 366)">
+    <rect x="-132" y="-132" width="264" height="264" rx="17" fill="url(#chip)" stroke="#70d7ff" stroke-width="3"/>
+    <rect x="-117" y="-117" width="234" height="234" rx="10" fill="#022775" stroke="#3f94ef" stroke-width="2"/>
+  </g>
+  <ellipse cx="540" cy="379" rx="165" ry="67" fill="#011949"/>
+  <path d="M397 235v127c0 77 286 77 286 0V235z" fill="url(#cap)" stroke="#408dfd" stroke-width="2"/>
+  <path d="M397 248v52l143 69 143 -69v-52z" fill="#00124e" opacity=".55"/>
+  <path d="M397 349c0 77 286 77 286 0" fill="none" stroke="#479aff" stroke-width="3"/>
+  <path d="M307 207v17q0 5 8 9l214 105q11 6 22 0l214 -105q8 -4 8 -9v-17z" fill="#62b6fa"/>
+  <path d="M307 207v17q0 5 8 9l214 105 11 3v-35z" fill="#a3dafe"/>
+  <path d="M315 199 529 94q11 -6 22 0l214 105q16 8 0 16L551 320q-11 6 -22 0L315 215q-16 -8 0 -16Z" fill="url(#lid)" stroke="white" stroke-width="3"/>
+  <path d="m496 181-46 26 46 26m88 -52 46 26 -46 26m-21 -68-46 84" fill="none" stroke="#0542a3" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="m658 213 58 29q10 5 10 16v77" fill="none" stroke="#06286f" stroke-width="10" opacity=".25"/>
+  <path d="m658 207 58 29q10 5 10 16v80" fill="none" stroke="#12d9f3" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="657" cy="207" rx="11" ry="7" fill="#06b4ea"/>
+  <path d="M718 333h16l13 60q-21 12 -42 0z" fill="#1ce3ef"/>
+  <path d="M728 334h6l13 59 -17 5z" fill="#08a7ec"/>
+  <circle cx="726" cy="330" r="13" fill="#95fcff"/>
+  <use href="#spark" x="337" y="130"/><use href="#spark" x="812" y="282"/>
+  <use href="#spark" x="253" y="259"/><use href="#spark" x="701" y="111"/>
+</svg>

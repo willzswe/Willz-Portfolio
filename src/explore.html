@@ -1,0 +1,43 @@
+<section id="explore" aria-labelledby="explore-title" class="bg-white py-12 dark:bg-night md:py-20">
+  <div class="mx-auto w-[90%] max-w-5xl">
+    <div class="mb-7 flex flex-wrap items-baseline justify-between gap-2 md:mb-10" data-reveal>
+      <h2 id="explore-title" class="text-2xl font-semibold tracking-tighter md:text-3xl">Explore another side of me.</h2>
+      <p class="text-sm tracking-tight text-gray-600 md:text-base dark:text-gray-300">Three rooms. Pick one.</p>
+    </div>
+    <div class="explore-cards" data-reveal>
+      <a class="explore-card" href="{{root}}design/" aria-labelledby="design-card-title" aria-describedby="design-card-description">
+        <img src="{{root}}assets/images/explore-design.webp" alt="" width="900" height="1300" loading="lazy">
+        <span class="explore-caption">
+          <span class="explore-number" aria-hidden="true">01</span>
+          <span class="explore-title" id="design-card-title">Graphic Designer</span>
+          <span class="explore-details" id="design-card-description">Brand identities, posters and social media graphics.</span>
+          <span class="explore-action">
+            <span><span class="pill">View design work {{icon:arrow}}</span></span>
+          </span>
+        </span>
+      </a>
+      <a class="explore-card" href="#message" data-panel aria-haspopup="dialog" aria-labelledby="hire-card-title" aria-describedby="hire-card-description">
+        <img src="{{root}}assets/images/explore-hire.webp" alt="" width="900" height="1300" loading="lazy">
+        <span class="explore-caption">
+          <span class="explore-number" aria-hidden="true">02</span>
+          <span class="explore-title" id="hire-card-title">Hire Me</span>
+          <span class="explore-details" id="hire-card-description">I’m available for freelance projects and full-time roles.</span>
+          <span class="explore-action">
+            <span><span class="pill">Send a message {{icon:arrow}}</span></span>
+          </span>
+        </span>
+      </a>
+      <a class="explore-card" id="blog" href="{{root}}blog/" aria-labelledby="blog-card-title" aria-describedby="blog-card-description">
+        <img src="{{root}}assets/images/explore-blog.webp" alt="" width="900" height="1300" loading="lazy">
+        <span class="explore-caption">
+          <span class="explore-number" aria-hidden="true">03</span>
+          <span class="explore-title" id="blog-card-title">Blog</span>
+          <span class="explore-details" id="blog-card-description">Notes on design, coding and student life.</span>
+          <span class="explore-action">
+            <span><span class="pill">Read the blog {{icon:arrow}}</span></span>
+          </span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

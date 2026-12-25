@@ -1,0 +1,33 @@
+<section id="experience" aria-label="Education, experience, leadership and contact" class="bg-mist py-12 md:py-20 lg:bg-white dark:bg-night">
+  <div class="mx-auto w-[90%] max-w-5xl">
+    <div class="grid auto-rows-fr gap-6 lg:grid-cols-2">
+      <article class="info-card records" aria-labelledby="records-title" data-reveal>
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 pt-2">
+          <h2 id="records-title" class="text-2xl font-medium tracking-tighter md:text-3xl md:font-semibold">For the Records</h2>
+          <a class="pill gap-2 px-4 py-2.5 text-sm tracking-tight" href="{{root}}assets/Williams%20Atabisa%20CV.pdf" aria-label="Download Resume" title="Download Resume" download>
+            {{icon:download}} <span>Resume</span>
+          </a>
+        </div>
+        <ul class="record-list">{{records}}</ul>
+      </article>
+      <article class="info-card" id="connect" data-reveal>
+        <h2 class="section-heading my-4"><span class="font-normal">Connect</span><br>With Me</h2>
+        <ul class="socials flex grow flex-col justify-between gap-6 pt-4 pb-10 text-xl font-medium tracking-tighter text-gray-600 dark:text-gray-300">
+          <li><a href="https://www.linkedin.com/in/williams-atabisa" target="_blank" rel="noopener noreferrer">{{icon:linkedin}}LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/heyywillz" target="_blank" rel="noopener noreferrer">{{icon:instagram}}Instagram</a></li>
+          <li><a href="https://x.com/heyywillz" target="_blank" rel="noopener noreferrer">{{icon:x}}X (Twitter)</a></li>
+          <li><a href="https://github.com/heyywillz" target="_blank" rel="noopener noreferrer">{{icon:github}}GitHub</a></li>
+          <li><a href="https://wa.me/233547793444" target="_blank" rel="noopener noreferrer">{{icon:whatsapp}}WhatsApp</a></li>
+        </ul>
+        <div class="mail-card mt-auto flex items-center gap-4 rounded-2xl bg-stone px-4 py-6 text-sm dark:bg-charcoal">
+          {{icon:mail}}
+          <div>
+            <p class="font-medium leading-4 tracking-tighter max-[22rem]:text-xs">Let's talk about your project</p>
+            <p class="tracking-tight">Drop me a mail – <a class="font-medium tracking-tighter hover:underline dark:text-blue-300" href="mailto:atabisa.swe@gmail.com">atabisa.swe@gmail.com</a></p>
+            <a class="tracking-tight hover:underline" href="tel:+233547793444">+233 54 779 3444</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

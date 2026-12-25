@@ -1,0 +1,74 @@
+@layer components {
+  #github {
+    --gh-ink: var(--color-accent);
+    --gh-empty: var(--color-gray-100);
+    --gh-low: var(--color-blue-200);
+    --gh-medium: var(--color-blue-400);
+    --gh-high: var(--color-blue-600);
+    --gh-peak: var(--color-accent);
+  }
+  .dark #github {
+    --gh-ink: var(--color-blue-300);
+    --gh-empty: var(--color-panel);
+    --gh-low: var(--color-blue-900);
+    --gh-medium: var(--color-blue-700);
+    --gh-high: var(--color-blue-500);
+    --gh-peak: var(--color-blue-300);
+  }
+  #github .info-card { @apply border-gray-200 dark:border-gray-600; }
+  .gh-handle, .gh-caption, .gh-counters, .gh-summary, #gh-recent {
+    @apply text-gray-600 dark:text-gray-300;
+  }
+  .gh-counters { @apply divide-blue-200 text-xs tracking-tight dark:divide-gray-600; }
+  .gh-counters a:hover { @apply underline underline-offset-4; }
+  .gh-counters b, .gh-summary b { @apply block text-2xl font-semibold tracking-tighter; }
+  .gh-counters b, .gh-total b, .gh-summary svg, #gh-recent svg, #gh-recent a:hover b {
+    color: var(--gh-ink);
+  }
+  #gh-recent a { @apply flex items-center gap-2.5 py-2.5 text-xs tracking-tight; }
+  #gh-recent li:last-child a { padding-bottom: 0; }
+  #gh-recent svg { @apply size-4 shrink-0; }
+  #gh-recent b { @apply block text-sm font-medium text-gray-900 dark:text-white; overflow-wrap: anywhere; }
+  #gh-recent time { @apply ml-auto shrink-0 tabular-nums; }
+  .gh-activity .icon-github { @apply size-6; }
+  .gh-summary div { @apply rounded-2xl bg-mist p-3.5 text-xs tracking-tight dark:bg-panel; }
+  .gh-summary b { @apply mt-2 mb-0.5 text-gray-900 dark:text-white; }
+  .gh-summary svg { @apply size-5; }
+
+  /* Keep the most recent dates in view when the calendar needs horizontal scrolling. */
+  .gh-scroll {
+    direction: rtl;
+    overflow-x: auto;
+    scrollbar-color: var(--gh-low) transparent;
+    scrollbar-width: thin;
+  }
+  #gh-calendar {
+    @apply grid text-[10px] text-gray-500 dark:text-gray-400;
+    direction: ltr;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: 18px repeat(7, auto);
+    gap: 2px;
+    min-width: 512px;
+    padding: 2px 2px 6px;
+  }
+  #gh-calendar button, .gh-legend i {
+    background: var(--gh-empty);
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: 2px;
+  }
+  #github [data-level="1"] { background: var(--gh-low); }
+  #github [data-level="2"] { background: var(--gh-medium); }
+  #github [data-level="3"] { background: var(--gh-high); }
+  #github [data-level="4"] { background: var(--gh-peak); }
+  #gh-calendar button:is(:hover,:focus) { outline: 1px solid var(--gh-ink); outline-offset: 1px; }
+  .gh-legend { @apply ml-auto inline-flex items-center gap-1; }
+  .gh-legend i { width: 10px; }
+  @media (pointer: coarse) {
+    #gh-calendar { min-width: 1114px; gap: 4px; font-size: 12px; }
+  }
+  @media (width < 40rem) {
+    .gh-caption { @apply flex-col items-start; }
+    .gh-total span { @apply text-sm; }
+  }
+}

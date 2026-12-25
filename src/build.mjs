@@ -1,0 +1,195 @@
+import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
+import { projects } from "./projects.mjs";
+import { designPages } from "./design.mjs";
+import { blogPages } from "./blog.mjs";
+import { icon } from "./icons.mjs";
+
+const template = name => readFileSync(new URL(`./${name}.html`, import.meta.url), "utf8");
+const layout = template("layout");
+const contact = template("github") + template("explore") + template("contact");
+const snapshot = readFileSync(new URL("./github.json", import.meta.url), "utf8")
+  .trim().replaceAll("<", "\\u003c");
+const experience = template("experience");
+const footer = template("footer");
+const description = "Atabisa Williams is a Software Engineer and Graphic Designer in Kumasi, Ghana, specializing in responsive web interfaces.";
+
+const avatar = '<span class="avatar mobile-avatar"><img src="assets/images/avatar.webp" alt="Atabisa Williams" width="48" height="48"></span>';
+const themeSwitch = `<button class="theme-switch" type="button" aria-label="Dark mode" role="switch" aria-checked="false">
+  <span>{{icon:sun}}{{icon:moon}}</span>
+</button>`;
+const nav = [
+  ["Home", "hero"], ["About", "about"], ["Projects", "projects"], ["Testimonial", "testimonial"]
+].map(([label, id]) => `<a href="#${id}" data-nav${id === "hero" ? ' aria-current="location"' : ""}>${label}</a>`).join("\n") +
+  '<a class="resume-link" href="assets/Williams%20Atabisa%20CV.pdf" download>Resume</a>';
+
+const skills = {
+  "HTML5": "html", "CSS3": "css3", "JavaScript": "javascript", "Tailwind CSS": "tailwind",
+  "React.js": "react", "Python": "python", "Java": "java", "PostgreSQL": "postgresql", "Git": "git", "GitHub": "github",
+  "Figma": "figma", "Photoshop": "photoshop"
+};
+const toolIcons = { ...skills, Vercel: "vercel" };
+function skill(label, detail = false) {
+  const size = detail ? 16 : 24;
+  const logo = toolIcons[label];
+  const invert = logo === "github" || logo === "vercel" ? " dark:invert" : "";
+  const image = logo ? `<img src="{{root}}assets/images/${logo}.webp" width="${size}" height="${size}" alt="" class="object-contain${invert}" loading="lazy">` : "";
+  return `<li class="${detail ? "tool" : "skill"}">${image}${label}</li>`;
+}
+
+const records = [
+  ["2026", "BSc. Computer Engineering", "University of Energy and Natural Resources", "Education", "Jan 2023 – Sep 2026"],
+  ["2026", "Chairperson", "Skills Enhancement and Entrepreneurship Committee, LNUGS UENR", "Leadership", "Jan – Sep 2026"],
+  ["2026", "AWS Certified Cloud Practitioner", "AmaliTech · AWS re/Start", "Certification"],
+  ["2025", "UENR Coding Club Organizer", "AmaliTech", "Leadership"],
+  ["2025", "Frontend Developer Intern", "Old Tafo Municipal Assembly", "Internship", "Oct – Nov 2025"],
+  ["2025", "1st Deputy Chairperson", "Editorial Board, ACES UENR", "Leadership", "Jan – Sep 2025"],
+  ["2025", "Frontend Developer", "Skopirok Migration Services", "Work", "Apr – May 2025"]
+].map(([year, title, organization, category, period = year]) => `
+  <li>
+    <span class="record-date" title="${period}"><span aria-hidden="true">${year}</span><span class="sr-only">${period}</span></span>
+    <div class="record-copy">
+      <h3 class="font-semibold leading-tight tracking-tight">${title}</h3>
+      <p class="mt-1 text-balance text-sm tracking-tight text-gray-600 dark:text-gray-300">${organization}</p>
+    </div>
+    <span class="record-category">${category}</span>
+  </li>`).join("");
+
+const reviews = [
+  ["Eshun Kingsley", "Founder at Ecode Labs", "I’ve had the chance to see Williams grow as a developer, and I truly admire his dedication.", "He consistently delivers on time and writes clean, reliable code."],
+  ["Mr. Solomon", "CEO at Skopirok Migration", "Williams brought real value through his development expertise.", "He delivered on time and produced results that were both effective and professional."],
+  ["Ms. Agyemang Victoria", "Principal at Integrity Montessori", "With remarkable generosity, Williams designed our school website voluntarily", "and delivered a landing page that is elegant, functional, and impressive."],
+  ["Osei-Yaw Agyei", "Financial Secretary at BIOSSA, UENR", "Williams has been a great support to our association.", "He designed flyers that were creative, engaging, and always delivered on time. His work brought real value to our events."]
+].map(([name, role, start, end]) => {
+  const initials = name.replace(/^M[rs]\. /, "").split(" ").map(word => word[0]).join("");
+  return `
+    <figure class="review-card">
+      <blockquote><strong class="font-semibold">“${start}</strong> ${end}”</blockquote>
+      <div class="review-stars" aria-hidden="true">${icon("star").repeat(5)}</div>
+      <figcaption class="flex items-center gap-3">
+        <span class="initials" aria-hidden="true">${initials}</span>
+        <div><p class="text-[15px] font-semibold">${name}</p><p class="mt-1 text-xs tracking-tight">${role}</p></div>
+      </figcaption>
+    </figure>`;
+}).join("");
+
+function grid(featured) {
+  const heading = featured ? "h3" : "h2";
+  return `<div class="project-grid mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 ${featured ? "" : "2xl:grid-cols-4"}">
+  ${projects.slice(0, featured ? 3 : projects.length).map(project => `
+    <a class="project-card" href="{{root}}projects/${project.slug}/" data-reveal>
+      <div class="project-cover cover-${project.slug}">
+        <div><img src="{{root}}assets/images/${project.slug}-800.webp"
+          srcset="{{root}}assets/images/${project.slug}-800.webp 800w, {{root}}assets/images/${project.slug}-2200.webp 2200w"
+          sizes="(max-width: 450px) 200vw, 880px" width="800" height="560" alt="" loading="lazy"></div>
+      </div>
+      <div class="px-4 pb-4 pt-3">
+        <div class="flex items-center justify-between gap-2">
+          <${heading} class="text-lg font-semibold tracking-tight">${project.title}</${heading}>
+          <span class="whitespace-nowrap text-xs text-gray-500">${project.date}</span>
+        </div>
+        <p class="mt-2 text-sm text-gray-700">${project.summary}</p>
+      </div>
+    </a>`).join("")}
+  </div>`;
+}
+
+function projectPage(project) {
+  const links = [
+    ["Live site", project.demo], ["GitHub", project.repo]
+  ].filter(([, url]) => url).map(([label, url]) =>
+    `<a class="pill group px-5 py-2 gap-2" target="_blank" rel="noopener noreferrer" href="${url}">${label} {{icon:arrow}}</a>`
+  ).join("");
+  return `
+    <article class="project-detail mx-auto w-[90%] max-w-[1600px] min-h-screen py-12">
+      <div class="flex items-center justify-between gap-4 md:pb-2">
+        <h1 class="text-2xl font-semibold tracking-tighter">${project.title}</h1>
+        <p class="text-sm md:text-xl whitespace-nowrap text-gray-700 dark:text-gray-300">${project.date}</p>
+      </div>
+      <div class="flex items-start flex-col lg:flex-row lg:items-center justify-between gap-4 mt-4">
+        <p class="text-xl text-gray-800 dark:text-gray-300">${project.summary}</p>
+        <div class="flex flex-wrap gap-2 items-center">
+          <h2 class="text-xl font-semibold tracking-tight">Tools</h2>
+          <ul class="flex flex-wrap gap-2">${project.tools.map(label => skill(label, true)).join("")}</ul>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xl tracking-tight py-4">
+        <h2 class="font-semibold">Role</h2>
+        <p class="border-l border-gray-400 pl-3 text-gray-800 dark:text-gray-300">${project.role}</p>
+      </div>
+      <div class="py-4">
+        <h2 class="text-xl font-semibold tracking-tighter">Project description</h2>
+        ${project.description.map(text => `<p class="mt-2 text-gray-800 dark:text-gray-300">${text}</p>`).join("")}
+        <div class="flex gap-3 flex-wrap mt-6 mb-3">${links}</div>
+      </div>
+      <button class="w-full cursor-zoom-in" id="enlarge" aria-label="Enlarge ${project.title} preview" aria-haspopup="dialog">
+        <img src="{{root}}assets/images/${project.slug}-2200.webp" class="w-full" alt="${project.imageAlt}" fetchpriority="high">
+      </button>
+    </article>
+    <dialog id="viewer" aria-label="${project.title} preview">
+      <button class="absolute top-3 right-3 p-2 z-10 bg-white shadow rounded-full text-black" aria-label="Close preview" data-close>{{icon:close}}</button>
+      <div class="overflow-auto h-full"><img alt="${project.imageAlt}" class="cursor-zoom-in" tabindex="0" role="button" aria-label="Toggle zoom" aria-pressed="false"></div>
+    </dialog>`;
+}
+
+function inner(body, list = false) {
+  return `
+    <main class="relative">
+      <div class="bg-mist dark:bg-graphite pt-10">
+        <div class="sticky top-10 z-30 mx-auto flex items-center justify-between px-4 md:w-[95%] md:px-6 pointer-events-none">
+          <a href="${list ? "../#projects" : "../"}" data-back aria-label="Go back" class="back">{{icon:back}}</a>
+          {{switch}}
+        </div>
+        ${body}
+      </div>
+      ${list ? experience : ""}
+      ${contact}
+    </main>`;
+}
+
+const pen = `<svg class="pen pen-gallery hidden lg:block" viewBox="0 0 233 336" aria-hidden="true">
+    <path d="M247 42 215 10Q206 2 197 10L148 59 51 95Q45 97 44 105L6.5 329.5 242 290M148 59l92 92M7 329l112-113"/>
+    <circle cx="142" cy="194" r="32.5"/>
+  </svg>`;
+const gallery = inner(`
+  {{pen}}
+  <section class="mx-auto w-[90%] max-w-[1800px] pb-10 min-h-screen">
+    <h1 class="py-10 md:py-14 text-center font-semibold md:text-4xl text-2xl tracking-tight" data-reveal>
+      Websites I’ve built for<br> schools, nonprofits and<br> local businesses.
+    </h1>
+    ${grid(false)}
+  </section>`, true);
+
+function page(dir, title, body, summary = description) {
+  const root = "../".repeat(dir.split("/").filter(Boolean).length);
+  const fields = {
+    title, description: summary, body, root, footer, nav, mobileAvatar: avatar, switch: themeSwitch,
+    skills: Object.keys(skills).map(label => skill(label)).join("\n"), featured: grid(true),
+    experience, records, reviews, contact, snapshot, pen
+  };
+  function render(markup) {
+    return markup.replace(/{{([\w:]+)}}/g, (_, key) => {
+      if (key.startsWith("icon:")) return icon(key.slice(5));
+      if (!(key in fields)) throw new Error("Unknown template variable " + key);
+      return render(fields[key]);
+    });
+  }
+  const html = render(layout).replace(/[ \t]+$/gm, "");
+  for (const folder of ["./", "public/"]) {
+    mkdirSync(folder + dir, { recursive: true });
+    writeFileSync(folder + dir + "index.html", html);
+  }
+}
+
+page("", "Atabisa Williams — Software Engineer & Graphic Designer", template("home"));
+page("projects/", "Projects — Atabisa Williams", gallery);
+for (const project of projects) {
+  page(`projects/${project.slug}/`, project.title + " — Atabisa Williams", inner(projectPage(project)), project.description[0]);
+}
+for (const entry of [...designPages(), ...blogPages()]) {
+  page(entry.dir, entry.title + " — Atabisa Williams", entry.body, entry.summary);
+}
+
+// Only the optimized assets and the runtime files go into the deployment.
+for (const path of ["script.js", "github.js", "design.js", "dist/output.css", "assets/images", "assets/fonts", "assets/Williams Atabisa CV.pdf"]) {
+  cpSync(path, "public/" + path, { recursive: true });
+}

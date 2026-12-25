@@ -4,8 +4,9 @@
   "description": "",
   "main": "script.js",
   "scripts": {
-    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
-    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+    "dev": "node src/dev.mjs",
+    "github:refresh": "node src/github-data.mjs --snapshot && npm run build",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify && node src/build.mjs"
   },
   "repository": {
     "type": "git",

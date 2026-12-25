@@ -1,0 +1,357 @@
+[
+  {
+    "slug": "wice-brand-identity",
+    "name": "Women in Computer Engineering",
+    "shortName": "WiCE",
+    "category": "branding",
+    "tint": "#e6cdd5",
+    "cover": "04.webp",
+    "role": "Brand Identity Designer",
+    "tools": [
+      "Adobe Illustrator",
+      "Adobe Photoshop"
+    ],
+    "summary": "A burgundy symbol, a wordmark and a type guide for women in computer engineering.",
+    "brief": "The full name is long. WiCE needed a recognisable mark that could also stand on its own in a small space.",
+    "heading": "What stays when the name comes off",
+    "body": "I put the code brackets inside a small circle at the top of the profile. The curve below it does most of the work, so the shape still reads in one colour. In wider layouts, the three lines of type sit alongside that same curve.",
+    "outcome": "Four identity sheets show the symbol, its construction, the type family and versions for light and dark backgrounds.",
+    "pieces": [
+      { "file": "01.webp", "title": "WiCE · How the symbol comes together", "width": 1440, "height": 1800 },
+      { "file": "02.webp", "title": "Logo variations and applications", "width": 1440, "height": 1800 },
+      { "file": "03.webp", "title": "Sora · Type weights and characters", "width": 1440, "height": 1800 },
+      { "file": "04.webp", "title": "The WiCE symbol", "width": 1440, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "desmark-campaign",
+    "name": "Oppong Desmark",
+    "category": "campaigns",
+    "tint": "#c0d9f5",
+    "cover": "01.webp",
+    "role": "Lead Campaign Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "A “Get On Board” campaign series, a free tutorial notice and messages to students during exams.",
+    "brief": "Students had to recognise who was speaking without losing the subject of each new notice.",
+    "heading": "When the headline takes over",
+    "body": "The first two posters test the same idea with and without a photograph. Removing the portrait lets “Get On Board” fill the frame. On the tutorial flyer, the biggest words are “Applied Electricity” so a student can tell immediately which course it covers.",
+    "outcome": "Seven layouts carry the campaign from its introduction through tutorials, the campus welcome and exams.",
+    "pieces": [
+      { "file": "01.webp", "title": "Get On Board · Portrait edition", "width": 1636, "height": 1800 },
+      { "file": "02.webp", "title": "Get On Board · Type edition", "width": 1636, "height": 1800 },
+      { "file": "03.webp", "title": "Oppong Desmark · SRC President", "width": 1440, "height": 1800 },
+      { "file": "04.webp", "title": "Applied Electricity · Free tutorial", "width": 1440, "height": 1800 },
+      { "file": "05.webp", "title": "Welcome back to campus", "width": 1440, "height": 1800 },
+      { "file": "06.webp", "title": "Mid-semester wishes", "width": 1440, "height": 1800 },
+      { "file": "07.webp", "title": "End of semester wishes", "width": 1500, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "gourmet-culinary-design",
+    "name": "Agudeɛ’s Nourish Nest",
+    "category": "print",
+    "tint": "#f3d5a9",
+    "cover": "01.webp",
+    "role": "Layout & Print Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "A food flyer and a landscape menu for the same kitchen, built around two stages of ordering.",
+    "brief": "A large food photograph can attract attention, but a complete menu needs space for dishes, descriptions and prices.",
+    "heading": "From appetite to ordering",
+    "body": "I placed the food close to the headline on the poster and put the food list underneath. On the menu, the photographs move to the corners, leaving the centre for rows of text. Gold highlights help prices stand out and a red strip groups the ordering details.",
+    "outcome": "The promotional flyer presents featured dishes. The menu gives customers a compact way to compare options and place an order.",
+    "pieces": [
+      { "file": "01.webp", "title": "Nourish Nest · Food promotion", "width": 1396, "height": 1800 },
+      { "file": "02.webp", "title": "Nourish Nest · Food menu", "width": 1800, "height": 1256 }
+    ]
+  },
+  {
+    "slug": "amalitech-coding-club",
+    "name": "AmaliTech Coding Club",
+    "category": "events",
+    "tint": "#c4d3de",
+    "cover": "03.webp",
+    "role": "Organiser & Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "An invitation to join the UENR club, a meeting notice and a pair of graphics for a careers Q&A.",
+    "brief": "New students needed a way to join. Existing members needed meeting details and a reason to attend a technical session.",
+    "heading": "Designing for two audiences",
+    "body": "As an organiser, I wanted someone seeing the club for the first time to understand what they could learn before scanning the invitation. The meeting notice assumes that context and gives more space to the time and location.",
+    "outcome": "Four pieces cover recruitment, a general meeting, the “Breaking into Tech” Q&A and the closing thank-you.",
+    "pieces": [
+      { "file": "01.webp", "title": "AmaliTech Coding Club · Invitation", "width": 1800, "height": 1800 },
+      { "file": "02.webp", "title": "General meeting notice", "width": 1437, "height": 1800 },
+      { "file": "03.webp", "title": "Breaking into Tech · Speaker Q&A", "width": 1440, "height": 1800 },
+      { "file": "04.webp", "title": "Breaking into Tech · Thank you", "width": 1440, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "tein",
+    "name": "TEIN UENR",
+    "category": "campaigns",
+    "tint": "#f4c8df",
+    "cover": "01.webp",
+    "role": "Graphic Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "From a Pink October teaser to a webinar line-up and thank-you card, plus related campus notices.",
+    "brief": "A teaser needed to announce a date. The follow-up had to introduce four speakers and explain how to join the webinar.",
+    "heading": "One campaign in three stages",
+    "body": "The teaser gives the date and Zoom details room to stand out. For the speaker announcement, I introduced a row of portraits and compact name labels. After the event, a handwritten thank-you took the place of the speakers.",
+    "outcome": "Three linked Pink October graphics sit alongside five other examples from my work with TEIN.",
+    "pieces": [
+      { "file": "01.webp", "title": "Pink October · Webinar speakers", "width": 1500, "height": 1800 },
+      { "file": "02.webp", "title": "Free health screening · Campus notice", "width": 1560, "height": 1800 },
+      { "file": "03.webp", "title": "Pink October · Save the date", "width": 1636, "height": 1800 },
+      { "file": "04.webp", "title": "Pink October · Thank you", "width": 1636, "height": 1800 },
+      { "file": "05.webp", "title": "International Women’s Day", "width": 1440, "height": 1800 },
+      { "file": "06.webp", "title": "Love in the Air · Teaser", "width": 1800, "height": 1800 },
+      { "file": "07.webp", "title": "Women’s Impact Conclave · Event poster", "width": 1440, "height": 1800 },
+      { "file": "08.webp", "title": "Women’s Impact Conclave · Speaker line-up", "width": 1800, "height": 1399 }
+    ]
+  },
+  {
+    "slug": "anning-commercial",
+    "name": "Anning’s",
+    "category": "marketing",
+    "tint": "#e1d6c5",
+    "cover": "01.webp",
+    "role": "Commercial Graphic Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "Product-led promotions for a kaftan shop and a car dealership.",
+    "brief": "A clothing shopper needs to see fabric and accessories, while a car buyer needs to see the range of vehicles available.",
+    "heading": "Deciding how much of the product to show",
+    "body": "For the kaftan shop I arranged three embroidered kaftans above a strip of close-ups of the sandals. On the automobile flyer, overlapping the cars against a white shape kept the front profiles visible while leaving space above for the sales message.",
+    "outcome": "Two distinct flyers lead from the products to contact and location details along the bottom edge.",
+    "pieces": [
+      { "file": "01.webp", "title": "Anning’s Kaftan Parlor · Clothing and accessories", "width": 1440, "height": 1800 },
+      { "file": "02.webp", "title": "Anning’s Automobiles · Car sales", "width": 1443, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "biossa",
+    "name": "BIOSSA Week",
+    "category": "events",
+    "tint": "#bed9c2",
+    "cover": "02.webp",
+    "role": "Lead Event & Graphic Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "An event announcement, daily programme, trip flyer and roll-up banner for the Biological Sciences Students’ Association.",
+    "brief": "A celebration poster had to build interest, while the daily programme needed to answer a practical question about what was happening each day.",
+    "heading": "Making the programme easy to scan",
+    "body": "On the announcement, snapshots of students fill the space below the event title. I kept the title and leaves on the programme, then used that space for a gold day column and white activity rows. The contrast helps readers follow a day across the page.",
+    "outcome": "The set pairs the two BIOSSA Week layouts with a trip announcement and an association banner.",
+    "pieces": [
+      { "file": "01.webp", "title": "BIOSSA · Fun trip", "width": 1337, "height": 1800 },
+      { "file": "02.webp", "title": "BIOSSA Week · Announcement", "width": 1200, "height": 1200 },
+      { "file": "03.webp", "title": "Association roll-up banner", "width": 1152, "height": 1800 },
+      { "file": "04.webp", "title": "BIOSSA Week · Daily programme", "width": 1305, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "fati-political-identity",
+    "name": "Fati Ibrahim",
+    "category": "branding",
+    "tint": "#f3c1ae",
+    "cover": "01.webp",
+    "role": "Brand Identity Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "A portrait seal and a series of announcements for Fati Ibrahim’s campaign in the Bono Region.",
+    "brief": "A long declaration, a monthly greeting and a short campaign poster all had to identify the same candidate.",
+    "heading": "From a portrait to a seal",
+    "body": "I used the same face twice, once in colour on the posters and once as a single-colour portrait inside the circular seal. The lettering around the seal carries the name even when there is no separate headline.",
+    "outcome": "Two versions of the seal and six posters cover the candidacy, campaign values and community updates.",
+    "pieces": [
+      { "file": "01.webp", "title": "Fati Ibrahim · Campaign portrait", "width": 1440, "height": 1800 },
+      { "file": "02.webp", "title": "Portrait seal in black", "width": 1800, "height": 1800 },
+      { "file": "03.webp", "title": "Reversed seal on burgundy", "width": 1800, "height": 1800 },
+      { "file": "04.webp", "title": "Deputy Women’s Organizer poster", "width": 1440, "height": 1800 },
+      { "file": "05.webp", "title": "FATI · Four campaign values", "width": 1440, "height": 1800 },
+      { "file": "06.webp", "title": "September greeting", "width": 1440, "height": 1800 },
+      { "file": "07.webp", "title": "Bono Regional Women’s Wing", "width": 1440, "height": 1800 },
+      { "file": "08.webp", "title": "Declaration of intent", "width": 1440, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "homeease-marketing",
+    "name": "HomeEase Services",
+    "category": "marketing",
+    "tint": "#c1d7ee",
+    "cover": "01.webp",
+    "role": "Commercial Graphic Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "Two blue and white flyers for a home services business, one for households and one for applicants.",
+    "brief": "Customers needed to choose a service and call. Applicants needed to check the available roles and apply online.",
+    "heading": "One business, two different actions",
+    "body": "The customer piece opens with a home cleaning photograph. Smaller images sit next to the service list so people can see the range of work. For recruitment, the hiring headline takes that space and the open roles sit directly beside the application code.",
+    "outcome": "A service flyer connects photographs to the offerings. A hiring flyer pairs the vacancies with a QR code and application link.",
+    "pieces": [
+      { "file": "01.webp", "title": "HomeEase · Household services", "width": 1440, "height": 1800 },
+      { "file": "02.webp", "title": "HomeEase · Open roles and application", "width": 1440, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "faith-and-celebration",
+    "name": "Community events",
+    "category": "events",
+    "tint": "#f4d6c0",
+    "cover": "03.webp",
+    "role": "Poster & Event Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "A collection of event posters, a birthday greeting and a matching poster and ticket for a house party.",
+    "brief": "The tone changes from a church gathering to a party, but readers still need to spot the event name and practical details quickly.",
+    "heading": "Following the poster through to the door",
+    "body": "For the house party I kept the sunglasses portrait and orange lettering on both pieces. I moved the title and portrait side by side on the narrow ticket and gave the admission rate its own strip at the end.",
+    "outcome": "Six pieces show how the event graphics translate from portrait announcements to a horizontal admission ticket.",
+    "pieces": [
+      { "file": "01.webp", "title": "Kumasi for Christ · Street evangelism", "width": 1440, "height": 1800 },
+      { "file": "02.webp", "title": "Children’s Day celebration", "width": 1440, "height": 1800 },
+      { "file": "03.webp", "title": "House Party · Event poster", "width": 1356, "height": 1800 },
+      { "file": "04.webp", "title": "Birthday greeting for Pablo", "width": 1560, "height": 1800 },
+      { "file": "05.webp", "title": "House Party · Admission ticket", "width": 1650, "height": 600 },
+      { "file": "06.webp", "title": "UFS · The Heist", "width": 1440, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "twic-ghana-brand",
+    "name": "TWIC Ghana",
+    "category": "branding",
+    "tint": "#e6cfda",
+    "cover": "01.webp",
+    "role": "Brand & Identity Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "A circular emblem and a wide digital banner for the TEIN Women’s Impact Consortium.",
+    "brief": "A round emblem has little room for a long organisation name, especially when used on a shallow cover banner.",
+    "heading": "Working across two proportions",
+    "body": "I framed a raised fist and a woman’s profile with a ring of short rays. On the banner I kept the white mark against burgundy, moved it to the left and used the remaining width for the name and the line about equity, leadership and impact.",
+    "outcome": "The consortium has a standalone seal and a matching cover with a readable name and motto.",
+    "pieces": [
+      { "file": "01.webp", "title": "TWIC Ghana · Circular emblem", "width": 1800, "height": 1800 },
+      { "file": "02.webp", "title": "TWIC Ghana · Cover banner", "width": 1600, "height": 400 }
+    ]
+  },
+  {
+    "slug": "campus-governance-campaigns",
+    "name": "Campus leadership",
+    "category": "campaigns",
+    "tint": "#c6dcf1",
+    "cover": "02.webp",
+    "role": "Campaign & Editorial Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "Five layouts for student organisations and candidates, from a committee list to a welcome guide for freshers.",
+    "brief": "A committee roster, a ballot number and a guide to campus each ask the reader to find a different piece of information first.",
+    "heading": "Choosing what a student sees first",
+    "body": "The Enactus notice gives each appointee the same space for a face, name and role. Jennifer’s election graphic has one job, so the number fills half the poster. For the landscape welcome guide I put the QR code in a phone illustration between the information panels.",
+    "outcome": "The series includes an Enactus roster, two candidate posters, a campus update and a freshers’ guide.",
+    "pieces": [
+      { "file": "01.webp", "title": "Enactus UENR · Committee appointments", "width": 1440, "height": 1800 },
+      { "file": "02.webp", "title": "Jennifer Emefa Dupey · Ballot position", "width": 1440, "height": 1800 },
+      { "file": "03.webp", "title": "Raymond Obeng Fosu · Campus update", "width": 1440, "height": 1800 },
+      { "file": "04.webp", "title": "DAGA · Welcome guide for freshers", "width": 1800, "height": 1277 },
+      { "file": "05.webp", "title": "Freddy Talata Ayarnd · Campaign poster", "width": 1440, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "retail-and-business-marketing",
+    "name": "Local shops and services",
+    "category": "marketing",
+    "tint": "#d2d8e5",
+    "cover": "02.webp",
+    "role": "Commercial Graphic Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "Four small-business promotions covering laptops, football jerseys, phone repairs and photo frames.",
+    "brief": "Each business had different information to fit on one page, from a short sales offer to a list of frame sizes and prices.",
+    "heading": "Designing around the buying question",
+    "body": "On the laptop flyer I paired “We Sell” and “We Swap” with the product. On the jersey flyer I used players in different kits to show variety. The phone repair notice uses a list so a customer can check for a particular repair.",
+    "outcome": "Four customer-facing flyers combine the offer, product examples and a direct contact route.",
+    "pieces": [
+      { "file": "01.webp", "title": "Laptop sales and swaps", "width": 1800, "height": 1800 },
+      { "file": "02.webp", "title": "Football jerseys · Nationwide delivery", "width": 1434, "height": 1800 },
+      { "file": "03.webp", "title": "Mobile phone repair services", "width": 1440, "height": 1800 },
+      { "file": "04.webp", "title": "Agudie Frames · Photo sizes and prices", "width": 1440, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "danny-campaign",
+    "name": "Daniel Twumasi Ampofo",
+    "category": "campaigns",
+    "tint": "#e9dcae",
+    "cover": "01.webp",
+    "role": "Campaign Graphic Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "A formal declaration of intent paired with a short “Come Along!” campaign message.",
+    "brief": "The full declaration had to remain readable alongside a candidate portrait. A second poster needed to work at a glance.",
+    "heading": "Giving a long statement enough space",
+    "body": "I set the declaration in short white paragraphs on a charcoal field. On the shorter poster the spare space lets the headline grow. A yellow line drawing above the portrait repeats across both versions.",
+    "outcome": "Two coordinated posters give readers a choice between the campaign message and the full statement.",
+    "pieces": [
+      { "file": "01.webp", "title": "Daniel Twumasi Ampofo · Come Along", "width": 1498, "height": 1800 },
+      { "file": "02.webp", "title": "Daniel · Declaration of intent", "width": 1440, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "honorific-citations-and-awards",
+    "name": "Citations and certificates",
+    "category": "print",
+    "tint": "#c5d4ee",
+    "cover": "01.webp",
+    "role": "Print & Certificate Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "Two portrait citations and a landscape certificate recognising service and achievement.",
+    "brief": "Long messages of appreciation had to fit alongside names, institutional marks and signatures without burying the recipient.",
+    "heading": "Leaving space for the recipient",
+    "body": "The blue citations use portraits to anchor the bottom of each composition. One pairs the photograph with a solid blue signature area. The other keeps the page white and sets the recipient’s name in a blue band above the text.",
+    "outcome": "Three layouts accommodate a formal certificate and two personal citations with individual portraits.",
+    "pieces": [
+      { "file": "01.webp", "title": "Citation of honour · Regina Ackah", "width": 1440, "height": 1800 },
+      { "file": "02.webp", "title": "Certificate of honor · Children’s ministry", "width": 1800, "height": 1273 },
+      { "file": "03.webp", "title": "Citation of appreciation", "width": 1200, "height": 1800 }
+    ]
+  },
+  {
+    "slug": "kyei-campaign",
+    "name": "Kyei Divine Sarfo",
+    "category": "campaigns",
+    "tint": "#dfcdbf",
+    "cover": "01.webp",
+    "role": "Campaign Graphic Designer",
+    "tools": [
+      "Adobe Photoshop"
+    ],
+    "summary": "Two posters for a General Secretary campaign, one built around a name and one around a number.",
+    "brief": "An introduction had to establish the candidate’s name. A later reminder needed voters to recall his ballot position.",
+    "heading": "Changing just the reading order",
+    "body": "In the introduction the portrait sits on the left and the name occupies the right. For the reminder I centred the portrait over the numeral and moved the name to a strip below. The brown and gold palette ties the two pieces together.",
+    "outcome": "The two pieces connect the candidate, the office and the ballot position in a single visual style.",
+    "pieces": [
+      { "file": "01.webp", "title": "Kyei Divine Sarfo · General Secretary", "width": 1429, "height": 1800 },
+      { "file": "02.webp", "title": "Kyei · First on the ballot", "width": 1500, "height": 1800 }
+    ]
+  }
+]
