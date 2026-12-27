@@ -86,6 +86,12 @@
   .section-heading { @apply text-3xl font-semibold tracking-tighter; }
   .about-copy { display: flow-root; }
   .about-copy p + p { margin-top: 1rem; }
+  @media (width < 48rem) {
+    .about-copy p {
+      -webkit-hyphens: auto;
+      hyphens: auto;
+    }
+  }
   .about-photo {
     @apply float-left mr-4 aspect-square overflow-hidden w-[39%] max-w-[148px] rounded-[16%] border-[5px] border-mist md:float-none md:mb-3 md:w-full md:max-w-55 lg:max-w-45 xl:max-w-57.5 xl:border-[7px];
   }
@@ -232,11 +238,8 @@
     background: linear-gradient(rgb(0 0 0 / 5%) 10%, rgb(0 0 0 / 60%) 52%, rgb(0 0 0 / 96%));
   }
   .explore-caption { @apply w-full min-w-0 p-6; }
-  .explore-number {
-    @apply mb-2 block font-mono text-sm font-medium tracking-widest text-white/80;
-  }
   .explore-title {
-    @apply block font-semibold uppercase leading-tight tracking-tighter;
+    @apply block font-semibold leading-tight tracking-tighter;
     font-size: clamp(1.25rem, 8cqi, 2rem);
   }
   .explore-details {
