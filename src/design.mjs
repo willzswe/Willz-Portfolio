@@ -75,8 +75,12 @@ function gallery() {
     </div>`);
 }
 
+function coverFirst(study) {
+  return [...study.pieces].sort((a, b) => Number(b.file === study.cover) - Number(a.file === study.cover));
+}
+
 function artworks(study) {
-  const pieces = [...study.pieces].sort((a, b) => Number(b.file === study.cover) - Number(a.file === study.cover));
+  const pieces = coverFirst(study);
   const first = pieces[0];
   const thumbnails = pieces.map((piece, index) => `
     <a href="{{root}}${imagePath(study, piece)}" aria-current="${index === 0}" aria-label="Show design ${index + 1} of ${pieces.length}, ${escape(piece.title)}">
@@ -148,12 +152,19 @@ export function designPages() {
       }
     }
   }
-  return [
-    { dir: "design/", title: "Graphic design", body: gallery(),
-      summary: "Graphic design case studies by Atabisa Williams, from brand identities and campus campaigns to event posters, advertising and print." },
-    ...studies.map((study, index) => ({
-      dir: `design/${study.slug}/`, title: escape(study.name) + " | Graphic design case study",
-      summary: escape(study.summary), body: caseStudy(study, index)
+  const entries = studies.map((study, index) => ({
+    dir: `design/${study.slug}/`, title: study.name,
+    tabTitle: study.name + " | " + categories[study.category] + " Case Study",
+    summary: study.summary, body: caseStudy(study, index),
+    images: coverFirst(study).map(piece => ({
+      src: imagePath(study, piece), alt: piece.title
     }))
+  }));
+  return [
+    { dir: "design/", title: "Graphic Design", collection: true, body: gallery(),
+      tabTitle: "Graphic Design Portfolio",
+      summary: "Graphic design case studies by Atabisa Williams in Ghana, from brand identities and campus campaigns to event posters, advertising and print.",
+      images: entries.map(entry => entry.images[0]) },
+    ...entries
   ];
 }

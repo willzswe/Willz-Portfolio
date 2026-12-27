@@ -2,7 +2,8 @@ export const posts = [
   {
     slug: "computer-engineering",
     title: "Computer Engineering Wasn’t What I Expected, But I Made It!",
-    date: "2026-12-25",
+    date: "2026-09",
+    description: "Atabisa Williams reflects on studying Computer Engineering in Ghana, adapting to electrical engineering courses and learning to build software outside class.",
     category: "Student life",
     original: "https://lnkd.in/p/d_RGGEcv",
     cover: {

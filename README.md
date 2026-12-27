@@ -22,6 +22,7 @@ Open [the local preview](http://127.0.0.1:5173/). The development server watches
 | `src/build.mjs` | Skills, education, certification, work and leadership records, testimonials and shared page rendering |
 | `src/experience.html`, `src/contact.html`, `src/footer.html` | Social links, contact information, FAQs and email draft form |
 | `src/layout.html`, `src/icons.mjs` | Document metadata, fonts, theme initialization and SVG icons |
+| `src/seo.mjs` | Production URL, social profiles, canonical links, sharing previews, structured data and sitemap |
 | `src/input.css`, `style.css` | Tailwind configuration, component styles, cover crops and motion |
 | `script.js` | Theme persistence, navigation, dialogs, reviews and image zoom |
 | `assets/images/` | Optimized WebP photos and project images |
@@ -37,6 +38,14 @@ Use lowercase hyphenated project slugs. Set `screenshot` to a filename in `asset
 
 The current CV is `assets/Williams Atabisa CV.pdf`. The LinkedIn profile is the one printed on that CV. The portfolio date reflects the redesign. Other project dates use the month the public repository was created.
 
+## Search and sharing
+
+Run `npm run build` followed by `npm run check:seo` after editing the site. The build writes `robots.txt` and `sitemap.xml` to the project root and `public/`. The check follows links from the homepage and checks page titles, descriptions, canonical URLs, sharing images, JSON-LD and sitemap coverage.
+
+The canonical site is `https://iamwillz.vercel.app/`. If the domain changes, update `siteUrl` in `src/seo.mjs` and the portfolio demo link in `src/projects.mjs`, then rebuild. After deployment, the sitemap is available at `/sitemap.xml`.
+
+Use `seoDescription` for web projects, `summary` for design studies and `description` for blog posts. Each detail page uses its project preview, selected artwork or cover photo when shared. Blog dates accept `YYYY-MM` or `YYYY-MM-DD`.
+
 ## GitHub activity
 
 The section at `#github` sits above the shared Explore cards. The development server and Vercel serve `/api/github` with an hourly cache. The endpoint uses the public GitHub API for profile and repository statistics and reads daily counts from the public contribution calendar. No token is required. Stars and the five most recently pushed repositories exclude forks.
@@ -47,7 +56,7 @@ Pages with the GitHub section embed a snapshot from `src/github.json` for offlin
 
 The cards at `#explore` link to the [design gallery](design/index.html), the message form in `src/footer.html` and the [blog](blog/index.html).
 
-The homepage Blog card and both navigation menus open `/blog/`. Each entry in `src/posts.mjs` gets a horizontal preview card. Select anywhere on the card to open the article, which shows the title and photos above the text.
+The homepage Blog card opens `/blog/`. Each entry in `src/posts.mjs` gets a horizontal preview card. Select anywhere on the card to open the article, which shows the title and photos above the text.
 
 Every article ends with an “All posts” link. With two or more entries, “Next post” follows the listing order and wraps from the last post to the first.
 
@@ -61,6 +70,6 @@ The card images are local WebP copies of three Unsplash photos of [colour swatch
 
 Run `npm run build` to generate HTML pages and minified CSS. The root `index.html`, pages in `projects/`, `design/` and `blog/`, and `dist/output.css` are generated files. Edit the sources above and rebuild to keep changes.
 
-The `public/` folder contains the complete static site for hosting. Vercel uses this folder through `vercel.json`. The pages use relative links and require no server-side runtime. The generated root `index.html` can also be opened directly for a local preview.
+The `public/` folder contains the complete static site for hosting. Page navigation uses relative links and requires no server-side runtime. The generated root `index.html` can also be opened directly for a local preview.
 
 The hero’s Hire Me button and Let's Discuss open the visitor’s email app. The Hire Me card and the footer’s Send a message link open a form that validates the fields and prepares an email draft for the visitor to review and send. The site does not collect submissions. The WhatsApp link opens a conversation with the portfolio’s contact number.

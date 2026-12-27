@@ -5,6 +5,7 @@ export const projects = [
     title: "True Worshippers A/G",
     date: "July 2026",
     summary: "Church website and livestream platform",
+    seoDescription: "How Atabisa Williams built a church website for True Worshippers A/G in Ghana with live services, a sermon archive and a ministry directory.",
     role: "Lead Frontend Engineer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
     description: [
@@ -20,6 +21,7 @@ export const projects = [
     title: "Thrive Ghana Foundation",
     date: "Oct 2025",
     summary: "Nonprofit website concept",
+    seoDescription: "Explore the six-page website concept Atabisa Williams designed for Thrive Ghana Foundation, with event listings, community news and a photo gallery.",
     role: "Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
     description: [
@@ -35,6 +37,7 @@ export const projects = [
     title: "Personal Portfolio",
     date: "Dec 2026",
     summary: "Frontend engineering and graphic design",
+    seoDescription: "How Atabisa Williams built a portfolio with Tailwind CSS and vanilla JavaScript to showcase web projects, graphic design and GitHub activity.",
     role: "Designer and Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
     description: [

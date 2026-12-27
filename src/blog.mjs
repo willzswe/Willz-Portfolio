@@ -5,18 +5,25 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium", timeZone: "UTC"
 });
 
+function publicationDate(date) {
+  const value = new Date(date);
+  if (/^\d{4}-\d{2}$/.test(date)) {
+    const month = value.toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
+    return `${month}, ${value.getUTCFullYear()}`;
+  }
+  return dateFormat.format(value);
+}
+
 function escape(text) {
   return text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-function excerpt(post) {
-  return escape(post.content.split("\n\n", 1)[0]);
-}
+const excerpt = post => post.content.split("\n\n", 1)[0];
 
 function metadata(post) {
   const words = post.content.trim().split(/\s+/).length;
   return `<p class="flex flex-wrap items-center gap-1 text-xs tracking-tight text-gray-600 sm:gap-x-2 sm:text-sm dark:text-gray-300">
-    <time datetime="${post.date}">${dateFormat.format(new Date(post.date))}</time>
+    <time datetime="${post.date}">${publicationDate(post.date)}</time>
     <span aria-hidden="true">·</span>
     <span>${Math.ceil(words / 200)} min read</span>
   </p>`;
@@ -67,7 +74,7 @@ function postPreview(post) {
           <div class="self-center p-6 pt-3 md:pt-6 lg:p-10">
             ${metadata(post)}
             <h2 id="title-${post.slug}" class="mt-4 text-pretty text-2xl font-semibold leading-tight tracking-tighter lg:text-3xl">${escape(post.title)}</h2>
-            <p class="mt-3 text-pretty leading-relaxed tracking-tight text-gray-600 dark:text-gray-300">${excerpt(post)}</p>
+            <p class="mt-3 text-pretty leading-relaxed tracking-tight text-gray-600 dark:text-gray-300">${escape(excerpt(post))}</p>
             <span class="pill mt-6 gap-2 px-5 py-2.5 text-sm group-hover:bg-accent-hover">Read article {{icon:arrow}}</span>
           </div>
         </a>
@@ -120,10 +127,18 @@ function blogPage(post, index) {
 }
 
 export function blogPages() {
-  return [
-    { dir: "blog/", title: "Blog", summary: "Atabisa Williams writes about student life, graphic design and software engineering.", body: blogPage() },
-    ...posts.map((post, index) => ({
-      dir: `blog/${post.slug}/`, title: escape(post.title), summary: excerpt(post), body: blogPage(post, index)
+  const entries = posts.map((post, index) => ({
+    dir: `blog/${post.slug}/`, title: post.title, post,
+    summary: post.description || excerpt(post), body: blogPage(post, index),
+    images: [post.cover, ...(post.photos ?? [])].map(photo => ({
+      src: "assets/images/" + photo.file, alt: photo.alt
     }))
+  }));
+  return [
+    { dir: "blog/", title: "Blog", collection: true, body: blogPage(),
+      tabTitle: "Blog on Engineering and Design",
+      summary: "Read Atabisa Williams’s stories about studying Computer Engineering in Ghana, learning frontend development and working as a graphic designer.",
+      images: entries.map(entry => entry.images[0]) },
+    ...entries
   ];
 }

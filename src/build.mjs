@@ -3,6 +3,7 @@ import { projects } from "./projects.mjs";
 import { designPages } from "./design.mjs";
 import { blogPages } from "./blog.mjs";
 import { icon } from "./icons.mjs";
+import { profiles, pageHead, crawlFiles } from "./seo.mjs";
 
 const template = name => readFileSync(new URL(`./${name}.html`, import.meta.url), "utf8");
 const layout = template("layout");
@@ -11,7 +12,6 @@ const snapshot = readFileSync(new URL("./github.json", import.meta.url), "utf8")
   .trim().replaceAll("<", "\\u003c");
 const experience = template("experience");
 const footer = template("footer");
-const description = "Atabisa Williams is a Software Engineer and Graphic Designer in Kumasi, Ghana, specializing in responsive web interfaces.";
 
 const avatar = '<span class="avatar mobile-avatar"><img src="assets/images/avatar.webp" alt="Atabisa Williams" width="48" height="48"></span>';
 const themeSwitch = `<button class="theme-switch" type="button" aria-label="Dark mode" role="switch" aria-checked="false">
@@ -108,8 +108,7 @@ function grid(featured) {
   </div>${more}`;
 }
 
-function projectPage(project) {
-  const preview = project.screenshot ?? `${project.slug}-2200.webp`;
+function projectPage(project, preview) {
   const links = [
     ["Live site", project.demo], ["GitHub", project.repo]
   ].filter(([, url]) => url).map(([label, url]) =>
@@ -138,7 +137,7 @@ function projectPage(project) {
         <div class="flex gap-3 flex-wrap mt-6 mb-3">${links}</div>
       </div>
       <button class="w-full cursor-zoom-in" id="enlarge" aria-label="Enlarge ${project.title} preview" aria-haspopup="dialog">
-        <img src="{{root}}assets/images/${preview}" class="w-full" alt="${project.imageAlt}" fetchpriority="high">
+        <img src="{{root}}${preview}" class="w-full" alt="${project.imageAlt}" fetchpriority="high">
       </button>
     </article>
     <dialog id="viewer" aria-label="${project.title} preview">
@@ -175,34 +174,62 @@ const gallery = inner(`
     ${grid(false)}
   </section>`, true);
 
-function page(dir, title, body, summary = description) {
+const projectPages = projects.map(project => {
+  const preview = "assets/images/" + (project.screenshot ?? `${project.slug}-2200.webp`);
+  return {
+    dir: `projects/${project.slug}/`, title: project.title,
+    tabTitle: project.title + " | Web Development",
+    summary: project.seoDescription || project.summary,
+    images: [{ src: preview, alt: project.imageAlt }],
+    body: inner(projectPage(project, preview))
+  };
+});
+
+const pages = [
+  {
+    dir: "", title: "Atabisa Williams | Frontend Software Engineer & Graphic Designer",
+    summary: "Atabisa Williams is a frontend software engineer and graphic designer in Kumasi, Ghana. Explore his accessible web apps, brand identities and campaign designs.",
+    images: [
+      { src: "assets/images/portfolio.jpg", alt: "Atabisa Williams’s frontend engineering and graphic design portfolio" },
+      { src: "assets/images/portrait.webp", alt: "Atabisa Williams" }
+    ],
+    body: template("home")
+  },
+  {
+    dir: "projects/", title: "Web Development Projects", collection: true,
+    summary: "Explore websites built by Atabisa Williams with JavaScript and Tailwind CSS, including a church livestream platform and a nonprofit website concept.",
+    images: projectPages.map(page => page.images[0]), body: gallery
+  },
+  ...projectPages, ...designPages(), ...blogPages()
+];
+
+function writePage(page) {
+  const { dir, body } = page;
   const root = "../".repeat(dir.split("/").filter(Boolean).length);
   const fields = {
-    title, description: summary, body, root, footer, nav, mobileAvatar: avatar, switch: themeSwitch,
+    ...profiles, body, root, footer, nav, mobileAvatar: avatar, switch: themeSwitch,
     skills: Object.keys(skills).map(label => skill(label)).join("\n"), featured: grid(true),
     experience, records, reviews, contact, snapshot, pen
   };
   function render(markup) {
     return markup.replace(/{{([\w:]+)}}/g, (_, key) => {
+      if (key === "seo") return pageHead(page, pages);
       if (key.startsWith("icon:")) return icon(key.slice(5));
       if (!(key in fields)) throw new Error("Unknown template variable " + key);
       return render(fields[key]);
     });
   }
   const html = render(layout).replace(/[ \t]+$/gm, "");
-  for (const folder of ["./", "public/"]) {
+  for (const folder of outputFolders) {
     mkdirSync(folder + dir, { recursive: true });
     writeFileSync(folder + dir + "index.html", html);
   }
 }
 
-page("", "Atabisa Williams | Software Engineer & Graphic Designer", template("home"));
-page("projects/", "Projects | Atabisa Williams", gallery);
-for (const project of projects) {
-  page(`projects/${project.slug}/`, project.title + " | Atabisa Williams", inner(projectPage(project)), project.description[0]);
-}
-for (const entry of [...designPages(), ...blogPages()]) {
-  page(entry.dir, entry.title + " | Atabisa Williams", entry.body, entry.summary);
+const outputFolders = ["./", "public/"];
+for (const page of pages) writePage(page);
+for (const [name, content] of Object.entries(crawlFiles(pages))) {
+  for (const folder of outputFolders) writeFileSync(folder + name, content);
 }
 
 // Only the optimized assets and the runtime files go into the deployment.

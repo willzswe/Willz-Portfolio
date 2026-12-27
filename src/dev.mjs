@@ -21,6 +21,7 @@ for (const path of ["src", "script.js", "github.js", "design.js", "style.css"]) 
 }
 
 const types = {
+  ".txt": "text/plain; charset=utf-8", ".xml": "application/xml; charset=utf-8",
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
   ".woff2": "font/woff2", ".webp": "image/webp", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".pdf": "application/pdf"
 };
@@ -36,10 +37,11 @@ createServer(async (req, res) => {
     }
     if (path.endsWith("/")) path += "index.html";
     const page = /^\/((projects|design|blog)\/([a-z-]+\/)?)?index\.html$/;
+    const crawlFile = /^\/(robots\.txt|sitemap\.xml)$/;
     const runtime = /^\/((script|github|design)\.js|dist\/output\.css)$/;
     const asset = /^\/assets\/(images\/|fonts\/)?[\w -]+\.(webp|jpg|svg|woff2|pdf)$/;
     const artwork = /^\/assets\/images\/design\/[a-z-]+\/\d{2}(-sm)?\.webp$/;
-    if (![page, runtime, asset, artwork].some(pattern => pattern.test(path))) {
+    if (![page, crawlFile, runtime, asset, artwork].some(pattern => pattern.test(path))) {
       res.writeHead(404).end();
       return;
     }
