@@ -20,15 +20,15 @@
   .pill:hover .icon-arrow { transform: translate(2px,-2px); }
   .pill:hover .icon-download { transform: translateY(3px); }
 
-  .nav-pill :is([data-nav], .blog-link) {
+  .nav-pill [data-nav] {
     @apply relative rounded-full px-3 py-1 font-medium tracking-tight md:max-lg:px-2;
     isolation: isolate;
   }
-  .nav-pill :is([data-nav], .blog-link)::before {
+  .nav-pill [data-nav]::before {
     content: "";
     @apply absolute inset-0 -z-10 rounded-full bg-black/0 transition-colors;
   }
-  .nav-pill :is([data-nav], .blog-link):hover::before { @apply bg-black/10; }
+  .nav-pill [data-nav]:hover::before { @apply bg-black/10; }
   .nav-pill [aria-current]::before { @apply bg-black/20; }
   .nav-pill .resume-link {
     @apply -my-1 rounded-full bg-white px-6 py-2 text-accent hover:bg-mist transition-colors;

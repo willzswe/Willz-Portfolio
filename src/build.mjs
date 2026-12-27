@@ -20,7 +20,6 @@ const themeSwitch = `<button class="theme-switch" type="button" aria-label="Dark
 const nav = [
   ["Home", "hero"], ["About", "about"], ["Projects", "projects"], ["Testimonial", "testimonial"]
 ].map(([label, id]) => `<a href="#${id}" data-nav${id === "hero" ? ' aria-current="location"' : ""}>${label}</a>`).join("\n") +
-  '<a class="blog-link" href="{{root}}blog/">Blog</a>' +
   '<a class="resume-link" href="assets/Williams%20Atabisa%20CV.pdf" download>Resume</a>';
 
 const skills = {
