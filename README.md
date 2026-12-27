@@ -1,6 +1,8 @@
 # Atabisa Williams · Portfolio
 
-A static portfolio built with Tailwind CSS 4 and vanilla JavaScript. The homepage features up to three web projects. Web projects live at `/projects/` and graphic design case studies at `/design/`.
+I'm [Atabisa Williams](https://iamwillz.vercel.app/), a frontend software engineer and graphic designer based in Kumasi, Ghana. Explore my [web projects](https://iamwillz.vercel.app/projects/), [graphic design case studies](https://iamwillz.vercel.app/design/) and [blog](https://iamwillz.vercel.app/blog/).
+
+I built this static portfolio with Tailwind CSS 4 and vanilla JavaScript. The homepage features up to three web projects.
 
 ## Development
 
@@ -42,7 +44,9 @@ The current CV is `assets/Williams Atabisa CV.pdf`. The LinkedIn profile is the 
 
 Run `npm run build` followed by `npm run check:seo` after editing the site. The build writes `robots.txt` and `sitemap.xml` to the project root and `public/`. The check follows links from the homepage and checks page titles, descriptions, canonical URLs, sharing images, JSON-LD and sitemap coverage.
 
-The canonical site is `https://iamwillz.vercel.app/`. If the domain changes, update `siteUrl` in `src/seo.mjs` and the portfolio demo link in `src/projects.mjs`, then rebuild. After deployment, the sitemap is available at `/sitemap.xml`.
+The canonical site is `https://iamwillz.vercel.app/`. If the domain changes, update `siteUrl` in `src/seo.mjs`, the portfolio demo link in `src/projects.mjs` and the links in this README, then rebuild. The redirects in `vercel.json` send duplicate page addresses to the same trailing-slash URLs used by the [sitemap](https://iamwillz.vercel.app/sitemap.xml).
+
+Keep the Google verification tag in the homepage head after verification. In [Search Console](https://search.google.com/search-console), use the URL-prefix property `https://iamwillz.vercel.app/`, submit `sitemap.xml` and inspect the homepage. To track branded searches, filter the Performance report by the queries `Atabisa Williams` and `Williams Atabisa`.
 
 Use `seoDescription` for web projects, `summary` for design studies and `description` for blog posts. Each detail page uses its project preview, selected artwork or cover photo when shared. Blog dates accept `YYYY-MM` or `YYYY-MM-DD`.
 

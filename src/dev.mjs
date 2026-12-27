@@ -26,17 +26,19 @@ const types = {
   ".woff2": "font/woff2", ".webp": "image/webp", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".pdf": "application/pdf"
 };
 const port = Number(process.env.PORT || 5173);
+const page = /^\/((projects|design|blog)\/([a-z0-9-]+\/)?)?index\.html$/;
 
 createServer(async (req, res) => {
   try {
-    let path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    const url = new URL(req.url, "http://localhost");
+    let path = decodeURIComponent(url.pathname);
     if (path === "/api/github") return await github(req, res);
-    if (/^\/(projects|design|blog)(\/[a-z-]+)?$/.test(path)) {
-      res.writeHead(301, { Location: path + "/" }).end();
+    if (page.test(path) || page.test(path + "/index.html")) {
+      const canonical = page.test(path) ? path.replace(/index\.html$/, "") : path + "/";
+      res.writeHead(308, { Location: canonical + url.search }).end();
       return;
     }
     if (path.endsWith("/")) path += "index.html";
-    const page = /^\/((projects|design|blog)\/([a-z-]+\/)?)?index\.html$/;
     const crawlFile = /^\/(robots\.txt|sitemap\.xml)$/;
     const runtime = /^\/((script|github|design)\.js|dist\/output\.css)$/;
     const asset = /^\/assets\/(images\/|fonts\/)?[\w -]+\.(webp|jpg|svg|woff2|pdf)$/;

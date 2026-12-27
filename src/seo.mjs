@@ -1,12 +1,15 @@
 // Keep canonical URLs stable on local and preview builds.
 export const siteUrl = "https://iamwillz.vercel.app/";
+// Public Search Console proof of ownership. Keep it after Google verifies the site.
+export const googleSiteVerification = "cfmk5jUzTkiOoB2Ce8VwCoxA3fxap8FpjSyVnhZ3fq4";
 export const profiles = {
   linkedinUrl: "https://www.linkedin.com/in/williams-atabisa",
   instagramUrl: "https://www.instagram.com/iamwillz_/",
   xUrl: "https://x.com/_iamwillz",
   githubUrl: "https://github.com/willzswe"
 };
-const author = "Atabisa Williams";
+export const author = "Atabisa Williams";
+export const bio = `${author} is a frontend software engineer and graphic designer in Kumasi, Ghana.`;
 const absolute = path => new URL(path, siteUrl).href;
 const escape = text => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
   .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -15,7 +18,13 @@ function structuredData(page, pages) {
   const url = absolute(page.dir);
   const person = {
     "@type": "Person", "@id": absolute("#person"), name: author, url: siteUrl,
-    image: absolute("assets/images/portrait.webp")
+    alternateName: "Williams Atabisa",
+    description: bio, image: absolute("assets/images/portrait.webp"),
+    jobTitle: ["Frontend Software Engineer", "Graphic Designer"],
+    homeLocation: { "@type": "Place", name: "Kumasi, Ghana" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "University of Energy and Natural Resources" },
+    sameAs: Object.values(profiles),
+    mainEntityOfPage: { "@id": absolute("#webpage") }
   };
   const site = {
     "@type": "WebSite", "@id": absolute("#website"), name: author, url: siteUrl,
@@ -24,16 +33,10 @@ function structuredData(page, pages) {
   const webPage = {
     "@type": "WebPage", "@id": url + "#webpage", url, name: page.title,
     description: page.summary, inLanguage: "en", isPartOf: { "@id": site["@id"] },
-    image: absolute(page.images[0].src)
+    image: absolute(page.images[0].src), author: { "@id": person["@id"] }
   };
 
   if (!page.dir) {
-    Object.assign(person, {
-      jobTitle: ["Frontend Software Engineer", "Graphic Designer"],
-      homeLocation: { "@type": "Place", name: "Kumasi, Ghana" },
-      alumniOf: { "@type": "CollegeOrUniversity", name: "University of Energy and Natural Resources" },
-      sameAs: Object.values(profiles)
-    });
     webPage["@type"] = "ProfilePage";
     webPage.mainEntity = { "@id": person["@id"] };
   } else {
@@ -72,6 +75,7 @@ function structuredData(page, pages) {
 }
 
 export function pageHead(page, pages) {
+  const verification = page.dir ? "" : `\n  <meta name="google-site-verification" content="${googleSiteVerification}" />`;
   const title = escape(page.dir ? `${page.tabTitle || page.title} | ${author}` : page.title);
   const summary = escape(page.summary);
   const url = escape(absolute(page.dir));
@@ -81,9 +85,10 @@ export function pageHead(page, pages) {
   const data = JSON.stringify(structuredData(page, pages)).replaceAll("<", "\\u003c");
   return `<title>${title}</title>
   <meta name="description" content="${summary}">
-  <meta name="author" content="${author}">
+  <meta name="author" content="${author}">${verification}
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${url}">
+  <link rel="author" href="${siteUrl}">
   <meta property="og:type" content="${page.post ? "article" : "website"}">
   <meta property="og:site_name" content="${author}">
   <meta property="og:title" content="${title}">

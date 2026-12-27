@@ -3,7 +3,7 @@ import { projects } from "./projects.mjs";
 import { designPages } from "./design.mjs";
 import { blogPages } from "./blog.mjs";
 import { icon } from "./icons.mjs";
-import { profiles, pageHead, crawlFiles } from "./seo.mjs";
+import { author, bio, profiles, pageHead, crawlFiles } from "./seo.mjs";
 
 const template = name => readFileSync(new URL(`./${name}.html`, import.meta.url), "utf8");
 const layout = template("layout");
@@ -187,8 +187,8 @@ const projectPages = projects.map(project => {
 
 const pages = [
   {
-    dir: "", title: "Atabisa Williams | Frontend Software Engineer & Graphic Designer",
-    summary: "Atabisa Williams is a frontend software engineer and graphic designer in Kumasi, Ghana. Explore his accessible web apps, brand identities and campaign designs.",
+    dir: "", title: `${author} | Frontend Software Engineer & Graphic Designer`,
+    summary: `${bio} Explore his accessible web apps, brand identities and campaign designs.`,
     images: [
       { src: "assets/images/portfolio.jpg", alt: "Atabisa Williams’s frontend engineering and graphic design portfolio" },
       { src: "assets/images/portrait.webp", alt: "Atabisa Williams" }
@@ -207,7 +207,7 @@ function writePage(page) {
   const { dir, body } = page;
   const root = "../".repeat(dir.split("/").filter(Boolean).length);
   const fields = {
-    ...profiles, body, root, footer, nav, mobileAvatar: avatar, switch: themeSwitch,
+    ...profiles, author, body, root, home: root || "./", footer, nav, mobileAvatar: avatar, switch: themeSwitch,
     skills: Object.keys(skills).map(label => skill(label)).join("\n"), featured: grid(true),
     experience, records, reviews, contact, snapshot, pen
   };
