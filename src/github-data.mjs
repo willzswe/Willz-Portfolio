@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 
-const user = "heyywillz";
+const user = "willzswe";
 const api = "https://api.github.com/users/" + user;
 
 // GitHub's public calendar provides both the intensity level on each cell
@@ -34,7 +34,7 @@ export function parseCalendar(html) {
 
 async function request(url, format = "json") {
   const response = await fetch(url, {
-    headers: { "User-Agent": "heyywillz-portfolio", "Accept-Language": "en" },
+    headers: { "User-Agent": "willzswe-portfolio", "Accept-Language": "en" },
     signal: AbortSignal.timeout(7500)
   });
   if (!response.ok) throw Error("GitHub returned " + response.status);

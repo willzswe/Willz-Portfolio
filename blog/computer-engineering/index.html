@@ -20,54 +20,75 @@
 </head>
 <body class="bg-white font-sans text-gray-900 antialiased dark:bg-night dark:text-white">
 
-    <main>
-      <div class="bg-mist pb-6 md:pb-10 dark:bg-graphite"><header class="relative z-1 mx-auto flex items-center justify-between px-4 pt-6 md:w-[95%] md:px-6 md:pt-10">
+    <main class="relative min-h-[85svh] bg-mist dark:bg-graphite">
+      <header class="relative z-1 mx-auto flex items-center justify-between px-4 pt-6 md:w-[95%] md:px-6 md:pt-10">
     <a class="back" href="../../blog/" aria-label="Back to blog"><svg aria-hidden="true" class="icon-back" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a>
-    <a class="flex items-center gap-2 text-sm font-medium tracking-tight sm:text-base" href="../../">
-      <img src="../../assets/images/avatar.webp" class="size-8 rounded-full" width="32" height="32" alt="">
-      Atabisa Williams
-    </a>
+
     <button class="theme-switch" type="button" aria-label="Dark mode" role="switch" aria-checked="false">
   <span><svg aria-hidden="true" class="icon-sun" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.7 1.7M18.3 18.3 20 20M4 20l1.7-1.7M18.3 5.7 20 4"/></svg><svg aria-hidden="true" class="icon-moon" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13a9 9 0 0 1-10-10A9 9 0 1 0 20.9 13Z"/></svg></span>
 </button>
-  </header></div>
-      <article class="mx-auto grid w-[90%] max-w-2xl items-start gap-8 py-10 md:max-w-7xl md:grid-cols-2 md:gap-x-[5%] md:py-16">
-        <header class="text-center md:col-start-2 md:text-left">
-          <h1 class="text-balance text-[clamp(1.875rem,3.4vw,3rem)] font-semibold leading-[1.15] tracking-tighter">Computer Engineering Wasn’t What I Expected, But I Made It!</h1>
-          <div class="mt-5 [&>p]:justify-center md:[&>p]:justify-start"><p class="flex flex-wrap items-center gap-1 text-xs tracking-tight text-gray-600 sm:gap-x-2 sm:text-sm dark:text-gray-300">
-    <span class="font-medium text-accent dark:text-blue-300">Student life</span>
-    <span aria-hidden="true">·</span>
+  </header>
+
+    <article class="mx-auto w-[90%] max-w-[760px] pt-7 pb-14">
+      <h1 class="mb-7 text-center text-balance text-3xl font-semibold leading-tight tracking-tighter sm:text-4xl md:text-[2.5rem]">Computer Engineering Wasn’t What I Expected, But I Made It!</h1>
+
+    <div data-post-gallery>
+      <div class="grid gap-1 overflow-hidden rounded-2xl sm:gap-1.5 grid-cols-3 sm:grid-cols-4 sm:grid-rows-3 [&>button:first-child]:col-span-3 sm:[&>button:first-child]:row-span-3 sm:[&>button:first-child]:h-full">
+
+          <button type="button" aria-haspopup="dialog"
+              class="aspect-[4/3] w-full cursor-zoom-in overflow-hidden transition-opacity only:col-span-2 hover:opacity-90 focus-visible:-outline-offset-4">
+            <img src="../../assets/images/computer-engineering-1.jpg" width="1080" height="810" fetchpriority="high"
+              alt="Six classmates in white shirts posing together on campus." class="size-full object-cover object-[50%_30%]">
+          </button>
+          <button type="button" aria-haspopup="dialog"
+              class="aspect-[4/3] w-full cursor-zoom-in overflow-hidden transition-opacity only:col-span-2 hover:opacity-90 focus-visible:-outline-offset-4">
+            <img src="../../assets/images/computer-engineering-2.jpg" width="1086" height="1448" loading="lazy"
+              alt="A student in a white shirt standing beside a hedge on campus." class="size-full object-cover object-[50%_30%]">
+          </button>
+          <button type="button" aria-haspopup="dialog"
+              class="aspect-[4/3] w-full cursor-zoom-in overflow-hidden transition-opacity only:col-span-2 hover:opacity-90 focus-visible:-outline-offset-4">
+            <img src="../../assets/images/computer-engineering-3.jpg" width="1080" height="810" loading="lazy"
+              alt="Three classmates standing together outside a university building." class="size-full object-cover object-[50%_30%]">
+          </button>
+          <button type="button" aria-haspopup="dialog"
+              class="aspect-[4/3] w-full cursor-zoom-in overflow-hidden transition-opacity only:col-span-2 hover:opacity-90 focus-visible:-outline-offset-4">
+            <img src="../../assets/images/computer-engineering-4.jpg" width="4032" height="3024" loading="lazy"
+              alt="Six classmates celebrating together, one leaning forward with his arms outstretched." class="size-full object-cover object-[50%_30%]">
+          </button>
+      </div>
+      <dialog class="photo-viewer" aria-label="Post photos">
+        <div class="col-span-3 flex items-center justify-between">
+          <span class="text-sm font-medium tabular-nums" aria-live="polite" aria-atomic="true"></span>
+          <button class="photo-control" type="button" data-close aria-label="Close gallery" autofocus><svg aria-hidden="true" class="icon-close" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <img class="photo-slide" alt="" draggable="false">
+
+          <button type="button" class="photo-control" data-step="-1" aria-label="Previous photo"><svg aria-hidden="true" class="icon-back" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+          <button type="button" class="photo-control [&>svg]:rotate-180" data-step="1" aria-label="Next photo"><svg aria-hidden="true" class="icon-back" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+          <div class="photo-thumbs" role="group" aria-label="Choose a photo">
+
+              <button type="button" aria-label="Show photo 1">
+                <img src="../../assets/images/computer-engineering-1.jpg" alt="" class="size-full rounded-md object-cover object-[50%_30%]">
+              </button>
+              <button type="button" aria-label="Show photo 2">
+                <img src="../../assets/images/computer-engineering-2.jpg" alt="" class="size-full rounded-md object-cover object-[50%_30%]">
+              </button>
+              <button type="button" aria-label="Show photo 3">
+                <img src="../../assets/images/computer-engineering-3.jpg" alt="" class="size-full rounded-md object-cover object-[50%_30%]">
+              </button>
+              <button type="button" aria-label="Show photo 4">
+                <img src="../../assets/images/computer-engineering-4.jpg" alt="" class="size-full rounded-md object-cover object-[50%_30%]">
+              </button>
+          </div>
+      </dialog>
+    </div>
+      <div class="mt-6"><p class="flex flex-wrap items-center gap-1 text-xs tracking-tight text-gray-600 sm:gap-x-2 sm:text-sm dark:text-gray-300">
     <time datetime="2026-12-25">25 Dec 2026</time>
     <span aria-hidden="true">·</span>
     <span>3 min read</span>
   </p></div>
-        </header>
-
-    <div class="grid w-full grid-cols-2 gap-2 sm:gap-3 md:sticky md:top-[10svh] md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-[104svh] md:justify-self-center">
-
-        <a href="../../assets/images/computer-engineering-1.jpg" target="_blank" rel="noopener"
-            class="aspect-[4/3] overflow-hidden rounded-2xl transition-opacity only:col-span-2 hover:opacity-90 xl:rounded-3xl">
-          <img src="../../assets/images/computer-engineering-1.jpg" width="1080" height="810"
-            alt="Six classmates in white shirts posing together on campus." class="size-full object-cover object-[50%_30%]">
-        </a>
-        <a href="../../assets/images/computer-engineering-2.jpg" target="_blank" rel="noopener"
-            class="aspect-[4/3] overflow-hidden rounded-2xl transition-opacity only:col-span-2 hover:opacity-90 xl:rounded-3xl">
-          <img src="../../assets/images/computer-engineering-2.jpg" width="1086" height="1448"
-            alt="A student in a white shirt standing beside a hedge on campus." class="size-full object-cover object-[50%_30%]">
-        </a>
-        <a href="../../assets/images/computer-engineering-3.jpg" target="_blank" rel="noopener"
-            class="aspect-[4/3] overflow-hidden rounded-2xl transition-opacity only:col-span-2 hover:opacity-90 xl:rounded-3xl">
-          <img src="../../assets/images/computer-engineering-3.jpg" width="1080" height="810"
-            alt="Three classmates standing together outside a university building." class="size-full object-cover object-[50%_30%]">
-        </a>
-        <a href="../../assets/images/computer-engineering-4.jpg" target="_blank" rel="noopener"
-            class="aspect-[4/3] overflow-hidden rounded-2xl transition-opacity only:col-span-2 hover:opacity-90 xl:rounded-3xl">
-          <img src="../../assets/images/computer-engineering-4.jpg" width="4032" height="3024"
-            alt="Six classmates celebrating together, one leaning forward with his arms outstretched." class="size-full object-cover object-[50%_30%]">
-        </a>
-    </div>
-        <div class="md:col-start-2">
-          <div class="post-body"><p>I entered university expecting to become a tech guy. I didn't expect to spend so much of my degree feeling like I was studying Electrical Engineering.</p><p>When I was graduating from high school, I was already passionate about tech, exploring IT solutions, mobile graphic design, no-code e-commerce, and more. So after high school, I started researching what to study at university, and Computer Science and Computer Engineering caught my attention.
+      <div class="post-body mb-5">
+        <div id="post-computer-engineering"><p>I entered university expecting to become a tech guy. I didn't expect to spend so much of my degree feeling like I was studying Electrical Engineering.</p><p>When I was graduating from high school, I was already passionate about tech, exploring IT solutions, mobile graphic design, no-code e-commerce, and more. So after high school, I started researching what to study at university, and Computer Science and Computer Engineering caught my attention.
 Computer Engineering fascinated me because it combines Computer Science and Electrical Engineering. I thought it would be the perfect programme for someone interested in tech.
 Little did I know it would involve much more of the Electrical Engineering aspect than the Computer Science aspect.</p><p>We did about 80% Electrical Engineering compared to Computer Science, and some semesters honestly felt more like we were pursuing Electrical Engineering.
 For someone more interested in tech, it was different from what I had imagined.
@@ -86,12 +107,15 @@ Now that the journey has come to an end, I'm proud that I didn't just pursue a d
 I built skills. I built experience. I built myself.
 And after everything...
 I survived and thrived. 🎓</p></div>
-          <nav aria-label="Article links" class="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-gray-300 pt-6 text-sm font-medium tracking-tight text-accent dark:border-gray-600 dark:text-blue-300">
-            <a href="../../blog/" class="flex items-center gap-2 hover:underline"><svg aria-hidden="true" class="icon-back" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Back to blog</a>
-            <a class="flex items-center gap-2 hover:underline" href="https://lnkd.in/p/d_RGGEcv" target="_blank" rel="noopener noreferrer">Original post on LinkedIn <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-          </nav>
-        </div>
-      </article>
+        <button type="button" hidden data-post-toggle aria-expanded="false" aria-controls="post-computer-engineering">See more</button>
+      </div>
+      <nav aria-label="Blog posts" class="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-gray-300 pt-6 dark:border-gray-600">
+        <a href="../../blog/" class="flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline dark:text-blue-300">
+          <svg aria-hidden="true" class="icon-back" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg> All posts
+        </a>
+
+      </nav>
+    </article>
     </main>
   <footer class="flex flex-wrap justify-center items-center gap-x-3 gap-y-2 px-4 py-10 text-center tracking-tight">
   <p class="text-balance">© <span id="year">2026</span> Atabisa Williams. All rights reserved.</p>

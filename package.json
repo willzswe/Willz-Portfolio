@@ -10,16 +10,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heyywillz/willz.dev.git"
+    "url": "git+https://github.com/willzswe/Willz-Portfolio.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/heyywillz/willz.dev/issues"
+    "url": "https://github.com/willzswe/Willz-Portfolio/issues"
   },
-  "homepage": "https://github.com/heyywillz/willz.dev#readme",
+  "homepage": "https://github.com/willzswe/Willz-Portfolio#readme",
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "tailwindcss": "^4.3.3"

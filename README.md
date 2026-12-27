@@ -47,7 +47,11 @@ Pages with the GitHub section embed a snapshot from `src/github.json` for offlin
 
 The cards at `#explore` link to the [design gallery](design/index.html), the message form in `src/footer.html` and the [blog](blog/index.html).
 
-To add a blog post, prepend an entry to `src/posts.mjs` with a unique lowercase hyphenated slug and the blog publication date. Paste plain text into `content`. The page preserves line breaks, separates paragraphs at blank lines and uses the first paragraph for the preview. Store the cover and any additional photos in `assets/images/` and include each filename, width, height and alt text in the entry. The optional `original` field links to a LinkedIn post. The build calculates the reading time and generates the blog index and a page at `/blog/<slug>/`.
+The homepage Blog card and both navigation menus open `/blog/`. Each entry in `src/posts.mjs` gets a horizontal preview card. Select anywhere on the card to open the article, which shows the title and photos above the text.
+
+Every article ends with an “All posts” link. With two or more entries, “Next post” follows the listing order and wraps from the last post to the first.
+
+To add a blog post, prepend an entry to `src/posts.mjs` with a unique lowercase hyphenated slug and the blog publication date. Paste plain text into `content`. The page preserves line breaks and separates paragraphs at blank lines. Posts that exceed 10 lines show a “See more” button. Store the cover and any additional photos in `assets/images/` and include each filename, width, height and alt text in the entry. The build calculates the reading time and generates the blog index and a page at `/blog/<slug>/`.
 
 Each entry in `src/designs.json` generates a page at `/design/<slug>/`. Store each group in `assets/images/design/<slug>/` with a full-size WebP and its preview, for example `01.webp` and `01-sm.webp`. Set `cover` to the full-size filename of the first design to show. The build checks that every image and preview exists. The viewer supports arrow keys, click to zoom and Escape to close.
 

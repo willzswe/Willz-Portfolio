@@ -6,6 +6,9 @@
   const snapshot = JSON.parse(document.getElementById("gh-snapshot").textContent);
   const calendar = document.getElementById("gh-calendar");
   const dayOutput = document.getElementById("gh-day");
+  const chart = section.querySelector(".gh-chart");
+  const daySteps = chart.querySelectorAll("[data-day-step]");
+  let days, selected;
   const dateLabel = new Intl.DateTimeFormat("en-US", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
   });
@@ -31,7 +34,7 @@
     document.getElementById("gh-recent").replaceChildren(...data.recent.map(repo => {
       const row = template.content.cloneNode(true);
       const link = row.querySelector("a");
-      link.href = "https://github.com/heyywillz/" + encodeURIComponent(repo.name);
+      link.href = "https://github.com/willzswe/" + encodeURIComponent(repo.name);
       link.title = repo.name;
       link.querySelector("b").textContent = repo.name;
       const stars = repo.stars ? repo.stars + (repo.stars === 1 ? " star" : " stars") : "";
@@ -47,16 +50,18 @@
   function renderCalendar({ start, counts, levels }) {
     const first = Date.parse(start);
     const offset = new Date(first).getUTCDay();
+    const weeks = Math.ceil((offset + counts.length) / 7);
     const fragment = document.createDocumentFragment();
     let current = 0, longest = 0, total = 0, active = 0;
     counts.forEach((count, index) => {
       const date = new Date(first + index * dayMs);
       const week = Math.floor((offset + index) / 7) + 1;
-      if (date.getUTCDate() === 1 && index < counts.length - 7) {
+      // A label spans four weeks. Never add extra columns past the last day.
+      if (date.getUTCDate() === 1 && week + 3 <= weeks) {
         const month = document.createElement("span");
         month.setAttribute("aria-hidden", "true");
         month.textContent = monthName.format(date);
-        month.style.gridColumn = week;
+        month.style.gridColumnStart = week;
         month.style.gridRow = 1;
         fragment.append(month);
       }
@@ -66,7 +71,7 @@
       day.style.gridRow = date.getUTCDay() + 2;
       day.dataset.level = levels[index];
       day.dataset.index = index;
-      day.tabIndex = index === counts.length - 1 ? 0 : -1;
+      day.tabIndex = -1;
       day.setAttribute("aria-label", dateLabel.format(date) + " · " + count + (count === 1 ? " contribution" : " contributions"));
       fragment.append(day);
       total += count;
@@ -79,6 +84,8 @@
       }
     });
     calendar.replaceChildren(fragment);
+    days = calendar.querySelectorAll("button");
+    selectDay(days.length - 1);
     dayOutput.textContent = hint;
     setStat("total", total);
     setStat("current", current + "d");
@@ -88,30 +95,43 @@
     section.querySelector(".gh-total").title = "Year ending " + dateLabel.format(first + (counts.length - 1) * dayMs);
   }
 
-  function showDay(event) {
-    if (event.target.matches("button")) dayOutput.textContent = event.target.getAttribute("aria-label");
+  function selectDay(index) {
+    if (!days[index]) return;
+    if (days[selected]) days[selected].tabIndex = -1;
+    selected = index;
+    days[index].tabIndex = 0;
+    dayOutput.textContent = days[index].getAttribute("aria-label");
+    for (const step of daySteps) {
+      step.setAttribute("aria-disabled", String(!days[index + Number(step.dataset.dayStep)]));
+    }
   }
-  calendar.addEventListener("pointerover", showDay);
-  calendar.addEventListener("click", showDay);
-  calendar.addEventListener("focusin", event => {
-    calendar.querySelector('[tabindex="0"]').tabIndex = -1;
-    event.target.tabIndex = 0;
-    showDay(event);
+
+  for (const step of daySteps) {
+    step.addEventListener("click", () => selectDay(selected + Number(step.dataset.dayStep)));
+  }
+  calendar.addEventListener("pointerover", ({ target }) => {
+    if (target.matches("button")) dayOutput.textContent = target.getAttribute("aria-label");
+  });
+  calendar.addEventListener("click", ({ target }) => {
+    if (target.matches("button")) target.focus({ preventScroll: true });
+  });
+  chart.addEventListener("focusin", ({ target }) => {
+    selectDay(target.dataset.index === undefined ? selected : Number(target.dataset.index));
   });
   calendar.addEventListener("pointerleave", () => {
-    if (!calendar.contains(document.activeElement)) dayOutput.textContent = hint;
+    dayOutput.textContent = chart.contains(document.activeElement) ? days[selected].getAttribute("aria-label") : hint;
   });
-  calendar.addEventListener("focusout", () => { dayOutput.textContent = hint; });
+  chart.addEventListener("focusout", event => {
+    if (!chart.contains(event.relatedTarget)) dayOutput.textContent = hint;
+  });
   calendar.addEventListener("keydown", event => {
-    const index = Number(event.target.dataset.index);
-    const cells = calendar.querySelectorAll("button");
     const next = {
-      ArrowLeft: index - 7, ArrowRight: index + 7, ArrowUp: index - 1,
-      ArrowDown: index + 1, Home: 0, End: cells.length - 1
+      ArrowLeft: selected - 7, ArrowRight: selected + 7, ArrowUp: selected - 1,
+      ArrowDown: selected + 1, Home: 0, End: days.length - 1
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    cells[Math.min(Math.max(0, next), cells.length - 1)].focus();
+    days[Math.min(Math.max(0, next), days.length - 1)].focus();
   });
 
   async function refresh() {
@@ -120,7 +140,7 @@
       const response = await fetch(endpoint);
       if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return;
       const data = await response.json();
-      if (!data || calendar.contains(document.activeElement)) return;
+      if (!data || chart.contains(document.activeElement)) return;
       if (JSON.stringify(data.recent) !== JSON.stringify(snapshot.recent) ||
           ["followers", "stars", "repos"].some(key => data[key] !== snapshot[key])) renderProfile(data);
       if (JSON.stringify(data.calendar) !== JSON.stringify(snapshot.calendar)) renderCalendar(data.calendar);

@@ -13,7 +13,7 @@ export const projects = [
     ],
     imageAlt: "Church homepage, sermon, ministry and photo gallery layouts",
     demo: "https://twag.vercel.app/",
-    repo: "https://github.com/heyywillz/TWAG-Website"
+    repo: "https://github.com/willzswe/TWAG-Website"
   },
   {
     slug: "thrive-ghana",
@@ -28,7 +28,7 @@ export const projects = [
     ],
     imageAlt: "Thrive Ghana Foundation homepage, program highlights and leadership team",
     demo: "https://thrive-ghana-foundation.vercel.app/",
-    repo: "https://github.com/heyywillz/Thrive-Ghana-Foundation"
+    repo: "https://github.com/willzswe/Thrive-Ghana-Foundation"
   },
   {
     slug: "skopirok",
@@ -56,7 +56,7 @@ export const projects = [
       "The page brings together the principal’s welcome, the school’s approach to learning, curriculum highlights, testimonials, a photo gallery and contact details."
     ],
     imageAlt: "Integrity Montessori school introduction, curriculum, testimonials and contact form",
-    repo: "https://github.com/heyywillz/Integrity-Montessori"
+    repo: "https://github.com/willzswe/Integrity-Montessori"
   },
   {
     slug: "cybernova",
@@ -71,6 +71,6 @@ export const projects = [
     ],
     imageAlt: "CyberNova homepage with plan comparisons and customer reviews",
     demo: "https://cyber-nova.vercel.app/",
-    repo: "https://github.com/heyywillz/CyberNova"
+    repo: "https://github.com/willzswe/CyberNova"
   }
 ];

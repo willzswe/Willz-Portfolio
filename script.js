@@ -29,6 +29,81 @@ window.addEventListener("storage", event => {
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 
+const postPreviewClass = "line-clamp-10";
+for (const toggle of document.querySelectorAll("[data-post-toggle]")) {
+  const content = document.getElementById(toggle.getAttribute("aria-controls"));
+  let expanded = false;
+
+  function updatePreview() {
+    // Measure the actual preview so short posts can span multiple paragraphs.
+    content.classList.add(postPreviewClass);
+    toggle.hidden = content.scrollHeight <= content.clientHeight + 1;
+    if (toggle.hidden || expanded) content.classList.remove(postPreviewClass);
+  }
+
+  updatePreview();
+  document.fonts.ready.then(updatePreview);
+  window.addEventListener("resize", updatePreview);
+  toggle.addEventListener("click", () => {
+    expanded = !expanded;
+    content.classList.toggle(postPreviewClass, !expanded);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "See less" : "See more";
+    if (!expanded && toggle.getBoundingClientRect().top < 0) {
+      toggle.closest("article").scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
+}
+
+function setupPostGallery(gallery) {
+  const viewer = gallery.querySelector("dialog");
+  const slide = viewer.querySelector(".photo-slide");
+  const count = viewer.querySelector("[aria-live]");
+  const photos = gallery.querySelectorAll('[aria-haspopup="dialog"]');
+  const thumbs = viewer.querySelectorAll(".photo-thumbs button");
+  let current = 0;
+
+  function select(index) {
+    current = (index + photos.length) % photos.length;
+    const photo = photos[current].querySelector("img");
+    slide.src = photo.src;
+    slide.alt = photo.alt;
+    count.textContent = `${current + 1} / ${photos.length}`;
+    thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === current)));
+  }
+
+  photos.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      select(index);
+      viewer.showModal();
+    });
+  });
+  thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => select(index)));
+  for (const button of viewer.querySelectorAll("[data-step]")) {
+    button.addEventListener("click", () => select(current + Number(button.dataset.step)));
+  }
+  viewer.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    select(current + (event.key === "ArrowLeft" ? -1 : 1));
+    if (event.target.closest(".photo-thumbs")) thumbs[current].focus();
+  });
+
+  let startX;
+  slide.addEventListener("pointerdown", event => {
+    if (!event.isPrimary) return;
+    startX = event.clientX;
+    slide.setPointerCapture(event.pointerId);
+  });
+  slide.addEventListener("pointerup", event => {
+    if (!slide.hasPointerCapture(event.pointerId)) return;
+    const distance = event.clientX - startX;
+    if (Math.abs(distance) > 45) select(current + (distance < 0 ? 1 : -1));
+  });
+}
+
+for (const gallery of document.querySelectorAll("[data-post-gallery]")) setupPostGallery(gallery);
+
 // Keep the built pages usable when opened from disk as well as on a web server.
 if (location.protocol === "file:") {
   for (const link of document.querySelectorAll("a[href]")) {

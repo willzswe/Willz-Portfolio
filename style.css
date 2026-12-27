@@ -20,15 +20,15 @@
   .pill:hover .icon-arrow { transform: translate(2px,-2px); }
   .pill:hover .icon-download { transform: translateY(3px); }
 
-  .nav-pill [data-nav] {
-    @apply relative rounded-full px-3 py-1 font-medium tracking-tight;
+  .nav-pill :is([data-nav], .blog-link) {
+    @apply relative rounded-full px-3 py-1 font-medium tracking-tight md:max-lg:px-2;
     isolation: isolate;
   }
-  .nav-pill [data-nav]::before {
+  .nav-pill :is([data-nav], .blog-link)::before {
     content: "";
     @apply absolute inset-0 -z-10 rounded-full bg-black/0 transition-colors;
   }
-  .nav-pill [data-nav]:hover::before { @apply bg-black/10; }
+  .nav-pill :is([data-nav], .blog-link):hover::before { @apply bg-black/10; }
   .nav-pill [aria-current]::before { @apply bg-black/20; }
   .nav-pill .resume-link {
     @apply -my-1 rounded-full bg-white px-6 py-2 text-accent hover:bg-mist transition-colors;
@@ -118,7 +118,7 @@
     transform: translateY(-5px) scale(1.03);
   }
   .project-cover {
-    @apply relative h-70 overflow-hidden;
+    @apply relative aspect-[10/7] overflow-hidden;
     container-type: inline-size;
     background: linear-gradient(145deg, #e0dfef, #acaaca);
   }
@@ -160,7 +160,7 @@
     min-height: 412px;
   }
   .review-card {
-    @apply row-span-3 grid grid-rows-subgrid rounded-[34px] border-[3px] border-[#2b2b29] bg-[#212120] px-8 pb-9 pt-12 text-stone;
+    @apply row-span-3 grid grid-rows-subgrid rounded-[34px] border-[3px] border-[#2b2b29] bg-[#212120] px-5 pb-9 pt-12 min-[24rem]:px-8 text-stone;
     width: min(86vw, 350px);
     letter-spacing: -.045em;
   }
@@ -295,10 +295,38 @@
     .info-card .pill { padding-inline: .9rem; }
   }
 
-  .post-body { @apply text-pretty leading-[1.8] tracking-tight text-gray-700 sm:text-lg dark:text-gray-300; }
-  .post-body p + p { @apply mt-5; }
-  .post-body p:first-child { @apply text-lg font-medium leading-relaxed text-gray-900 sm:text-xl dark:text-white; }
-  .post-body p { @apply whitespace-pre-line; }
+  .post-body { @apply mt-3 leading-relaxed tracking-tight text-gray-800 sm:text-lg dark:text-gray-200; }
+  .post-body p + p { @apply mt-4; }
+  .post-body p { @apply whitespace-pre-line wrap-anywhere; }
+  .post-body button {
+    @apply mt-1 whitespace-nowrap font-medium text-accent underline-offset-4 hover:underline dark:text-blue-300;
+    overflow-anchor: none;
+  }
+  .post-body button[aria-expanded="true"] { @apply mt-3; }
+
+  .photo-viewer {
+    @apply m-auto w-[94vw] max-w-6xl max-h-[96dvh] bg-transparent p-1 text-white;
+  }
+  .photo-viewer::backdrop { background: rgb(6 11 20 / 94%); backdrop-filter: blur(6px); }
+  .photo-viewer[open] {
+    @apply grid items-center gap-2 sm:gap-3;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .photo-slide {
+    @apply col-span-3 row-start-2 w-full touch-pan-y select-none object-contain sm:col-span-1 sm:col-start-2;
+    height: min(115vw, calc(96dvh - 9.5rem));
+  }
+  .photo-control {
+    @apply grid size-11 place-items-center rounded-full bg-white text-accent transition-colors hover:bg-accent hover:text-white;
+  }
+  .photo-viewer [data-step] { @apply row-start-3 sm:row-start-2; }
+  .photo-viewer [data-step="-1"] { @apply col-start-1; }
+  .photo-viewer [data-step="1"] { @apply col-start-3; }
+  .photo-thumbs { @apply col-start-2 row-start-3 flex justify-center gap-1 sm:gap-2; }
+  .photo-thumbs button {
+    @apply aspect-square min-w-0 max-w-16 flex-1 rounded-xl border-2 border-transparent p-0.5 opacity-70 transition hover:opacity-100;
+  }
+  .photo-thumbs button[aria-current="true"] { @apply border-blue-400 opacity-100; }
 
   .panel { @apply m-auto w-[92%] max-w-lg rounded-3xl bg-white p-6 text-gray-900 shadow-xl dark:bg-panel dark:text-white; }
   .panel [data-close] { @apply rounded-full bg-accent p-2 text-white; }
@@ -311,6 +339,22 @@
   .panel input, .panel textarea {
     @apply block mt-1 w-full rounded-xl border border-gray-300 bg-stone p-3 dark:border-gray-600 dark:bg-night;
   }
+}
+
+/* Leave space for the fixed navigation on phones turned sideways. */
+@media (orientation: landscape) and (height < 34rem) {
+  .mobile-bar { padding-top: 1rem; }
+  #menu { max-height: 100dvh; }
+  #menu nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; padding-block: .75rem; }
+  #menu nav a { min-height: 2.75rem; }
+  #menu > div:last-child { padding-block: .5rem 1rem; }
+  #hero { min-height: 100svh; }
+  .hero-content { padding-block: 5.25rem 1.25rem; row-gap: .375rem; }
+  .hero-avatar { display: none; }
+  .hero-greeting { font-size: 1.125rem; line-height: 1.5rem; }
+  .hero-title { font-size: clamp(1.5rem, 7.5svh, 1.875rem); line-height: 1.15; margin-block: 0; }
+  .hero-summary { font-size: .875rem; line-height: 1.35; margin-top: .25rem; max-width: min(92%, 36rem); }
+  .hero-action { margin-top: .5rem; }
 }
 
 @keyframes slide-down { from { transform: translateY(-100%); } }
