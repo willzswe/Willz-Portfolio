@@ -15,7 +15,7 @@ export const projects = [
     ],
     screenshot: "kwaku-woods-photography.jpg",
     imageAlt: "Kwaku Woods Photography homepage with a studio portrait and links to book a session or explore the portfolio",
-    demo: "https://kweku-woods-photography.vercel.app/",
+    demo: "https://kwaku-woods-photography.vercel.app/",
     repo: "https://github.com/willzswe/kweku-woods-photography"
   },
   {
