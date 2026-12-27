@@ -14,7 +14,7 @@ const experience = template("experience");
 const footer = template("footer");
 
 const avatar = '<span class="avatar mobile-avatar"><img src="assets/images/avatar.webp" alt="Atabisa Williams" width="48" height="48"></span>';
-const themeSwitch = `<button class="theme-switch" type="button" aria-label="Dark mode" role="switch" aria-checked="false">
+const themeSwitch = `<button class="theme-switch" type="button" aria-label="Dark mode" role="switch" aria-checked="true">
   <span>{{icon:sun}}{{icon:moon}}</span>
 </button>`;
 const nav = [

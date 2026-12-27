@@ -25,7 +25,7 @@ for (const button of themeButtons) {
 }
 
 window.addEventListener("storage", event => {
-  if (event.key === "theme") applyTheme(event.newValue === "dark");
+  if (event.key === "theme") applyTheme(event.newValue !== "light");
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 
