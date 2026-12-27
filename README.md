@@ -1,6 +1,6 @@
 # Atabisa Williams · Portfolio
 
-A static portfolio built with Tailwind CSS 4 and vanilla JavaScript. The homepage features three web projects. Web projects live at `/projects/` and graphic design case studies at `/design/`.
+A static portfolio built with Tailwind CSS 4 and vanilla JavaScript. The homepage features up to three web projects. Web projects live at `/projects/` and graphic design case studies at `/design/`.
 
 ## Development
 
@@ -33,9 +33,9 @@ Open [the local preview](http://127.0.0.1:5173/). The development server watches
 | `src/page-header.mjs` | Shared author link, back button and theme switch on design and blog pages |
 | `assets/fonts/` | Poppins and its SIL Open Font License |
 
-Use lowercase hyphenated project slugs. Each project uses an 800px and a 2200px WebP named after the slug. The cover styles in `style.css` frame the first panel of each project screenshot. Omit a project's `demo` or `repo` field to hide that link.
+Use lowercase hyphenated project slugs. Set `screenshot` to a filename in `assets/images/` to use one image for the card and the full preview. Projects with a two-panel presentation use 800px and 2200px WebP files named after the slug. The cover styles in `style.css` frame the first panel. Omit a project's `demo` or `repo` field to hide that link.
 
-The current CV is `assets/Williams Atabisa CV.pdf`. The LinkedIn profile is the one printed on that CV. Project dates use the month the public repository was created or the last month of the engagement for Skopirok.
+The current CV is `assets/Williams Atabisa CV.pdf`. The LinkedIn profile is the one printed on that CV. The portfolio date reflects the redesign. Other project dates use the month the public repository was created.
 
 ## GitHub activity
 

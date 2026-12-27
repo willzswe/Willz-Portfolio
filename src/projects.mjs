@@ -1,4 +1,4 @@
-// Dates refer to the project repositories, or the engagement listed on the CV.
+// Use the redesign date for the portfolio and repository dates for the other sites.
 export const projects = [
   {
     slug: "true-worshippers",
@@ -31,46 +31,19 @@ export const projects = [
     repo: "https://github.com/willzswe/Thrive-Ghana-Foundation"
   },
   {
-    slug: "skopirok",
-    title: "Skopirok Migration Services",
-    date: "May 2025",
-    summary: "Immigration and relocation consultancy",
-    role: "Frontend Developer",
-    tools: ["HTML5", "CSS3", "JavaScript", "Vercel"],
+    slug: "portfolio",
+    title: "Personal Portfolio",
+    date: "Dec 2026",
+    summary: "Frontend engineering and graphic design",
+    role: "Designer and Frontend Developer",
+    tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
     description: [
-      "I developed the frontend for Skopirok Migration Services. The site helps people planning a move to Australia, the UK or Canada understand which migration services apply to them.",
-      "Visitors can assess their visa eligibility, find application guidance and explore resources for exams, résumés and interviews. I worked with the backend developer to connect the interfaces to the application and test those interactions across screen sizes."
+      "I wanted visitors to see both sides of my work. I put web projects on the homepage and gave graphic design its own gallery, where visitors can filter by category and open each case study to see the brief and finished artwork.",
+      "I built the site with Tailwind CSS and vanilla JavaScript. The project pages and blog share templates, so I can add new work in one place. On phones, the GitHub calendar fits a full year on screen, with buttons for exploring one day at a time."
     ],
-    imageAlt: "Skopirok homepage showing destinations, migration services and assessment options",
-    demo: "https://skopirok-migration-services.vercel.app/"
-  },
-  {
-    slug: "integrity-montessori",
-    title: "Integrity Montessori",
-    date: "Nov 2024",
-    summary: "School landing page",
-    role: "Frontend Developer (Volunteer)",
-    tools: ["HTML5", "CSS3", "JavaScript"],
-    description: [
-      "I volunteered to design and build a landing page for Integrity Montessori in Ghana. I wanted parents to get a sense of the school and find practical information in a single visit.",
-      "The page brings together the principal’s welcome, the school’s approach to learning, curriculum highlights, testimonials, a photo gallery and contact details."
-    ],
-    imageAlt: "Integrity Montessori school introduction, curriculum, testimonials and contact form",
-    repo: "https://github.com/willzswe/Integrity-Montessori"
-  },
-  {
-    slug: "cybernova",
-    title: "CyberNova",
-    date: "July 2024",
-    summary: "Internet service provider website",
-    role: "Frontend Developer",
-    tools: ["HTML5", "CSS3", "JavaScript"],
-    description: [
-      "I built a website for CyberNova, a Ghanaian internet service provider serving homes, schools and businesses. The main task for visitors is to find the monthly plan that fits their needs.",
-      "I arranged the plans side by side so customers can compare connection speeds and prices. The page also covers unlimited data, round-the-clock support, customer feedback and how to get connected."
-    ],
-    imageAlt: "CyberNova homepage with plan comparisons and customer reviews",
-    demo: "https://cyber-nova.vercel.app/",
-    repo: "https://github.com/willzswe/CyberNova"
+    screenshot: "portfolio.jpg",
+    imageAlt: "Portfolio homepage with my portrait, introduction and Hire Me button",
+    demo: "https://iamwillz.vercel.app/",
+    repo: "https://github.com/willzswe/Willz-Portfolio"
   }
 ];

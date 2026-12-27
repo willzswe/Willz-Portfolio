@@ -122,26 +122,20 @@
     container-type: inline-size;
     background: linear-gradient(145deg, #e0dfef, #acaaca);
   }
-  /* Isolate the homepage in each original two-page presentation. */
-  .project-cover > div {
+  .project-cover > img, .project-cover > div {
     position: absolute;
     width: 94%;
-    aspect-ratio: 1;
-    top: 12%;
     left: 3%;
-    overflow: hidden;
-    background: white;
     border-radius: 2cqw;
     box-shadow: 0 8px 28px #0003;
   }
-  .project-cover img { position: absolute; max-width: none; width: 242%; left: -15%; top: -15%; }
+  .project-cover > img { top: 50%; translate: 0 -50%; }
+  /* Isolate the homepage in each original two-page presentation. */
+  .project-cover > div { aspect-ratio: 1; top: 12%; overflow: hidden; background: white; }
+  .project-cover > div img { position: absolute; max-width: none; width: 242%; left: -15%; top: -15%; }
+  .cover-portfolio { background: linear-gradient(130deg, #dceafe, #87aeed); }
   .cover-true-worshippers { background: linear-gradient(130deg, #f5f1df, #e2cf99); }
   .cover-thrive-ghana { background: linear-gradient(130deg, #eed7eb, #c9b9e4); }
-  .cover-skopirok { background: linear-gradient(150deg, #b5cede, #648aac); }
-  .cover-skopirok img { width: 275%; left: -28.5%; top: -29%; }
-  .cover-integrity-montessori img { width: 270%; left: -26.5%; top: 0; }
-  .cover-cybernova { background: linear-gradient(150deg, #b3e1ff, #5493ff); }
-  .cover-cybernova img { width: 248%; left: -18%; top: -18%; }
   .project-detail { animation: enter .65s both; }
   #viewer {
     @apply m-auto w-[90vw] h-[90dvh] max-h-none max-w-none overflow-hidden bg-transparent;

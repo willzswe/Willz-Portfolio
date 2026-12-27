@@ -72,15 +72,30 @@ const reviews = [
     </figure>`;
 }).join("");
 
+function projectCover(project) {
+  const images = "{{root}}assets/images/";
+  if (project.screenshot) {
+    return `<img src="${images}${project.screenshot}" alt="" loading="lazy">`;
+  }
+  return `<div><img src="${images}${project.slug}-800.webp"
+          srcset="${images}${project.slug}-800.webp 800w, ${images}${project.slug}-2200.webp 2200w"
+          sizes="(max-width: 450px) 200vw, 880px" width="800" height="560" alt="" loading="lazy"></div>`;
+}
+
 function grid(featured) {
   const heading = featured ? "h3" : "h2";
-  return `<div class="project-grid mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 ${featured ? "" : "2xl:grid-cols-4"}">
-  ${projects.slice(0, featured ? 3 : projects.length).map(project => `
+  const items = featured ? projects.slice(0, 3) : projects;
+  const columns = items.length <= 2 ? "mx-auto max-w-[824px]" : "lg:grid-cols-3";
+  const more = items.length < projects.length ? `
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 font-medium">
+        <p class="tracking-tighter">See more projects?</p>
+        <a class="pill group gap-2 px-4 py-2" href="projects/">View All {{icon:arrow}}</a>
+      </div>` : "";
+  return `<div class="project-grid mt-6 grid gap-6 md:grid-cols-2 ${columns} ${items.length >= 4 ? "2xl:grid-cols-4" : ""}">
+  ${items.map(project => `
     <a class="project-card" href="{{root}}projects/${project.slug}/" data-reveal>
       <div class="project-cover cover-${project.slug}">
-        <div><img src="{{root}}assets/images/${project.slug}-800.webp"
-          srcset="{{root}}assets/images/${project.slug}-800.webp 800w, {{root}}assets/images/${project.slug}-2200.webp 2200w"
-          sizes="(max-width: 450px) 200vw, 880px" width="800" height="560" alt="" loading="lazy"></div>
+        ${projectCover(project)}
       </div>
       <div class="px-4 pb-4 pt-3">
         <div class="flex items-center justify-between gap-2">
@@ -90,10 +105,11 @@ function grid(featured) {
         <p class="mt-2 text-sm text-gray-700">${project.summary}</p>
       </div>
     </a>`).join("")}
-  </div>`;
+  </div>${more}`;
 }
 
 function projectPage(project) {
+  const preview = project.screenshot ?? `${project.slug}-2200.webp`;
   const links = [
     ["Live site", project.demo], ["GitHub", project.repo]
   ].filter(([, url]) => url).map(([label, url]) =>
@@ -122,7 +138,7 @@ function projectPage(project) {
         <div class="flex gap-3 flex-wrap mt-6 mb-3">${links}</div>
       </div>
       <button class="w-full cursor-zoom-in" id="enlarge" aria-label="Enlarge ${project.title} preview" aria-haspopup="dialog">
-        <img src="{{root}}assets/images/${project.slug}-2200.webp" class="w-full" alt="${project.imageAlt}" fetchpriority="high">
+        <img src="{{root}}assets/images/${preview}" class="w-full" alt="${project.imageAlt}" fetchpriority="high">
       </button>
     </article>
     <dialog id="viewer" aria-label="${project.title} preview">
@@ -154,7 +170,7 @@ const gallery = inner(`
   {{pen}}
   <section class="mx-auto w-[90%] max-w-[1800px] pb-10 min-h-screen">
     <h1 class="py-10 md:py-14 text-center font-semibold md:text-4xl text-2xl tracking-tight" data-reveal>
-      Websites I’ve built for<br> schools, nonprofits and<br> local businesses.
+      Selected web projects.
     </h1>
     ${grid(false)}
   </section>`, true);
@@ -180,13 +196,13 @@ function page(dir, title, body, summary = description) {
   }
 }
 
-page("", "Atabisa Williams — Software Engineer & Graphic Designer", template("home"));
-page("projects/", "Projects — Atabisa Williams", gallery);
+page("", "Atabisa Williams | Software Engineer & Graphic Designer", template("home"));
+page("projects/", "Projects | Atabisa Williams", gallery);
 for (const project of projects) {
-  page(`projects/${project.slug}/`, project.title + " — Atabisa Williams", inner(projectPage(project)), project.description[0]);
+  page(`projects/${project.slug}/`, project.title + " | Atabisa Williams", inner(projectPage(project)), project.description[0]);
 }
 for (const entry of [...designPages(), ...blogPages()]) {
-  page(entry.dir, entry.title + " — Atabisa Williams", entry.body, entry.summary);
+  page(entry.dir, entry.title + " | Atabisa Williams", entry.body, entry.summary);
 }
 
 // Only the optimized assets and the runtime files go into the deployment.

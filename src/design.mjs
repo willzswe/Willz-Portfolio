@@ -152,7 +152,7 @@ export function designPages() {
     { dir: "design/", title: "Graphic design", body: gallery(),
       summary: "Graphic design case studies by Atabisa Williams, from brand identities and campus campaigns to event posters, advertising and print." },
     ...studies.map((study, index) => ({
-      dir: `design/${study.slug}/`, title: escape(study.name) + " — Graphic design case study",
+      dir: `design/${study.slug}/`, title: escape(study.name) + " | Graphic design case study",
       summary: escape(study.summary), body: caseStudy(study, index)
     }))
   ];
