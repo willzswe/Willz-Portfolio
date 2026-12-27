@@ -85,13 +85,15 @@ function projectCover(project) {
 function grid(featured) {
   const heading = featured ? "h3" : "h2";
   const items = featured ? projects.slice(0, 3) : projects;
-  const columns = items.length <= 2 ? "mx-auto max-w-[824px]" : "lg:grid-cols-3";
+  const columns = items.length <= 2 ? "mx-auto max-w-[824px]"
+    : items.length === 4 ? "mx-auto max-w-[824px] xl:max-w-none xl:grid-cols-4"
+    : items.length >= 5 ? "lg:grid-cols-3 2xl:grid-cols-4" : "lg:grid-cols-3";
   const more = items.length < projects.length ? `
       <div class="mt-6 flex flex-wrap items-center justify-between gap-3 font-medium">
         <p class="tracking-tighter">See more projects?</p>
         <a class="pill group gap-2 px-4 py-2" href="projects/">View All {{icon:arrow}}</a>
       </div>` : "";
-  return `<div class="project-grid mt-6 grid gap-6 md:grid-cols-2 ${columns} ${items.length >= 4 ? "2xl:grid-cols-4" : ""}">
+  return `<div class="project-grid mt-6 grid gap-6 md:grid-cols-2 ${columns}">
   ${items.map(project => `
     <a class="project-card" href="{{root}}projects/${project.slug}/" data-reveal>
       <div class="project-cover cover-${project.slug}">
@@ -197,7 +199,7 @@ const pages = [
   },
   {
     dir: "projects/", title: "Web Development Projects", collection: true,
-    summary: "Explore websites built by Atabisa Williams with JavaScript and Tailwind CSS, including a church livestream platform and a nonprofit website concept.",
+    summary: "Explore frontend projects by Atabisa Williams, including a photography portfolio, a church livestream platform and a nonprofit website concept.",
     images: projectPages.map(page => page.images[0]), body: gallery
   },
   ...projectPages, ...designPages(), ...blogPages()

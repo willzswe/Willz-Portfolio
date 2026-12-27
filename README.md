@@ -48,6 +48,12 @@ The canonical site is `https://iamwillz.vercel.app/`. If the domain changes, upd
 
 Keep the Google verification tag in the homepage head after verification. In [Search Console](https://search.google.com/search-console), use the URL-prefix property `https://iamwillz.vercel.app/`, submit `sitemap.xml` and inspect the homepage. To track branded searches, filter the Performance report by the queries `Atabisa Williams` and `Williams Atabisa`.
 
+### IndexNow
+
+After deployment, preview the list of changed pages with `npm run indexnow -- / /projects/ /projects/kwaku-woods-photography/`. Append `--submit` to notify participating search engines once those pages are live. Use `--all` in place of individual paths only when the entire site has changed. Builds and visits never trigger submissions.
+
+The submission script checks the live sitemap and ownership file before sending. Keep the local `.indexnow-key` out of Git. Vercel serves the proof at the standard root-level key URL. Only its SHA-256 fingerprint is stored in `api/indexnow.mjs`. If the key is lost, generate a new 32-character lowercase hexadecimal key, update the fingerprint and redeploy before submitting. A successful submission confirms receipt and cannot guarantee indexing.
+
 Use `seoDescription` for web projects, `summary` for design studies and `description` for blog posts. Each detail page uses its project preview, selected artwork or cover photo when shared. Blog dates accept `YYYY-MM` or `YYYY-MM-DD`.
 
 ## GitHub activity

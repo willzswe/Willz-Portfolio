@@ -64,7 +64,8 @@ for (const url of reachable) {
     assert.equal(page["@type"], "ProfilePage");
     assert.equal(page.mainEntity["@id"], person["@id"]);
     assert.equal(person.mainEntityOfPage["@id"], page["@id"]);
-    assert.ok(html.match(/<p class="hero-greeting[^>]*>([^<]+)/)?.[1].includes(author));
+    const about = html.match(/<section id="about"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(about?.replace(/<[^>]*>/g, "").includes(author), "Missing full name in About Me");
     for (const profile of person.sameAs) assert.ok(html.includes(`href="${profile}"`), profile);
   } else {
     if (page["@type"] !== "CollectionPage") assert.equal(page.mainEntity.author["@id"], person["@id"]);

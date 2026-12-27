@@ -139,6 +139,7 @@
   /* Isolate the homepage in each original two-page presentation. */
   .project-cover > div { aspect-ratio: 1; top: 12%; overflow: hidden; background: white; }
   .project-cover > div img { position: absolute; max-width: none; width: 242%; left: -15%; top: -15%; }
+  .cover-kwaku-woods-photography { background: linear-gradient(130deg, #f4e9de, #cfad90); }
   .cover-portfolio { background: linear-gradient(130deg, #dceafe, #87aeed); }
   .cover-true-worshippers { background: linear-gradient(130deg, #f5f1df, #e2cf99); }
   .cover-thrive-ghana { background: linear-gradient(130deg, #eed7eb, #c9b9e4); }

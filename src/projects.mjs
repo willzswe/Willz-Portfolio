@@ -1,6 +1,24 @@
 // Use the redesign date for the portfolio and repository dates for the other sites.
 export const projects = [
   {
+    slug: "kwaku-woods-photography",
+    title: "Kwaku Woods Photography",
+    date: "Dec 2026",
+    summary: "Photography portfolio and session enquiries",
+    seoDescription: "Atabisa Williams built an 11-page website for Kwaku Woods Photography in Kumasi, Ghana, with photo galleries, films and WhatsApp booking enquiries.",
+    role: "Frontend Developer",
+    tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
+    description: [
+      "I built a portfolio for Kwaku Woods Photography, a portrait and event studio in Kumasi, Ghana. Visitors can explore a wedding gallery, watch a film or browse graduation portraits, then start a booking enquiry from the session that caught their eye.",
+      "I used Vite, Tailwind CSS and vanilla JavaScript to generate 11 static pages. The galleries load lightweight previews and let visitors swipe through photos or zoom in for a closer look. Films load on demand.",
+      "The booking form carries the selected session into a WhatsApp draft with the visitor’s preferred date and location. They can review the message before sending it to the studio to confirm availability."
+    ],
+    screenshot: "kwaku-woods-photography.jpg",
+    imageAlt: "Kwaku Woods Photography homepage with a studio portrait and links to book a session or explore the portfolio",
+    demo: "https://kweku-woods-photography.vercel.app/",
+    repo: "https://github.com/willzswe/kweku-woods-photography"
+  },
+  {
     slug: "true-worshippers",
     title: "True Worshippers A/G",
     date: "July 2026",
