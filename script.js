@@ -27,7 +27,8 @@ for (const button of themeButtons) {
 window.addEventListener("storage", event => {
   if (event.key === "theme") applyTheme(event.newValue !== "light");
 });
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
 const postPreviewClass = "line-clamp-10";
 for (const toggle of document.querySelectorAll("[data-post-toggle]")) {
@@ -121,7 +122,7 @@ if (back && document.referrer && new URL(document.referrer).origin === location.
 }
 
 for (const dialog of document.querySelectorAll("dialog")) {
-  dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+  dialog.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
     const { left, top, right, bottom } = dialog.getBoundingClientRect();
@@ -285,7 +286,7 @@ for (const panel of document.querySelectorAll(".panel")) {
     if (location.hash === "#" + panel.id) history.replaceState(null, "", location.pathname + location.search);
   });
 }
-document.getElementById("contactForm").addEventListener("submit", event => {
+document.getElementById("contactForm")?.addEventListener("submit", event => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
   const subject = data.get("subject").trim() || "Portfolio enquiry";

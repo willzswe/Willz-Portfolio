@@ -54,7 +54,7 @@ for (const url of reachable) {
   assert.equal(person["@id"], siteUrl + "#person");
   assert.deepEqual(person.sameAs, Object.values(profiles));
   assert.equal(page.author["@id"], person["@id"]);
-  const authorLink = html.match(/<a href="([^"]+)" rel="author"[^>]*>([^<]+)<\/a>/);
+  const authorLink = html.match(/<a [^>]*href="([^"]+)" rel="author"[^>]*>(?:\s*<img [^>]*>)?\s*([^<]+?)\s*<\/a>/);
   assert.equal(authorLink?.[2], author, `Missing author link on ${url}`);
   assert.equal(new URL(authorLink[1], url).href, siteUrl);
   assert.equal(page.url, url);

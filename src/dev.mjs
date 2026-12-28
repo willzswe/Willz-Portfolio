@@ -11,7 +11,7 @@ function build() {
 
 build();
 let timer;
-for (const path of ["src", "script.js", "github.js", "design.js", "style.css"]) {
+for (const path of ["src", "script.js", "github.js", "design.js", "playground.js", "style.css"]) {
   watch(path, () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -40,7 +40,7 @@ createServer(async (req, res) => {
     }
     if (path.endsWith("/")) path += "index.html";
     const crawlFile = /^\/(robots\.txt|sitemap\.xml)$/;
-    const runtime = /^\/((script|github|design)\.js|dist\/output\.css)$/;
+    const runtime = /^\/((script|github|design|playground)\.js|dist\/output\.css)$/;
     const asset = /^\/assets\/(images\/|fonts\/)?[\w -]+\.(webp|jpg|svg|woff2|pdf)$/;
     const artwork = /^\/assets\/images\/design\/[a-z-]+\/\d{2}(-sm)?\.webp$/;
     if (![page, crawlFile, runtime, asset, artwork].some(pattern => pattern.test(path))) {

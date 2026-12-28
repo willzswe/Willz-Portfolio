@@ -209,7 +209,8 @@ function writePage(page) {
   const { dir, body } = page;
   const root = "../".repeat(dir.split("/").filter(Boolean).length);
   const fields = {
-    ...profiles, author, body, root, home: root || "./", footer, nav, mobileAvatar: avatar, switch: themeSwitch,
+    ...profiles, author, body, root, home: root || "./", footer: page.fullscreen ? "" : footer,
+    nav, mobileAvatar: avatar, switch: themeSwitch,
     skills: Object.keys(skills).map(label => skill(label)).join("\n"), featured: grid(true),
     experience, records, reviews, contact, snapshot, pen
   };
@@ -235,6 +236,6 @@ for (const [name, content] of Object.entries(crawlFiles(pages))) {
 }
 
 // Only the optimized assets and the runtime files go into the deployment.
-for (const path of ["script.js", "github.js", "design.js", "dist/output.css", "assets/images", "assets/fonts", "assets/Williams Atabisa CV.pdf"]) {
+for (const path of ["script.js", "github.js", "design.js", "playground.js", "dist/output.css", "assets/images", "assets/fonts", "assets/Williams Atabisa CV.pdf"]) {
   cpSync(path, "public/" + path, { recursive: true });
 }

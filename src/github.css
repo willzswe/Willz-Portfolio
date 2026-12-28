@@ -4,8 +4,8 @@
     --gh-empty: var(--color-gray-200);
     --gh-low: var(--color-blue-200);
     --gh-medium: var(--color-blue-400);
-    --gh-high: var(--color-blue-600);
-    --gh-peak: var(--color-accent);
+    --gh-high: var(--color-blue-500);
+    --gh-peak: var(--color-blue-700);
   }
   .dark #github {
     --gh-ink: var(--color-blue-300);

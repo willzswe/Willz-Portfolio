@@ -32,6 +32,7 @@ Open [the local preview](http://127.0.0.1:5173/). The development server watches
 | `src/explore.html` | Graphic Designer, Hire Me and Blog cards between GitHub and contact |
 | `src/designs.json` | Graphic design case studies, gallery order, artwork titles and dimensions |
 | `src/design.mjs`, `src/design.css`, `design.js` | Design gallery and case study templates, styles, filters and artwork viewer |
+| `src/playground.mjs`, `src/playground.css`, `playground.js` | The design page launcher and interactive wall at `/design/playground/`. The build collects artwork and case study links from `src/designs.json`. |
 | `src/posts.mjs`, `src/blog.mjs` | Blog entries, article pages and blog index |
 | `src/page-header.mjs` | Shared author link, back button and theme switch on design and blog pages |
 | `assets/fonts/` | Poppins and its SIL Open Font License |

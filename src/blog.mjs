@@ -75,7 +75,7 @@ function postPreview(post) {
             ${metadata(post)}
             <h2 id="title-${post.slug}" class="mt-4 text-pretty text-2xl font-semibold leading-tight tracking-tighter lg:text-3xl">${escape(post.title)}</h2>
             <p class="mt-3 text-pretty leading-relaxed tracking-tight text-gray-600 dark:text-gray-300">${escape(excerpt(post))}</p>
-            <span class="pill mt-6 gap-2 px-5 py-2.5 text-sm group-hover:bg-accent-hover">Read article {{icon:arrow}}</span>
+            <span class="pill mt-6 gap-2 px-5 py-2.5 text-sm group-hover:brightness-95">Read article {{icon:arrow}}</span>
           </div>
         </a>
       </article>
@@ -104,7 +104,7 @@ function article(post, index) {
               <span class="block text-sm text-gray-600 dark:text-gray-300">Next post</span>
               <span class="block text-pretty font-semibold tracking-tight wrap-anywhere group-hover:underline sm:text-lg">${escape(next.title)}</span>
             </span>
-            <span class="pill size-11 shrink-0 group-hover:bg-accent-hover">{{icon:arrow}}</span>
+            <span class="pill size-11 shrink-0 group-hover:brightness-95">{{icon:arrow}}</span>
           </a>` : ""}
       </nav>
     </article>`;

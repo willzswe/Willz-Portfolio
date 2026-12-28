@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 import { pageHeader } from "./page-header.mjs";
+import { playgroundPage, playgroundLink } from "./playground.mjs";
 
 const studies = JSON.parse(readFileSync(new URL("./designs.json", import.meta.url), "utf8"));
 const categories = {
@@ -61,6 +62,7 @@ function gallery() {
         <h1 class="design-heading text-balance max-sm:text-[clamp(1.625rem,8.2vw,2.25rem)]">I design visuals that make ideas impossible to ignore<span class="design-blue">.</span></h1>
         <p class="mt-4 text-balance text-base leading-relaxed tracking-tight text-gray-700 md:text-lg dark:text-gray-300">Specializing in high-impact visual identity, campaign design, and promotional media that command attention. Bridging clean graphic craftsmanship with technical frontend problem-solving.</p>
       </section>
+      ${playgroundLink(studies, imagePath)}
       <section aria-labelledby="design-gallery-title">
         <div class="mb-6 flex flex-col items-center justify-between gap-5 text-center lg:flex-row lg:text-left">
           <div>
@@ -165,6 +167,7 @@ export function designPages() {
       tabTitle: "Graphic Design Portfolio",
       summary: "Graphic design case studies by Atabisa Williams in Ghana, from brand identities and campus campaigns to event posters, advertising and print.",
       images: entries.map(entry => entry.images[0]) },
+    playgroundPage(studies, categories, imagePath),
     ...entries
   ];
 }
