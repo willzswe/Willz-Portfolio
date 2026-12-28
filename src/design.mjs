@@ -58,9 +58,16 @@ function gallery() {
   return frame(`
     {{pen}}
     <div class="relative mx-auto w-[90%] max-w-6xl pb-14 md:pb-20">
-      <section id="about" aria-label="About my design work" class="mx-auto max-w-2xl py-10 text-center md:py-14">
-        <h1 class="design-heading text-balance max-sm:text-[clamp(1.625rem,8.2vw,2.25rem)]">I design visuals that make ideas impossible to ignore<span class="design-blue">.</span></h1>
-        <p class="mt-4 text-balance text-base leading-relaxed tracking-tight text-gray-700 md:text-lg dark:text-gray-300">Specializing in high-impact visual identity, campaign design, and promotional media that command attention. Bridging clean graphic craftsmanship with technical frontend problem-solving.</p>
+      <section id="about" aria-label="About my design work" class="mx-auto max-w-3xl py-10 text-center md:py-14">
+        <h1 class="design-heading text-balance max-sm:text-[clamp(1.625rem,8.2vw,2.25rem)] sm:text-[min(5.75vw,3rem)]">
+          <span class="sm:block">I design visuals that make ideas</span>
+          <span class="sm:block">impossible to ignore<span class="design-blue">.</span></span>
+        </h1>
+        <p class="mt-4 text-balance text-base leading-relaxed tracking-tight text-gray-700 md:text-lg dark:text-gray-300">
+          <span class="md:block">Specializing in high-impact visual identity, campaign design, and promotional</span>
+          <span class="md:block">media that command attention. Bridging clean graphic craftsmanship</span>
+          <span class="md:block">with technical frontend problem-solving.</span>
+        </p>
       </section>
       ${playgroundLink(studies, imagePath)}
       <section aria-labelledby="design-gallery-title">
