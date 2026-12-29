@@ -238,21 +238,25 @@ function setupReviews(viewport) {
 }
 
 function setupZoom(preview) {
+  const box = preview.parentElement;
+  // Focus the viewport on long pages so the browser doesn't center the entire image.
+  const control = preview.closest('[role="button"]');
   function toggleZoom() {
-    const zoom = preview.getAttribute("aria-pressed") !== "true";
-    preview.setAttribute("aria-pressed", String(zoom));
-    const box = preview.parentElement;
-    box.scrollTo((box.scrollWidth - box.clientWidth) / 2, (box.scrollHeight - box.clientHeight) / 2);
+    const zoom = control.getAttribute("aria-pressed") !== "true";
+    const position = control === box ? box.scrollTop / box.scrollHeight : null;
+    control.setAttribute("aria-pressed", String(zoom));
+    const top = position === null ? (box.scrollHeight - box.clientHeight) / 2 : box.scrollHeight * position;
+    box.scrollTo((box.scrollWidth - box.clientWidth) / 2, top);
   }
   preview.addEventListener("click", toggleZoom);
-  preview.addEventListener("keydown", event => {
+  control.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       toggleZoom();
     }
   });
-  preview.parentElement.addEventListener("click", event => {
-    if (event.target === preview.parentElement) preview.closest("dialog").close();
+  box.addEventListener("click", event => {
+    if (event.target === box) preview.closest("dialog").close();
   });
 }
 
@@ -261,8 +265,9 @@ function setupViewer(viewer) {
   const enlarge = document.getElementById("enlarge");
   enlarge.addEventListener("click", () => {
     preview.src = enlarge.querySelector("img").src;
-    preview.setAttribute("aria-pressed", "false");
+    viewer.querySelector("[aria-pressed]").setAttribute("aria-pressed", "false");
     viewer.showModal();
+    preview.parentElement.scrollTo(0, 0);
   });
 }
 

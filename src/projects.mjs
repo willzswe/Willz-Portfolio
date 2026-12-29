@@ -13,8 +13,9 @@ export const projects = [
       "I built the quote form to remember which service a visitor selected. For a leak, it asks where they spotted water and when it started. For a blocked drain, it asks which drain is affected and whether water is backing up. Visitors can preview the message before sending it by WhatsApp or email.",
       "I used Tailwind CSS and vanilla JavaScript to build the responsive layout and photo gallery. The gallery loads small WebP thumbnails first and opens a larger photo when a visitor selects one."
     ],
-    screenshot: "collins-plumbing.jpg",
-    imageAlt: "Collins Plumbing Services homepage showing a plumber tightening a pipe fitting behind the Request a Quote button",
+    screenshot: "collins-plumbing.webp",
+    fullPage: { width: 1543, height: 7712 },
+    imageAlt: "Collins Plumbing Services homepage with a quote request, plumbing services, recent work and a callback form",
     demo: "https://collins-plumbing-services.vercel.app/"
   },
   {
@@ -30,8 +31,9 @@ export const projects = [
       "I used Vite, Tailwind CSS and vanilla JavaScript to generate 11 static pages. The galleries load lightweight previews and let visitors swipe through photos or zoom in for a closer look. Films load on demand.",
       "The booking form carries the selected session into a WhatsApp draft with the visitor’s preferred date and location. They can review the message before sending it to the studio to confirm availability."
     ],
-    screenshot: "kwaku-woods-photography.jpg",
-    imageAlt: "Kwaku Woods Photography homepage with a studio portrait and links to book a session or explore the portfolio",
+    screenshot: "kwaku-woods-photography.webp",
+    fullPage: { width: 1557, height: 5192 },
+    imageAlt: "Kwaku Woods Photography homepage with a studio portrait, six portfolio galleries, films and booking questions",
     demo: "https://kwaku-woods-photography.vercel.app/"
   },
   {

@@ -136,6 +136,13 @@
     box-shadow: 0 8px 28px #0003;
   }
   .project-cover > img { top: 50%; translate: 0 -50%; }
+  .project-cover > img.full-page {
+    top: 3.5cqw;
+    left: 4%;
+    width: 92%;
+    translate: none;
+  }
+  .cover-kwaku-woods-photography > img.full-page { top: 6cqw; }
   /* Isolate the homepage in each original two-page presentation. */
   .project-cover > div { aspect-ratio: 1; top: 12%; overflow: hidden; background: white; }
   .project-cover > div img { position: absolute; max-width: none; width: 242%; left: -15%; top: -15%; }
@@ -150,7 +157,10 @@
   }
   #viewer::backdrop { background: rgb(0 0 0 / 85%); backdrop-filter: blur(5px); }
   #viewer img { width: 100%; height: 100%; object-fit: contain; }
-  #viewer img[aria-pressed="true"] { height: auto; width: max(150%, 1200px); max-width: none; cursor: zoom-out; }
+  #viewer.full-page img { height: auto; }
+  #viewer img[aria-pressed="true"], #viewer [aria-pressed="true"] > img {
+    height: auto; width: max(150%, 1200px); max-width: none; cursor: zoom-out;
+  }
 
   .reviews { scrollbar-width: none; overscroll-behavior-inline: contain; }
   /* Share the quote, stars and author rows so wrapped names keep the stars aligned. */

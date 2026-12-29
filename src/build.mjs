@@ -75,7 +75,7 @@ const reviews = [
 function projectCover(project) {
   const images = "{{root}}assets/images/";
   if (project.screenshot) {
-    return `<img src="${images}${project.screenshot}" alt="" loading="lazy">`;
+    return `<img${project.fullPage ? ' class="full-page"' : ""} src="${images}${project.screenshot}" alt="" loading="lazy">`;
   }
   return `<div><img src="${images}${project.slug}-800.webp"
           srcset="${images}${project.slug}-800.webp 800w, ${images}${project.slug}-2200.webp 2200w"
@@ -112,6 +112,8 @@ function grid(featured) {
 
 function projectPage(project, preview) {
   const subject = encodeURIComponent(`Repository request for ${project.title}`);
+  const dimensions = project.fullPage ? ` width="${project.fullPage.width}" height="${project.fullPage.height}"` : "";
+  const zoom = ' tabindex="0" role="button" aria-label="Toggle zoom" aria-pressed="false"';
   return `
     <article class="project-detail mx-auto w-[90%] max-w-[1600px] min-h-screen py-12">
       <div class="flex items-center justify-between gap-4 md:pb-2">
@@ -138,7 +140,7 @@ function projectPage(project, preview) {
         </div>
       </div>
       <button class="w-full cursor-zoom-in" id="enlarge" aria-label="Enlarge ${project.title} preview" aria-haspopup="dialog">
-        <img src="{{root}}${preview}" class="w-full" alt="${project.imageAlt}" fetchpriority="high">
+        <img src="{{root}}${preview}"${dimensions} class="w-full" alt="${project.imageAlt}" fetchpriority="high">
       </button>
     </article>
     <dialog id="repository-note" class="panel max-w-sm text-center" aria-labelledby="repository-title">
@@ -147,9 +149,9 @@ function projectPage(project, preview) {
       <h2 id="repository-title" class="mt-4 text-balance text-xl font-semibold leading-tight tracking-tight">Project repository available upon request.</h2>
       <a class="pill mt-5 gap-2 px-5 py-2.5 text-sm" href="mailto:atabisa.swe@gmail.com?subject=${subject}">Request by email {{icon:arrow}}</a>
     </dialog>
-    <dialog id="viewer" aria-label="${project.title} preview">
+    <dialog id="viewer"${project.fullPage ? ' class="full-page"' : ""} aria-label="${project.title} preview">
       <button class="absolute top-3 right-3 p-2 z-10 bg-white shadow rounded-full text-black" aria-label="Close preview" data-close>{{icon:close}}</button>
-      <div class="overflow-auto h-full"><img alt="${project.imageAlt}" class="cursor-zoom-in" tabindex="0" role="button" aria-label="Toggle zoom" aria-pressed="false"></div>
+      <div class="overflow-auto h-full"${project.fullPage ? zoom : ""}><img alt="${project.imageAlt}" class="cursor-zoom-in"${project.fullPage ? "" : zoom}></div>
     </dialog>`;
 }
 
