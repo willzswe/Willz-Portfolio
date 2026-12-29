@@ -52,6 +52,14 @@
   .dark .art-mount { background: color-mix(in srgb, var(--tint) 38%, #18181b); }
 
   .study-layout { @apply grid items-start gap-7; }
+  .project-preview {
+    @apply relative mb-5 shadow-lg;
+  }
+  .project-preview img {
+    max-height: min(90vw, 60svh);
+    object-fit: cover;
+    object-position: top;
+  }
   .study-copy { @apply text-pretty leading-relaxed tracking-tight text-gray-700 dark:text-gray-300; }
   .study-copy :is(h2,dt) { @apply font-semibold text-gray-900 dark:text-white; }
   .study-copy h2 { @apply mb-2 mt-6 text-xl leading-tight tracking-tight; }
@@ -104,10 +112,17 @@
       grid-template-rows: auto 1fr;
       column-gap: clamp(2.5rem, 6vw, 6rem);
     }
-    .art-showcase {
+    .art-showcase, .project-preview {
       position: sticky;
       top: 1.5rem;
       grid-area: 1 / 2 / 3 / 3;
     }
+    .project-preview {
+      /* Leave the back and theme controls clear as the story scrolls. */
+      --preview-top: 8.25rem;
+      top: var(--preview-top);
+      margin-bottom: 0;
+    }
+    .project-preview img { max-height: max(12rem, 100svh - var(--preview-top) - 2rem); }
   }
 }

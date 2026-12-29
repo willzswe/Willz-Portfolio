@@ -5,14 +5,19 @@ export const projects = [
     title: "Collins Plumbing Services",
     date: "Dec 2026",
     summary: "Quote requests via WhatsApp and email",
-    seoDescription: "Atabisa Williams redesigned the Collins Plumbing Services website in Kumasi, Ghana, with a project gallery and quote requests via WhatsApp and email.",
+    seoDescription: "How Atabisa Williams built a website for Collins Plumbing Services in Kumasi that turns each customer’s job details into a personalised WhatsApp booking request.",
     role: "Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
-    description: [
-      "I redesigned the website for Collins Plumbing Services in Old Tafo, Kumasi. Customers planning a job can browse the team’s work and request a quote. For urgent repairs, I added a dedicated section where visitors can call the 24-hour emergency line with one tap.",
-      "I built the quote form to remember which service a visitor selected. For a leak, it asks where they spotted water and when it started. For a blocked drain, it asks which drain is affected and whether water is backing up. Visitors can preview the message before sending it by WhatsApp or email.",
-      "I used Tailwind CSS and vanilla JavaScript to build the responsive layout and photo gallery. The gallery loads small WebP thumbnails first and opens a larger photo when a visitor selects one."
-    ],
+    caseStudy: {
+      overview: "I built a website for a plumbing team in Old Tafo, Kumasi. Homeowners and businesses can browse six services and see photos of past jobs, from pipe installations to sink fittings.",
+      brief: "My client wanted people to find his business online and start a booking directly from the website. He was new to booking software, so I built the process around WhatsApp.",
+      problem: "“I need a plumber” could mean a dripping tap or a burst pipe. A WhatsApp link alone would still leave my client asking what happened, where the customer was and how urgently they needed help.",
+      process: [
+        "I made each service card open the quote form with that service selected. For a leak, the form asks where the customer spotted water and when it started. For a blocked drain, it asks whether water is draining slowly or backing up.",
+        "I used JavaScript to turn the customer’s answers into a WhatsApp draft. Each service has its own wording for quotes and callbacks. An emergency quote request includes the question “How soon can a plumber get here, and what is the call-out fee?”"
+      ],
+      outcome: "Customers can review their message before sending it. My client receives the job details and phone number together, then arranges a visit in the same chat without having to manage a separate booking system."
+    },
     screenshot: "collins-plumbing.webp",
     fullPage: { width: 1543, height: 7712 },
     imageAlt: "Collins Plumbing Services homepage with a quote request, plumbing services, recent work and a callback form",
@@ -23,14 +28,19 @@ export const projects = [
     title: "Kwaku Woods Photography",
     date: "Dec 2026",
     summary: "Photography portfolio and session enquiries",
-    seoDescription: "Atabisa Williams built an 11-page website for Kwaku Woods Photography in Kumasi, Ghana, with photo galleries, films and WhatsApp booking enquiries.",
+    seoDescription: "How Atabisa Williams brought Kwaku Woods’ photography and films together in one portfolio with personalised WhatsApp booking requests for each type of shoot.",
     role: "Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
-    description: [
-      "I built a portfolio for Kwaku Woods Photography, a portrait and event studio in Kumasi, Ghana. Visitors can explore a wedding gallery, watch a film or browse graduation portraits, then start a booking enquiry from the session that caught their eye.",
-      "I used Vite, Tailwind CSS and vanilla JavaScript to generate 11 static pages. The galleries load lightweight previews and let visitors swipe through photos or zoom in for a closer look. Films load on demand.",
-      "The booking form carries the selected session into a WhatsApp draft with the visitor’s preferred date and location. They can review the message before sending it to the studio to confirm availability."
-    ],
+    caseStudy: {
+      overview: "I built a website for Kwaku Woods, a photographer and filmmaker in Kumasi. Visitors can browse his work by occasion, watch his films and request a session through WhatsApp.",
+      brief: "I noticed Kwaku was sharing photos and films from client shoots on Instagram. I wanted to bring that work together in one portfolio and let visitors start a booking from the gallery that caught their eye.",
+      problem: "A student looking for graduation portraits might have to scroll past weddings and birthdays to compare different shoots. Once they find a style they like, Kwaku still needs a date and location to check his availability.",
+      process: [
+        "I organised the photos into five galleries and gave the nine films their own page. To keep browsing light on mobile, I used WebP previews in the photo grids and loaded each film only when someone pressed play.",
+        "I used vanilla JavaScript to carry the gallery choice into the booking form. Selecting “Book a Session” from the graduation gallery prompts visitors for their campus and ceremony time. For weddings, the form asks about the ceremony, reception and any changes of venue."
+      ],
+      outcome: "The form drafts a personalised WhatsApp message with the session type, preferred date, location and contact details. If a graduate leaves the notes blank, it adds “How long does a graduation session last, and what are your rates?” The visitor can review and send the message, and Kwaku can confirm availability in the same chat."
+    },
     screenshot: "kwaku-woods-photography.webp",
     fullPage: { width: 1557, height: 5192 },
     imageAlt: "Kwaku Woods Photography homepage with a studio portrait, six portfolio galleries, films and booking questions",
@@ -41,14 +51,20 @@ export const projects = [
     title: "True Worshippers A/G",
     date: "July 2026",
     summary: "Church website and livestream platform",
-    seoDescription: "How Atabisa Williams built a church website for True Worshippers A/G in Ghana with live services, a sermon archive and a ministry directory.",
+    seoDescription: "How Atabisa Williams rebuilt his church’s website for True Worshippers A/G in Kumasi, bringing its history, weekly activities and YouTube services together.",
     role: "Lead Frontend Engineer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
-    description: [
-      "I built the website for True Worshippers Assemblies of God in Old Tafo-Abono, Ghana. The church needed a place where members could join a service from abroad and catch up on sermons during the week.",
-      "The homepage counts down to the next service and embeds the YouTube livestream. Members can browse past sermons, listen to Spotify devotions and explore a directory of over 17 ministries. The giving page pairs a contribution calculator with Mobile Money and bank transfer instructions."
-    ],
-    imageAlt: "Church homepage, sermon, ministry and photo gallery layouts",
+    caseStudy: {
+      overview: "True Worshippers Assemblies of God in Old Tafo-Abono, Kumasi, is my home church. I rebuilt our website to give visitors a feel for the congregation and help members worship with us online.",
+      brief: "Our old website felt generic to me. I wanted people to see the faces I see on Sundays, learn how our church began in 1995 and discover what goes on during the week.",
+      problem: "A first-time visitor might want to meet our pastors, explore the ministries and find out how to get to church. A member opening the site just as Sunday service begins needs to find the livestream straight away.",
+      process: [
+        "I built the homepage around photographs of our congregation. I placed “Join Us Sunday” and “Watch Live” side by side so visitors could go straight to the map or the embedded YouTube player.",
+        "On the Events page, I added a countdown to Sunday service and put recordings of past programmes below the livestream. I used vanilla JavaScript to load each recording’s player only when someone selects its thumbnail."
+      ],
+      outcome: "Visitors can trace our history, get to know the church board and check the times for Tuesday Bible studies and Wednesday prayers. Members can watch a live service or catch up on both days of our Youth Ministry Day celebration without leaving the site."
+    },
+    imageAlt: "True Worshippers A/G homepage with the congregation at worship, a welcome from the pastors, church board portraits and a photo gallery",
     demo: "https://twag.vercel.app/"
   },
   {
@@ -56,14 +72,20 @@ export const projects = [
     title: "Thrive Ghana Foundation",
     date: "Oct 2025",
     summary: "Nonprofit website concept",
-    seoDescription: "Explore the six-page website concept Atabisa Williams designed for Thrive Ghana Foundation, with event listings, community news and a photo gallery.",
+    seoDescription: "Explore Atabisa Williams’ six-page concept for a Ghanaian NGO, with project photos, field updates and a prototype for finding and joining upcoming events.",
     role: "Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
-    description: [
-      "I designed and developed a six-page concept website for a Ghanaian nonprofit working in education and community development. Visitors can find upcoming events, read news and see how the foundation works with local communities.",
-      "I used a shared set of styles and components across the six pages. The homepage features an interactive slider, the navigation folds into a drawer on phones and the gallery includes category filters and a full-screen photo viewer."
-    ],
-    imageAlt: "Thrive Ghana Foundation homepage, program highlights and leadership team",
+    caseStudy: {
+      overview: "I designed and built Thrive Ghana Foundation as a six-page website concept for a Ghanaian NGO. I used sample projects in education, clean water, healthcare and women’s leadership to show how the foundation could share its work.",
+      brief: "I wanted to explore how my work as a developer could help an NGO turn interest into participation. Could someone who cares about clean water see what the foundation had already done and find an upcoming outreach to join?",
+      problem: "A photo of a new borehole shows what was built. It leaves a visitor wondering which community it serves, when the work happened and whether there’s still an opportunity to get involved.",
+      process: [
+        "I gave project updates and upcoming events different layouts in Tailwind CSS. The news story about a borehole in East Gonja leads with the community it serves. Event cards put the date, time and venue alongside the RSVP button.",
+        "I reused the same JavaScript filter on two pages. In the gallery, visitors can narrow photos by cause, such as education or clean water. On the Events page, they can choose a type of activity, such as a workshop or an outreach."
+      ],
+      outcome: "In the prototype, a visitor can browse clean water projects, find the date and venue for the borehole commissioning in Kpana and try the RSVP form. The form shows a sample confirmation without registering anyone for an event."
+    },
+    imageAlt: "Thrive Ghana Foundation concept showing the homepage, community programmes, board members and invitations to volunteer or partner",
     demo: "https://thrive-ghana-foundation.vercel.app/"
   },
   {

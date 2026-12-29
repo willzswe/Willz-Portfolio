@@ -110,17 +110,59 @@ function grid(featured) {
   </div>${more}`;
 }
 
+function projectStory(project, header, image) {
+  const study = project.caseStudy;
+  if (!study) {
+    return `${header}
+      <div class="py-4">
+        <h2 class="text-xl font-semibold tracking-tighter">Project description</h2>
+        ${project.description.map(text => `<p class="mt-2 text-gray-800 dark:text-gray-300">${text}</p>`).join("")}
+      </div>
+      ${image}`;
+  }
+
+  const sections = [
+    ["Overview", study.overview],
+    ["The Brief", study.brief],
+    ["The Problem", study.problem],
+    ["Development Process", study.process],
+    ["The Outcome", study.outcome]
+  ];
+  const rows = sections.map(([title, text], index) => {
+    const paragraphs = Array.isArray(text) ? text : [text];
+    return `<section class="grid gap-2 py-5">
+            <h2 class="flex items-baseline gap-3 text-xl font-semibold tracking-tight">
+              <span class="text-sm tabular-nums text-accent dark:text-blue-400">0${index + 1}.</span> ${title}
+            </h2>
+            <div class="max-w-[82ch] space-y-3 text-pretty leading-relaxed tracking-tight text-gray-800 dark:text-gray-300">
+              ${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("")}
+            </div>
+          </section>`;
+  });
+  const [overview, ...details] = rows;
+  return `<div class="study-layout gap-y-0">
+        <div>
+          ${header}
+          <div class="mt-4 border-t border-gray-300 dark:border-gray-700">
+            ${overview}
+          </div>
+        </div>
+        ${image}
+        <div class="divide-y divide-gray-300 border-y border-gray-300 dark:divide-gray-700 dark:border-gray-700">
+          ${details.join("\n          ")}
+        </div>
+      </div>`;
+}
+
 function projectPage(project, preview) {
   const subject = encodeURIComponent(`Repository request for ${project.title}`);
   const dimensions = project.fullPage ? ` width="${project.fullPage.width}" height="${project.fullPage.height}"` : "";
   const zoom = ' tabindex="0" role="button" aria-label="Toggle zoom" aria-pressed="false"';
-  return `
-    <article class="project-detail mx-auto w-[90%] max-w-[1600px] min-h-screen py-12">
-      <div class="flex items-center justify-between gap-4 md:pb-2">
+  const header = `<div class="flex items-center justify-between gap-4 md:pb-2">
         <h1 class="text-2xl font-semibold tracking-tighter">${project.title}</h1>
         <p class="text-sm md:text-xl whitespace-nowrap text-gray-700 dark:text-gray-300">${project.date}</p>
       </div>
-      <div class="flex items-start flex-col lg:flex-row lg:items-center justify-between gap-4 mt-4">
+      <div class="flex items-start flex-col ${project.caseStudy ? "" : "lg:flex-row lg:items-center "}justify-between gap-4 mt-4">
         <p class="text-xl text-gray-800 dark:text-gray-300">${project.summary}</p>
         <div class="flex flex-wrap gap-2 items-center">
           <h2 class="text-xl font-semibold tracking-tight">Tools</h2>
@@ -131,17 +173,18 @@ function projectPage(project, preview) {
         <h2 class="font-semibold">Role</h2>
         <p class="border-l border-gray-400 pl-3 text-gray-800 dark:text-gray-300">${project.role}</p>
       </div>
-      <div class="py-4">
-        <h2 class="text-xl font-semibold tracking-tighter">Project description</h2>
-        ${project.description.map(text => `<p class="mt-2 text-gray-800 dark:text-gray-300">${text}</p>`).join("")}
-        <div class="flex gap-3 flex-wrap mt-6 mb-3">
-          ${project.demo ? `<a class="pill group px-5 py-2 gap-2" target="_blank" rel="noopener noreferrer" href="${project.demo}">Live site {{icon:arrow}}</a>` : ""}
-          <button type="button" class="pill px-5 py-2 gap-2" data-panel aria-haspopup="dialog" aria-controls="repository-note">GitHub {{icon:github}}</button>
-        </div>
-      </div>
-      <button class="w-full cursor-zoom-in" id="enlarge" aria-label="Enlarge ${project.title} preview" aria-haspopup="dialog">
-        <img src="{{root}}${preview}"${dimensions} class="w-full" alt="${project.imageAlt}" fetchpriority="high">
-      </button>
+      <div class="flex flex-wrap gap-3">
+        ${project.demo ? `<a class="pill group px-5 py-2 gap-2" target="_blank" rel="noopener noreferrer" href="${project.demo}">Live site {{icon:arrow}}</a>` : ""}
+        <button type="button" class="pill px-5 py-2 gap-2" data-panel aria-haspopup="dialog" aria-controls="repository-note">GitHub {{icon:github}}</button>
+      </div>`;
+  const imageLabel = project.caseStudy ? `View full image of ${project.title}` : `Enlarge ${project.title} preview`;
+  const image = `<button class="w-full cursor-zoom-in${project.caseStudy ? " project-preview" : ""}" id="enlarge" aria-label="${imageLabel}" aria-haspopup="dialog">
+        <img src="{{root}}${preview}"${dimensions} class="w-full" alt="${project.imageAlt}" fetchpriority="high">${project.caseStudy ? `
+        <span class="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-accent shadow-lg">{{icon:expand}} View full image</span>` : ""}
+      </button>`;
+  return `
+    <article class="project-detail mx-auto w-[90%] max-w-[1600px] min-h-screen py-12">
+      ${projectStory(project, header, image)}
     </article>
     <dialog id="repository-note" class="panel max-w-sm text-center" aria-labelledby="repository-title">
       <button type="button" class="absolute right-3 top-3" aria-label="Close repository note" data-close>{{icon:close}}</button>
@@ -155,11 +198,12 @@ function projectPage(project, preview) {
     </dialog>`;
 }
 
-function inner(body, list = false) {
+function inner(body, { list = false, caseStudy = false } = {}) {
+  const toolbar = caseStudy ? "top-0 bg-inherit pt-10 pb-3 -mb-3" : "top-10";
   return `
     <main class="relative">
-      <div class="bg-mist dark:bg-graphite pt-10">
-        <div class="sticky top-10 z-30 mx-auto flex items-center justify-between px-4 md:w-[95%] md:px-6 pointer-events-none">
+      <div class="bg-mist dark:bg-graphite${caseStudy ? "" : " pt-10"}">
+        <div class="sticky ${toolbar} z-30 mx-auto flex items-center justify-between px-4 md:w-[95%] md:px-6${caseStudy ? "" : " pointer-events-none"}">
           <a href="${list ? "../#projects" : "../"}" data-back aria-label="Go back" class="back">{{icon:back}}</a>
           {{switch}}
         </div>
@@ -181,7 +225,7 @@ const gallery = inner(`
       Selected web projects.
     </h1>
     ${grid(false)}
-  </section>`, true);
+  </section>`, { list: true });
 
 const projectPages = projects.map(project => {
   const preview = "assets/images/" + (project.screenshot ?? `${project.slug}-2200.webp`);
@@ -190,7 +234,7 @@ const projectPages = projects.map(project => {
     tabTitle: project.title + " | Web Development",
     summary: project.seoDescription || project.summary,
     images: [{ src: preview, alt: project.imageAlt }],
-    body: inner(projectPage(project, preview))
+    body: inner(projectPage(project, preview), { caseStudy: Boolean(project.caseStudy) })
   };
 });
 
