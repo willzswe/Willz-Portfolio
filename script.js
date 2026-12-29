@@ -273,11 +273,12 @@ function openPanel() {
     else if (panel.open) panel.close();
   }
 }
-for (const link of document.querySelectorAll("[data-panel]")) {
-  link.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+for (const trigger of document.querySelectorAll("[data-panel]")) {
+  trigger.addEventListener("click", event => {
+    if (trigger.hash && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
     event.preventDefault();
-    document.querySelector(link.hash).showModal();
+    const id = trigger.getAttribute("aria-controls") || trigger.hash.slice(1);
+    document.getElementById(id).showModal();
   });
 }
 window.addEventListener("hashchange", openPanel);

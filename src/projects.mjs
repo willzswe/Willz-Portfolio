@@ -1,5 +1,22 @@
-// Use the redesign date for the portfolio and repository dates for the other sites.
+// Use the redesign date for Collins Plumbing and the portfolio, and repository dates for the other sites.
 export const projects = [
+  {
+    slug: "collins-plumbing",
+    title: "Collins Plumbing Services",
+    date: "Dec 2026",
+    summary: "Quote requests via WhatsApp and email",
+    seoDescription: "Atabisa Williams redesigned the Collins Plumbing Services website in Kumasi, Ghana, with a project gallery and quote requests via WhatsApp and email.",
+    role: "Frontend Developer",
+    tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
+    description: [
+      "I redesigned the website for Collins Plumbing Services in Old Tafo, Kumasi. Customers planning a job can browse the team’s work and request a quote. For urgent repairs, I added a dedicated section where visitors can call the 24-hour emergency line with one tap.",
+      "I built the quote form to remember which service a visitor selected. For a leak, it asks where they spotted water and when it started. For a blocked drain, it asks which drain is affected and whether water is backing up. Visitors can preview the message before sending it by WhatsApp or email.",
+      "I used Tailwind CSS and vanilla JavaScript to build the responsive layout and photo gallery. The gallery loads small WebP thumbnails first and opens a larger photo when a visitor selects one."
+    ],
+    screenshot: "collins-plumbing.jpg",
+    imageAlt: "Collins Plumbing Services homepage showing a plumber tightening a pipe fitting behind the Request a Quote button",
+    demo: "https://collins-plumbing-services.vercel.app/"
+  },
   {
     slug: "kwaku-woods-photography",
     title: "Kwaku Woods Photography",
@@ -15,8 +32,7 @@ export const projects = [
     ],
     screenshot: "kwaku-woods-photography.jpg",
     imageAlt: "Kwaku Woods Photography homepage with a studio portrait and links to book a session or explore the portfolio",
-    demo: "https://kwaku-woods-photography.vercel.app/",
-    repo: "https://github.com/willzswe/kweku-woods-photography"
+    demo: "https://kwaku-woods-photography.vercel.app/"
   },
   {
     slug: "true-worshippers",
@@ -31,8 +47,7 @@ export const projects = [
       "The homepage counts down to the next service and embeds the YouTube livestream. Members can browse past sermons, listen to Spotify devotions and explore a directory of over 17 ministries. The giving page pairs a contribution calculator with Mobile Money and bank transfer instructions."
     ],
     imageAlt: "Church homepage, sermon, ministry and photo gallery layouts",
-    demo: "https://twag.vercel.app/",
-    repo: "https://github.com/willzswe/TWAG-Website"
+    demo: "https://twag.vercel.app/"
   },
   {
     slug: "thrive-ghana",
@@ -47,8 +62,7 @@ export const projects = [
       "I used a shared set of styles and components across the six pages. The homepage features an interactive slider, the navigation folds into a drawer on phones and the gallery includes category filters and a full-screen photo viewer."
     ],
     imageAlt: "Thrive Ghana Foundation homepage, program highlights and leadership team",
-    demo: "https://thrive-ghana-foundation.vercel.app/",
-    repo: "https://github.com/willzswe/Thrive-Ghana-Foundation"
+    demo: "https://thrive-ghana-foundation.vercel.app/"
   },
   {
     slug: "portfolio",
@@ -64,7 +78,6 @@ export const projects = [
     ],
     screenshot: "portfolio.jpg",
     imageAlt: "Portfolio homepage with my portrait, introduction and Hire Me button",
-    demo: "https://iamwillz.vercel.app/",
-    repo: "https://github.com/willzswe/Willz-Portfolio"
+    demo: "https://iamwillz.vercel.app/"
   }
 ];

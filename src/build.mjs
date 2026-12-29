@@ -111,11 +111,7 @@ function grid(featured) {
 }
 
 function projectPage(project, preview) {
-  const links = [
-    ["Live site", project.demo], ["GitHub", project.repo]
-  ].filter(([, url]) => url).map(([label, url]) =>
-    `<a class="pill group px-5 py-2 gap-2" target="_blank" rel="noopener noreferrer" href="${url}">${label} {{icon:arrow}}</a>`
-  ).join("");
+  const subject = encodeURIComponent(`Repository request for ${project.title}`);
   return `
     <article class="project-detail mx-auto w-[90%] max-w-[1600px] min-h-screen py-12">
       <div class="flex items-center justify-between gap-4 md:pb-2">
@@ -136,12 +132,21 @@ function projectPage(project, preview) {
       <div class="py-4">
         <h2 class="text-xl font-semibold tracking-tighter">Project description</h2>
         ${project.description.map(text => `<p class="mt-2 text-gray-800 dark:text-gray-300">${text}</p>`).join("")}
-        <div class="flex gap-3 flex-wrap mt-6 mb-3">${links}</div>
+        <div class="flex gap-3 flex-wrap mt-6 mb-3">
+          ${project.demo ? `<a class="pill group px-5 py-2 gap-2" target="_blank" rel="noopener noreferrer" href="${project.demo}">Live site {{icon:arrow}}</a>` : ""}
+          <button type="button" class="pill px-5 py-2 gap-2" data-panel aria-haspopup="dialog" aria-controls="repository-note">GitHub {{icon:github}}</button>
+        </div>
       </div>
       <button class="w-full cursor-zoom-in" id="enlarge" aria-label="Enlarge ${project.title} preview" aria-haspopup="dialog">
         <img src="{{root}}${preview}" class="w-full" alt="${project.imageAlt}" fetchpriority="high">
       </button>
     </article>
+    <dialog id="repository-note" class="panel max-w-sm text-center" aria-labelledby="repository-title">
+      <button type="button" class="absolute right-3 top-3" aria-label="Close repository note" data-close>{{icon:close}}</button>
+      <div class="flex justify-center [&>svg]:size-10">{{icon:github}}</div>
+      <h2 id="repository-title" class="mt-4 text-balance text-xl font-semibold leading-tight tracking-tight">Project repository available upon request.</h2>
+      <a class="pill mt-5 gap-2 px-5 py-2.5 text-sm" href="mailto:atabisa.swe@gmail.com?subject=${subject}">Request by email {{icon:arrow}}</a>
+    </dialog>
     <dialog id="viewer" aria-label="${project.title} preview">
       <button class="absolute top-3 right-3 p-2 z-10 bg-white shadow rounded-full text-black" aria-label="Close preview" data-close>{{icon:close}}</button>
       <div class="overflow-auto h-full"><img alt="${project.imageAlt}" class="cursor-zoom-in" tabindex="0" role="button" aria-label="Toggle zoom" aria-pressed="false"></div>
@@ -199,7 +204,7 @@ const pages = [
   },
   {
     dir: "projects/", title: "Web Development Projects", collection: true,
-    summary: "Explore frontend projects by Atabisa Williams, including a photography portfolio, a church livestream platform and a nonprofit website concept.",
+    summary: "Explore frontend projects by Atabisa Williams, including Collins Plumbing Services, Kwaku Woods Photography and a church livestream platform.",
     images: projectPages.map(page => page.images[0]), body: gallery
   },
   ...projectPages, ...designPages(), ...blogPages()

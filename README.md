@@ -37,9 +37,9 @@ Open [the local preview](http://127.0.0.1:5173/). The development server watches
 | `src/page-header.mjs` | Shared author link, back button and theme switch on design and blog pages |
 | `assets/fonts/` | Poppins and its SIL Open Font License |
 
-Use lowercase hyphenated project slugs. Set `screenshot` to a filename in `assets/images/` to use one image for the card and the full preview. Projects with a two-panel presentation use 800px and 2200px WebP files named after the slug. The cover styles in `style.css` frame the first panel. Omit a project's `demo` or `repo` field to hide that link.
+Use lowercase hyphenated project slugs. Set `screenshot` to a filename in `assets/images/` to use one image for the card and the full preview. Projects with a two-panel presentation use 800px and 2200px WebP files named after the slug. The cover styles in `style.css` frame the first panel. Omit `demo` to hide the Live site link. Each project's GitHub button opens a note with an email link to request the repository.
 
-The current CV is `assets/Williams Atabisa CV.pdf`. The LinkedIn profile is the one printed on that CV. The portfolio date reflects the redesign. Other project dates use the month the public repository was created.
+The current CV is `assets/Williams Atabisa CV.pdf`. The LinkedIn profile is the one printed on that CV. The dates for Collins Plumbing Services and Personal Portfolio reflect their redesigns. Other project dates use the month the public repository was created.
 
 ## Search and sharing
 
