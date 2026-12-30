@@ -9,7 +9,7 @@
     <loc>https://iamwillz.vercel.app/projects/</loc>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/collins-plumbing.webp</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/kwaku-woods-photography.webp</image:loc></image:image>
-    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/true-worshippers-2200.webp</image:loc></image:image>
+    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/true-worshippers.webp</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/thrive-ghana-2200.webp</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portfolio.webp</image:loc></image:image>
   </url>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://iamwillz.vercel.app/projects/true-worshippers/</loc>
-    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/true-worshippers-2200.webp</image:loc></image:image>
+    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/true-worshippers.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://iamwillz.vercel.app/projects/thrive-ghana/</loc>

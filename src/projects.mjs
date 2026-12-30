@@ -67,6 +67,8 @@ export const projects = [
       ],
       outcome: "Visitors can trace our history, get to know the church board and check the times for Tuesday Bible studies and Wednesday prayers. Members can watch a live service or catch up on both days of our Youth Ministry Day celebration without leaving the site."
     },
+    screenshot: "true-worshippers.webp",
+    fullPage: { width: 1883, height: 5937 },
     imageAlt: "True Worshippers A/G homepage with the congregation at worship, a welcome from the pastors, church board portraits and a photo gallery",
     demo: "https://twag.vercel.app/"
   },
