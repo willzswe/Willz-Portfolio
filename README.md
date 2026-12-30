@@ -29,7 +29,7 @@ Open [the local preview](http://127.0.0.1:5173/). The development server watches
 | `script.js` | Theme persistence, navigation, dialogs, reviews and image zoom |
 | `assets/images/` | Optimized WebP photos and project images |
 | `src/github.html`, `src/github.css`, `github.js` | GitHub profile, recent repositories and interactive contribution calendar |
-| `src/explore.html` | Graphic Designer, Hire Me and Blog cards between GitHub and contact |
+| `src/explore.html` | Graphic Designer, Hire Me and Blog cards directly after Projects on the homepage |
 | `src/designs.json` | Graphic design case studies, gallery order, artwork titles and dimensions |
 | `src/design.mjs`, `src/design.css`, `design.js` | Design gallery and case study templates, styles, filters and artwork viewer |
 | `src/playground.mjs`, `src/playground.css`, `playground.js` | The design page launcher and interactive wall at `/design/playground/`. The build collects artwork and case study links from `src/designs.json`. |
@@ -83,4 +83,4 @@ Run `npm run build` to generate HTML pages and minified CSS. The root `index.htm
 
 The `public/` folder contains the complete static site for hosting. Page navigation uses relative links and requires no server-side runtime. The generated root `index.html` can also be opened directly for a local preview.
 
-The hero’s Hire Me button and Let's Discuss open the visitor’s email app. The Hire Me card and the footer’s Send a message link open a form that validates the fields and prepares an email draft for the visitor to review and send. The site does not collect submissions. The WhatsApp link opens a conversation with the portfolio’s contact number.
+Hire Me, Let's Discuss and Send a message open the same contact form. The enquiry type sets a suggested subject, a writing prompt and a personalised opening. Visitors can edit the subject, preview the message and open a draft addressed to Atabisa in their email app. They can also copy the message from the preview. The site does not collect submissions. The WhatsApp link opens a conversation with the portfolio’s contact number.

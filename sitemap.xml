@@ -11,7 +11,7 @@
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/kwaku-woods-photography.webp</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/true-worshippers-2200.webp</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/thrive-ghana-2200.webp</image:loc></image:image>
-    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portfolio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portfolio.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://iamwillz.vercel.app/projects/collins-plumbing/</loc>
@@ -31,7 +31,7 @@
   </url>
   <url>
     <loc>https://iamwillz.vercel.app/projects/portfolio/</loc>
-    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portfolio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portfolio.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://iamwillz.vercel.app/design/</loc>

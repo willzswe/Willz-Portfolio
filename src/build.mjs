@@ -2,12 +2,15 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
 import { projects } from "./projects.mjs";
 import { designPages } from "./design.mjs";
 import { blogPages } from "./blog.mjs";
+import { profileLink } from "./page-header.mjs";
 import { icon } from "./icons.mjs";
 import { author, bio, profiles, pageHead, crawlFiles } from "./seo.mjs";
 
 const template = name => readFileSync(new URL(`./${name}.html`, import.meta.url), "utf8");
 const layout = template("layout");
-const contact = template("github") + template("explore") + template("contact");
+const github = template("github");
+const explore = template("explore");
+const contact = template("contact");
 const snapshot = readFileSync(new URL("./github.json", import.meta.url), "utf8")
   .trim().replaceAll("<", "\\u003c");
 const experience = template("experience");
@@ -104,7 +107,7 @@ function grid(featured) {
           <${heading} class="text-lg font-semibold tracking-tight">${project.title}</${heading}>
           <span class="whitespace-nowrap text-xs text-gray-500">${project.date}</span>
         </div>
-        <p class="mt-2 text-sm text-gray-700">${project.summary}</p>
+        <p class="mt-2 text-sm text-pretty text-gray-700">${project.cardDescription ?? project.summary}</p>
       </div>
     </a>`).join("")}
   </div>${more}`;
@@ -198,19 +201,18 @@ function projectPage(project, preview) {
     </dialog>`;
 }
 
-function inner(body, { list = false, caseStudy = false } = {}) {
-  const toolbar = caseStudy ? "top-0 bg-inherit pt-10 pb-3 -mb-3" : "top-10";
+function inner(body, { list = false } = {}) {
   return `
     <main class="relative">
-      <div class="bg-mist dark:bg-graphite${caseStudy ? "" : " pt-10"}">
-        <div class="sticky ${toolbar} z-30 mx-auto flex items-center justify-between px-4 md:w-[95%] md:px-6${caseStudy ? "" : " pointer-events-none"}">
+      <div class="bg-mist dark:bg-graphite">
+        <div class="sticky top-0 bg-inherit pt-10 pb-3 -mb-3 z-30 mx-auto flex items-center justify-between px-4 md:w-[95%] md:px-6">
           <a href="${list ? "../#projects" : "../"}" data-back aria-label="Go back" class="back">{{icon:back}}</a>
-          {{switch}}
+          ${list ? profileLink() : ""}{{switch}}
         </div>
         ${body}
       </div>
       ${list ? experience : ""}
-      ${contact}
+      ${github}${explore}${contact}
     </main>`;
 }
 
@@ -219,7 +221,7 @@ const pen = `<svg class="pen pen-gallery hidden lg:block" viewBox="0 0 233 336" 
     <circle cx="142" cy="194" r="32.5"/>
   </svg>`;
 const gallery = inner(`
-  {{pen}}
+  <span class="projects-corner hidden lg:block" aria-hidden="true"></span>
   <section class="mx-auto w-[90%] max-w-[1800px] pb-10 min-h-screen">
     <h1 class="py-10 md:py-14 text-center font-semibold md:text-4xl text-2xl tracking-tight" data-reveal>
       Selected web projects.
@@ -234,7 +236,7 @@ const projectPages = projects.map(project => {
     tabTitle: project.title + " | Web Development",
     summary: project.seoDescription || project.summary,
     images: [{ src: preview, alt: project.imageAlt }],
-    body: inner(projectPage(project, preview), { caseStudy: Boolean(project.caseStudy) })
+    body: inner(projectPage(project, preview))
   };
 });
 
@@ -263,7 +265,7 @@ function writePage(page) {
     ...profiles, author, body, root, home: root || "./", footer: page.fullscreen ? "" : footer,
     nav, mobileAvatar: avatar, switch: themeSwitch,
     skills: Object.keys(skills).map(label => skill(label)).join("\n"), featured: grid(true),
-    experience, records, reviews, contact, snapshot, pen
+    experience, records, reviews, github, explore, contact, snapshot, pen
   };
   function render(markup) {
     return markup.replace(/{{([\w:]+)}}/g, (_, key) => {

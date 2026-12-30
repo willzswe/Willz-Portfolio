@@ -5,6 +5,7 @@ export const projects = [
     title: "Collins Plumbing Services",
     date: "Dec 2026",
     summary: "Quote requests via WhatsApp and email",
+    cardDescription: "I built a plumbing website with a quote form that drafts WhatsApp messages.",
     seoDescription: "How Atabisa Williams built a website for Collins Plumbing Services in Kumasi that turns each customer’s job details into a personalised WhatsApp booking request.",
     role: "Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
@@ -28,6 +29,7 @@ export const projects = [
     title: "Kwaku Woods Photography",
     date: "Dec 2026",
     summary: "Photography portfolio and session enquiries",
+    cardDescription: "I created a photo and film portfolio with a WhatsApp booking form.",
     seoDescription: "How Atabisa Williams brought Kwaku Woods’ photography and films together in one portfolio with personalised WhatsApp booking requests for each type of shoot.",
     role: "Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
@@ -51,6 +53,7 @@ export const projects = [
     title: "True Worshippers A/G",
     date: "July 2026",
     summary: "Church website and livestream platform",
+    cardDescription: "I rebuilt my church’s website with service times and YouTube livestreams.",
     seoDescription: "How Atabisa Williams rebuilt his church’s website for True Worshippers A/G in Kumasi, bringing its history, weekly activities and YouTube services together.",
     role: "Lead Frontend Engineer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
@@ -72,6 +75,7 @@ export const projects = [
     title: "Thrive Ghana Foundation",
     date: "Oct 2025",
     summary: "Nonprofit website concept",
+    cardDescription: "I built a six-page concept site for an NGO with project updates and event sign-ups.",
     seoDescription: "Explore Atabisa Williams’ six-page concept for a Ghanaian NGO, with project photos, field updates and a prototype for finding and joining upcoming events.",
     role: "Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
@@ -93,15 +97,23 @@ export const projects = [
     title: "Personal Portfolio",
     date: "Dec 2026",
     summary: "Frontend engineering and graphic design",
-    seoDescription: "How Atabisa Williams built a portfolio with Tailwind CSS and vanilla JavaScript to showcase web projects, graphic design and GitHub activity.",
+    cardDescription: "I designed and built this portfolio with web case studies, a design gallery and a blog.",
+    seoDescription: "How Atabisa Williams brought frontend projects, graphic design and a personal blog together in one portfolio with a simple way to start a project enquiry.",
     role: "Designer and Frontend Developer",
     tools: ["HTML5", "JavaScript", "Tailwind CSS", "Vercel"],
-    description: [
-      "I wanted visitors to see both sides of my work. I put web projects on the homepage and gave graphic design its own gallery, where visitors can filter by category and open each case study to see the brief and finished artwork.",
-      "I built the site with Tailwind CSS and vanilla JavaScript. The project pages and blog share templates, so I can add new work in one place. On phones, the GitHub calendar fits a full year on screen, with buttons for exploring one day at a time."
-    ],
-    screenshot: "portfolio.jpg",
-    imageAlt: "Portfolio homepage with my portrait, introduction and Hire Me button",
+    caseStudy: {
+      overview: "I wanted one link I could share with someone who needed a website, a campaign poster or both. I designed and built this portfolio to bring my frontend development and graphic design work together.",
+      brief: "I wanted potential clients to find examples relevant to their project and get in touch easily. I also wanted a blog where I could share what I was learning along the way.",
+      problem: "A client could land on my homepage, see my web projects and never realise I also design posters and brand identities. I needed to show both sides of my work without asking visitors to scroll through one to find the other.",
+      process: [
+        "I put web projects on the homepage. With Tailwind CSS, I made each screenshot stay beside the case study on larger screens and sit just below the overview on phones.",
+        "For graphic design, I built a gallery with category filters and a Playground where visitors can drag the canvas to browse the artwork. I used vanilla JavaScript to let them open any piece for a closer look without losing their place."
+      ],
+      outcome: "From the homepage, visitors can explore my design work, read how I taught myself to build software while studying Computer Engineering or start a project enquiry. The Hire Me form turns their project details into an email they can review and send."
+    },
+    screenshot: "portfolio.webp",
+    fullPage: { width: 1901, height: 7072 },
+    imageAlt: "Atabisa Williams’s portfolio homepage in dark mode, showing featured projects, design work, testimonials and GitHub activity",
     demo: "https://iamwillz.vercel.app/"
   }
 ];

@@ -99,18 +99,38 @@
   </details>
 </dialog>
 
-<dialog class="panel" id="message" aria-labelledby="message-title">
+<dialog class="panel max-sm:p-4" id="message" aria-labelledby="message-title">
   <div class="flex items-center justify-between gap-4 mb-4">
-    <h2 class="section-heading" id="message-title">Send a message</h2>
+    <h2 class="section-heading max-sm:text-2xl" id="message-title">Send a message</h2>
     <button data-close aria-label="Close message form"><svg aria-hidden="true" class="icon-close" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <form id="contactForm" class="grid gap-4">
-    <label>Full name<input required name="name" autocomplete="name" maxlength="80"></label>
-    <label>Email address<input required type="email" name="email" autocomplete="email" maxlength="150"></label>
-    <label>Subject<input name="subject" maxlength="100"></label>
-    <label>Your message<textarea required name="message" rows="4" maxlength="1200"></textarea></label>
-    <p class="text-sm">Review and send your message in your email app, or email me directly at <a class="underline" href="mailto:atabisa.swe@gmail.com">atabisa.swe@gmail.com</a>.</p>
-    <button type="submit" class="pill justify-self-start px-6 py-3">Open email draft</button>
+  <form id="contactForm" class="grid grid-cols-1 gap-3 text-sm">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <label>Full name<input required name="name" autocomplete="name" maxlength="80"></label>
+      <label>Email address<input required type="email" name="email" autocomplete="email" maxlength="150"></label>
+    </div>
+    <label>What’s this about?
+      <select name="topic">
+        <option data-intro="I came across your portfolio and wanted to get in touch." data-prompt="What would you like to discuss?">General enquiry</option>
+        <option data-intro="I’d like to talk to you about a web development project." data-prompt="What are you building, who is it for and when do you need it?">Website or web app</option>
+        <option data-intro="I’d like your help with a graphic design project." data-prompt="What do you need designed and where will you use it?">Graphic design</option>
+        <option data-intro="I’d like to discuss a project that involves both web development and graphic design." data-prompt="Tell me about your website and the visuals you need.">Website and graphics</option>
+        <option data-intro="I’d like to discuss a job opportunity with you." data-prompt="Tell me about the role, your team and how you work.">Job opportunity</option>
+      </select>
+    </label>
+    <label>Subject <span class="text-gray-500 dark:text-gray-300">(optional)</span><input name="subject" maxlength="100"></label>
+    <label>Your message<textarea required name="message" rows="3" maxlength="1200"></textarea></label>
+    <details class="draft-preview">
+      <summary>Preview email</summary>
+      <div class="mt-2 rounded-xl bg-mist p-4 wrap-anywhere dark:bg-night">
+        <strong id="draft-subject" class="font-semibold"></strong>
+        <p id="draft-body" class="whitespace-pre-wrap"></p>
+        <button type="button" id="copy-draft" class="mt-3 font-medium text-accent underline underline-offset-4 dark:text-blue-300">Copy message</button>
+        <span role="status" class="ml-2"></span>
+      </div>
+    </details>
+    <p>Review and send your draft to <a id="contact-email" class="underline underline-offset-2" href="mailto:atabisa.swe@gmail.com">atabisa.swe@gmail.com</a> in your email app.</p>
+    <button type="submit" class="pill w-full gap-2 px-5 py-3 text-base">Open email draft <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
   </form>
 </dialog>
 

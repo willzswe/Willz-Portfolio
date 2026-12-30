@@ -292,14 +292,68 @@ for (const panel of document.querySelectorAll(".panel")) {
     if (location.hash === "#" + panel.id) history.replaceState(null, "", location.pathname + location.search);
   });
 }
-document.getElementById("contactForm")?.addEventListener("submit", event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const subject = data.get("subject").trim() || "Portfolio enquiry";
-  const body = `${data.get("message").trim()}\n\n${data.get("name").trim()}\n${data.get("email")}`;
-  location.href = "mailto:atabisa.swe@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-});
 
+function setupContactForm(form) {
+  const { name, email, topic, subject, message } = form.elements;
+  const recipient = form.querySelector("#contact-email").href;
+  const preview = form.querySelector(".draft-preview");
+  const draftSubject = form.querySelector("#draft-subject");
+  const draftBody = form.querySelector("#draft-body");
+  const status = preview.querySelector('[role="status"]');
+
+  function updateDraft() {
+    const choice = topic.selectedOptions[0];
+    const sender = name.value.trim() || "[Your name]";
+    const address = email.value.trim() || "[Your email]";
+    const details = message.value.trim() || "[Your message]";
+    subject.placeholder = choice.label;
+    message.placeholder = choice.dataset.prompt;
+    draftSubject.textContent = subject.value.trim() || `${choice.label} | ${sender}`;
+    draftBody.textContent = [
+      "Hi Atabisa,",
+      choice.dataset.intro,
+      details,
+      `Thanks,\n${sender}\n${address}`
+    ].join("\n\n");
+    status.textContent = "";
+  }
+
+  function prepareDraft() {
+    name.setCustomValidity(name.value.trim() ? "" : "Enter your name.");
+    message.setCustomValidity(message.value.trim() ? "" : "Enter a message.");
+    if (!form.reportValidity()) return false;
+    updateDraft();
+    return true;
+  }
+
+  form.addEventListener("input", event => {
+    event.target.setCustomValidity("");
+    updateDraft();
+  });
+  preview.addEventListener("toggle", updateDraft);
+  updateDraft();
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!prepareDraft()) return;
+    const title = encodeURIComponent(draftSubject.textContent);
+    const body = encodeURIComponent(draftBody.textContent.replace(/\n/g, "\r\n"));
+    location.href = `${recipient}?subject=${title}&body=${body}`;
+  });
+
+  preview.querySelector("#copy-draft").addEventListener("click", async () => {
+    if (!prepareDraft()) return;
+    try {
+      await navigator.clipboard.writeText(draftBody.textContent);
+      status.textContent = "Copied";
+    } catch {
+      status.textContent = "Select the message above to copy it manually.";
+    }
+  });
+}
+
+const contactForm = document.getElementById("contactForm");
+if (contactForm) setupContactForm(contactForm);
 if (document.getElementById("menu")) setupNavigation();
 for (const preview of document.querySelectorAll("#viewer img, #art-viewer img")) setupZoom(preview);
 if (document.getElementById("viewer")) setupViewer(document.getElementById("viewer"));

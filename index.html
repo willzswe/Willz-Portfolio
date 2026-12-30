@@ -91,7 +91,7 @@
       <p class="hero-summary mt-2 max-w-[90%] text-balance text-xs leading-normal text-gray-700 sm:max-w-2xl sm:text-base md:text-lg md:leading-7 dark:text-gray-300">
         I’m a frontend software engineer and graphic designer in Kumasi, Ghana. I build fast, responsive websites.
       </p>
-      <a class="hero-action pill mt-4 min-h-11 px-8 py-2 tracking-tighter" href="mailto:atabisa.swe@gmail.com">Hire Me</a>
+      <a class="hero-action pill mt-4 min-h-11 px-8 py-2 tracking-tighter" href="mailto:atabisa.swe@gmail.com" data-panel aria-controls="message" aria-haspopup="dialog">Hire Me</a>
     </div>
   </section>
 
@@ -145,7 +145,7 @@
           <h3 class="text-lg font-semibold tracking-tight">Collins Plumbing Services</h3>
           <span class="whitespace-nowrap text-xs text-gray-500">Dec 2026</span>
         </div>
-        <p class="mt-2 text-sm text-gray-700">Quote requests via WhatsApp and email</p>
+        <p class="mt-2 text-sm text-pretty text-gray-700">I built a plumbing website with a quote form that drafts WhatsApp messages.</p>
       </div>
     </a>
     <a class="project-card" href="projects/kwaku-woods-photography/" data-reveal>
@@ -157,7 +157,7 @@
           <h3 class="text-lg font-semibold tracking-tight">Kwaku Woods Photography</h3>
           <span class="whitespace-nowrap text-xs text-gray-500">Dec 2026</span>
         </div>
-        <p class="mt-2 text-sm text-gray-700">Photography portfolio and session enquiries</p>
+        <p class="mt-2 text-sm text-pretty text-gray-700">I created a photo and film portfolio with a WhatsApp booking form.</p>
       </div>
     </a>
     <a class="project-card" href="projects/true-worshippers/" data-reveal>
@@ -171,7 +171,7 @@
           <h3 class="text-lg font-semibold tracking-tight">True Worshippers A/G</h3>
           <span class="whitespace-nowrap text-xs text-gray-500">July 2026</span>
         </div>
-        <p class="mt-2 text-sm text-gray-700">Church website and livestream platform</p>
+        <p class="mt-2 text-sm text-pretty text-gray-700">I rebuilt my church’s website with service times and YouTube livestreams.</p>
       </div>
     </a>
   </div>
@@ -181,6 +181,48 @@
       </div>
     </div>
   </section>
+
+  <section id="explore" aria-labelledby="explore-title" class="bg-white py-12 dark:bg-night md:py-20">
+  <div class="mx-auto w-[90%] max-w-5xl">
+    <div class="mb-7 flex flex-wrap items-baseline justify-between gap-2 md:mb-10" data-reveal>
+      <h2 id="explore-title" class="text-2xl font-semibold tracking-tighter md:text-3xl">Explore another side of me.</h2>
+      <p class="text-sm tracking-tight text-gray-600 md:text-base dark:text-gray-300">Three rooms. Pick one.</p>
+    </div>
+    <div class="explore-cards" data-reveal>
+      <a class="explore-card" href="design/" aria-labelledby="design-card-title" aria-describedby="design-card-description">
+        <img src="assets/images/explore-design.webp" alt="" width="900" height="1300" loading="lazy">
+        <span class="explore-caption">
+          <span class="explore-title" id="design-card-title">Graphic Designer</span>
+          <span class="explore-details" id="design-card-description">Brand identities, posters and social media graphics.</span>
+          <span class="explore-action">
+            <span><span class="pill">View design work <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+          </span>
+        </span>
+      </a>
+      <a class="explore-card" href="#message" data-panel aria-haspopup="dialog" aria-labelledby="hire-card-title" aria-describedby="hire-card-description">
+        <img src="assets/images/explore-hire.jpg" alt="" width="736" height="981" loading="lazy">
+        <span class="explore-caption">
+          <span class="explore-title" id="hire-card-title">Hire Me</span>
+          <span class="explore-details" id="hire-card-description">I’m available for freelance projects and full-time roles.</span>
+          <span class="explore-action">
+            <span><span class="pill">Send a message <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+          </span>
+        </span>
+      </a>
+      <a class="explore-card" id="blog" href="blog/" aria-labelledby="blog-card-title" aria-describedby="blog-card-description">
+        <img src="assets/images/explore-blog.jpg" alt="" width="736" height="981" loading="lazy">
+        <span class="explore-caption">
+          <span class="explore-title" id="blog-card-title">Blog</span>
+          <span class="explore-details" id="blog-card-description">Notes on coding, design and tech life.</span>
+          <span class="explore-action">
+            <span><span class="pill">View all posts <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+          </span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
 
   <section id="testimonial" aria-labelledby="review-title" class="bg-night text-white pt-10 pb-6">
     <h2 id="review-title" class="py-4 text-center text-2xl md:text-4xl leading-[1.1] tracking-tighter" data-reveal>
@@ -395,47 +437,8 @@
   <script type="application/json" id="gh-snapshot">{"repos":46,"followers":5,"stars":48,"recent":[{"name":"TWAG-Website","language":"HTML","stars":1,"pushed":"2026-11-14T21:46:02Z"},{"name":"willz.dev","language":"CSS","stars":1,"pushed":"2026-10-22T16:11:32Z"},{"name":"Simulated-Mobile-Money-Platform-with-ML-Fraud-Detection","language":"JavaScript","stars":0,"pushed":"2026-10-03T08:31:41Z"},{"name":"Simulated-Mobile-Money-App-Frontend","language":"JavaScript","stars":0,"pushed":"2026-09-09T03:45:36Z"},{"name":"willz-design-portfolio","language":"JavaScript","stars":0,"pushed":"2026-09-07T16:52:56Z"}],"calendar":{"start":"2025-12-21","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,2,0,10,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,2,2,0,0,0,0,0,26,0,0,6,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,56,48,6,0,27,0,0,1,0,0,1,0,12,0,2,7,2,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,1,4,0,5,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"levels":"00000000000000000000000000000000000000000000000000000000000000000002102000000000100000011000004001000030000000000000001000000000000000000000000000000000000000000000000000000000000000000020010100000000000000000000000000441040010010201210000000000100000000000110102000000000000000000000001000000000000000000100000000000000000000011000000000000000000000000000000000000000"}}</script>
   <script src="github.js" defer></script>
 </section>
-<section id="explore" aria-labelledby="explore-title" class="bg-white py-12 dark:bg-night md:py-20">
-  <div class="mx-auto w-[90%] max-w-5xl">
-    <div class="mb-7 flex flex-wrap items-baseline justify-between gap-2 md:mb-10" data-reveal>
-      <h2 id="explore-title" class="text-2xl font-semibold tracking-tighter md:text-3xl">Explore another side of me.</h2>
-      <p class="text-sm tracking-tight text-gray-600 md:text-base dark:text-gray-300">Three rooms. Pick one.</p>
-    </div>
-    <div class="explore-cards" data-reveal>
-      <a class="explore-card" href="design/" aria-labelledby="design-card-title" aria-describedby="design-card-description">
-        <img src="assets/images/explore-design.webp" alt="" width="900" height="1300" loading="lazy">
-        <span class="explore-caption">
-          <span class="explore-title" id="design-card-title">Graphic Designer</span>
-          <span class="explore-details" id="design-card-description">Brand identities, posters and social media graphics.</span>
-          <span class="explore-action">
-            <span><span class="pill">View design work <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
-          </span>
-        </span>
-      </a>
-      <a class="explore-card" href="#message" data-panel aria-haspopup="dialog" aria-labelledby="hire-card-title" aria-describedby="hire-card-description">
-        <img src="assets/images/explore-hire.jpg" alt="" width="736" height="981" loading="lazy">
-        <span class="explore-caption">
-          <span class="explore-title" id="hire-card-title">Hire Me</span>
-          <span class="explore-details" id="hire-card-description">I’m available for freelance projects and full-time roles.</span>
-          <span class="explore-action">
-            <span><span class="pill">Send a message <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
-          </span>
-        </span>
-      </a>
-      <a class="explore-card" id="blog" href="blog/" aria-labelledby="blog-card-title" aria-describedby="blog-card-description">
-        <img src="assets/images/explore-blog.jpg" alt="" width="736" height="981" loading="lazy">
-        <span class="explore-caption">
-          <span class="explore-title" id="blog-card-title">Blog</span>
-          <span class="explore-details" id="blog-card-description">Notes on coding, design and tech life.</span>
-          <span class="explore-action">
-            <span><span class="pill">View all posts <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
-          </span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-<section class="bg-stone py-10 dark:bg-graphite" id="contact" aria-labelledby="contact-title">
+
+  <section class="bg-stone py-10 dark:bg-graphite" id="contact" aria-labelledby="contact-title">
   <div class="mx-auto w-[80%] max-w-5xl items-center justify-center gap-8 py-12 sm:flex md:p-6">
     <div class="contact-photo" data-reveal>
       <img src="assets/images/contact.webp" alt="Atabisa Williams" width="1024" height="1024" loading="lazy">
@@ -445,7 +448,7 @@
         Let’s build your next<br class="hidden sm:block"> website together.
       </h2>
       <p class="mb-6 tracking-tight text-gray-600 dark:text-gray-50">Have a project in mind or an opening on your team? I’m available for freelance projects and full-time software engineering roles. I typically reply within 24 hours.</p>
-      <a href="mailto:atabisa.swe@gmail.com" class="pill px-6 py-3 tracking-wide">Let's Discuss</a>
+      <a href="mailto:atabisa.swe@gmail.com" data-panel aria-controls="message" aria-haspopup="dialog" class="pill px-6 py-3 tracking-wide">Let's Discuss</a>
     </div>
   </div>
 </section>
@@ -481,18 +484,38 @@
   </details>
 </dialog>
 
-<dialog class="panel" id="message" aria-labelledby="message-title">
+<dialog class="panel max-sm:p-4" id="message" aria-labelledby="message-title">
   <div class="flex items-center justify-between gap-4 mb-4">
-    <h2 class="section-heading" id="message-title">Send a message</h2>
+    <h2 class="section-heading max-sm:text-2xl" id="message-title">Send a message</h2>
     <button data-close aria-label="Close message form"><svg aria-hidden="true" class="icon-close" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <form id="contactForm" class="grid gap-4">
-    <label>Full name<input required name="name" autocomplete="name" maxlength="80"></label>
-    <label>Email address<input required type="email" name="email" autocomplete="email" maxlength="150"></label>
-    <label>Subject<input name="subject" maxlength="100"></label>
-    <label>Your message<textarea required name="message" rows="4" maxlength="1200"></textarea></label>
-    <p class="text-sm">Review and send your message in your email app, or email me directly at <a class="underline" href="mailto:atabisa.swe@gmail.com">atabisa.swe@gmail.com</a>.</p>
-    <button type="submit" class="pill justify-self-start px-6 py-3">Open email draft</button>
+  <form id="contactForm" class="grid grid-cols-1 gap-3 text-sm">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <label>Full name<input required name="name" autocomplete="name" maxlength="80"></label>
+      <label>Email address<input required type="email" name="email" autocomplete="email" maxlength="150"></label>
+    </div>
+    <label>What’s this about?
+      <select name="topic">
+        <option data-intro="I came across your portfolio and wanted to get in touch." data-prompt="What would you like to discuss?">General enquiry</option>
+        <option data-intro="I’d like to talk to you about a web development project." data-prompt="What are you building, who is it for and when do you need it?">Website or web app</option>
+        <option data-intro="I’d like your help with a graphic design project." data-prompt="What do you need designed and where will you use it?">Graphic design</option>
+        <option data-intro="I’d like to discuss a project that involves both web development and graphic design." data-prompt="Tell me about your website and the visuals you need.">Website and graphics</option>
+        <option data-intro="I’d like to discuss a job opportunity with you." data-prompt="Tell me about the role, your team and how you work.">Job opportunity</option>
+      </select>
+    </label>
+    <label>Subject <span class="text-gray-500 dark:text-gray-300">(optional)</span><input name="subject" maxlength="100"></label>
+    <label>Your message<textarea required name="message" rows="3" maxlength="1200"></textarea></label>
+    <details class="draft-preview">
+      <summary>Preview email</summary>
+      <div class="mt-2 rounded-xl bg-mist p-4 wrap-anywhere dark:bg-night">
+        <strong id="draft-subject" class="font-semibold"></strong>
+        <p id="draft-body" class="whitespace-pre-wrap"></p>
+        <button type="button" id="copy-draft" class="mt-3 font-medium text-accent underline underline-offset-4 dark:text-blue-300">Copy message</button>
+        <span role="status" class="ml-2"></span>
+      </div>
+    </details>
+    <p>Review and send your draft to <a id="contact-email" class="underline underline-offset-2" href="mailto:atabisa.swe@gmail.com">atabisa.swe@gmail.com</a> in your email app.</p>
+    <button type="submit" class="pill w-full gap-2 px-5 py-3 text-base">Open email draft <svg aria-hidden="true" class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
   </form>
 </dialog>
 

@@ -49,13 +49,14 @@
   #menu nav a { @apply rounded-xl border-b border-gray-200 px-4 py-2 font-medium dark:border-gray-600; }
   #menu nav a:is(:hover,[aria-current]) { @apply bg-black/5 dark:bg-white/10; }
 
-  .hero-corner {
-    @apply pointer-events-none absolute -z-10 aspect-square bg-accent opacity-20 dark:bg-blue-400;
-    width: min(20vw, 29svh, 17.5rem);
+  .hero-corner, .projects-corner {
+    @apply pointer-events-none absolute aspect-square bg-accent opacity-20 dark:bg-blue-400;
     mask: url("../assets/images/coding.webp") center / contain no-repeat;
   }
+  .hero-corner { z-index: -10; width: min(20vw, 29svh, 17.5rem); }
   .hero-corner-top { top: 4.25rem; right: 2vw; }
   .hero-corner-bottom { bottom: 1.5rem; left: 2vw; }
+  .projects-corner { top: 6.75rem; right: 5%; width: 7.5rem; }
 
   .pen {
     position: absolute;
@@ -345,9 +346,12 @@
   .panel summary::after { content: "+"; font-size: 1.4rem; }
   .panel [open] summary::after { content: "−"; }
   .panel details p { @apply mt-3 text-sm leading-relaxed; }
-  .panel input, .panel textarea {
-    @apply block mt-1 w-full rounded-xl border border-gray-300 bg-stone p-3 dark:border-gray-600 dark:bg-night;
+  .panel input, .panel select, .panel textarea {
+    @apply mt-1 block w-full rounded-xl border border-gray-300 bg-stone px-3 py-2.5 text-base placeholder:text-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-night dark:placeholder:text-gray-400;
   }
+  .panel .draft-preview { @apply py-1; }
+  .panel .draft-preview summary { @apply min-h-10 text-accent dark:text-blue-300; }
+  .panel .draft-preview[open] { @apply pb-3; }
 }
 
 /* Leave space for the fixed navigation on phones turned sideways. */
