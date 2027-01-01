@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://iamwillz.vercel.app/</loc>
-    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portfolio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portfolio-dark.jpg</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portrait.webp</image:loc></image:image>
   </url>
   <url>
@@ -10,7 +10,7 @@
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/collins-plumbing.webp</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/kwaku-woods-photography.webp</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/true-worshippers.webp</image:loc></image:image>
-    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/thrive-ghana-2200.webp</image:loc></image:image>
+    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/thrive-ghana.webp</image:loc></image:image>
     <image:image><image:loc>https://iamwillz.vercel.app/assets/images/portfolio.webp</image:loc></image:image>
   </url>
   <url>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://iamwillz.vercel.app/projects/thrive-ghana/</loc>
-    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/thrive-ghana-2200.webp</image:loc></image:image>
+    <image:image><image:loc>https://iamwillz.vercel.app/assets/images/thrive-ghana.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://iamwillz.vercel.app/projects/portfolio/</loc>

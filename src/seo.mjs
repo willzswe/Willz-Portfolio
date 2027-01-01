@@ -81,6 +81,10 @@ export function pageHead(page, pages) {
   const url = escape(absolute(page.dir));
   const cover = page.images[0];
   const image = escape(absolute(cover.src));
+  const imageDetails = ["type", "width", "height"]
+    .filter(key => cover[key])
+    .map(key => `\n  <meta property="og:image:${key}" content="${escape(String(cover[key]))}">`)
+    .join("");
   const alt = escape(cover.alt);
   const data = JSON.stringify(structuredData(page, pages)).replaceAll("<", "\\u003c");
   return `<title>${title}</title>
@@ -94,7 +98,7 @@ export function pageHead(page, pages) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${summary}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${image}">
+  <meta property="og:image" content="${image}">${imageDetails}
   <meta property="og:image:alt" content="${alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@${profiles.xUrl.split("/").pop()}">

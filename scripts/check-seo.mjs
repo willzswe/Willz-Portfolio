@@ -59,6 +59,7 @@ for (const url of reachable) {
   assert.equal(new URL(authorLink[1], url).href, siteUrl);
   assert.equal(page.url, url);
   assert.equal(page.image, meta("og:image"));
+  assert.equal(meta("twitter:image"), page.image);
   if (url === siteUrl) {
     assert.equal(meta("google-site-verification"), googleSiteVerification);
     assert.equal(page["@type"], "ProfilePage");
@@ -85,6 +86,9 @@ for (const url of reachable) {
 }
 assert.deepEqual([...reachable].sort(), pages, "Some pages cannot be reached from the homepage");
 for (const image of images) {
-  assert(image.startsWith(siteUrl) && existsSync("public/" + image.slice(siteUrl.length)), image);
+  assert(image.startsWith(siteUrl), image);
+  const path = image.slice(siteUrl.length);
+  assert(existsSync(path), `Missing source image: ${path}`);
+  assert(existsSync("public/" + path), `Missing published image: ${path}`);
 }
 console.log(`SEO checks passed for ${pages.length} pages and ${images.size} images.`);

@@ -245,7 +245,10 @@ const pages = [
     dir: "", title: `${author} | Frontend Software Engineer & Graphic Designer`,
     summary: `${bio} Explore his accessible web apps, brand identities and campaign designs.`,
     images: [
-      { src: "assets/images/portfolio.jpg", alt: "Atabisa Williams’s frontend engineering and graphic design portfolio" },
+      {
+        src: "assets/images/portfolio-dark.jpg", type: "image/jpeg", width: 1280, height: 672,
+        alt: "Atabisa Williams’s portfolio homepage in dark mode, with his portrait and introduction as a frontend software engineer and graphic designer."
+      },
       { src: "assets/images/portrait.webp", alt: "Atabisa Williams" }
     ],
     body: template("home")

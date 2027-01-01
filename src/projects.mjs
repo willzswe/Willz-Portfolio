@@ -91,7 +91,9 @@ export const projects = [
       ],
       outcome: "In the prototype, a visitor can browse clean water projects, find the date and venue for the borehole commissioning in Kpana and try the RSVP form. The form shows a sample confirmation without registering anyone for an event."
     },
-    imageAlt: "Thrive Ghana Foundation concept showing the homepage, community programmes, board members and invitations to volunteer or partner",
+    screenshot: "thrive-ghana.webp",
+    fullPage: { width: 1756, height: 7387 },
+    imageAlt: "Thrive Ghana Foundation homepage concept with community programmes, the Kpana clean water project, news and events, and ways to volunteer",
     demo: "https://thrive-ghana-foundation.vercel.app/"
   },
   {
